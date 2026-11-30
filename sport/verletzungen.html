@@ -134,14 +134,6 @@ const LERNEN = {
     {bild:FOTO("muedigkeit","Erschöpfte Spielerin mit leerem Akku"), titel:"Müdigkeit ist gefährlich", text:"Viele Verletzungen passieren **gegen Ende** eines Spiels oder Trainings: Die Muskeln sind müde, die Konzentration lässt nach, die Gelenke werden schlechter stabilisiert."},
     {bild:FOTO("alte-verletzung","Trainer bremst Spielerin mit Verband"), titel:"Alte Verletzungen", text:"Ein nicht richtig ausgeheilter Muskel oder ein lockeres Band ist eine **Schwachstelle**. Wer zu früh wieder voll einsteigt, verletzt sich oft an derselben Stelle erneut."},
     {bild:FOTO("vorbeugen","Wege zum Vorbeugen"), titel:"Vorbeugen", text:"**Aufwärmen**, Training **langsam steigern**, **Pausen** machen, **Technik** üben, passende **Schuhe** und Schutzausrüstung tragen, Kraft und Gleichgewicht trainieren – und **fair spielen**."}
-  ]},
-  reime: { titel:"Merk-Reime", folien:[
-    {bild:FOTO("prellung"), titel:"Prellung", text:"**„Ein Schlag, ein Stoß, ein blauer Fleck – die Prellung geht von selber weg.“**"},
-    {bild:FOTO("faserriss"), titel:"Zerrung oder Riss?", text:"**„Gezerrt ist nur zu weit gedehnt, beim Faserriss es plötzlich brennt.“**"},
-    {bild:FOTO("umknicken"), titel:"Umknicken", text:"**„Knickt der Fuß nach innen ein, leidet meist das Außenband allein.“**"},
-    {bild:FOTO("verrenkung"), titel:"Verrenkung", text:"**„Ist das Gelenk aus der Pfanne raus, renkt es der Arzt ein – nicht du zu Haus!“**"},
-    {bild:FOTO("aufwaermen"), titel:"Aufwärmen", text:"**„Kalter Muskel reißt geschwind, drum wärm dich auf, mein liebes Kind!“**"},
-    {bild:FOTO("aussen"), titel:"Ursachen", text:"**„Innen liegt’s an mir allein, außen können Boden, Schuh und Gegner sein.“**"}
   ]}
 };
 
@@ -261,16 +253,6 @@ LW.start({
         {szene:"Sara will bis zum Stadtlauf fit sein und läuft plötzlich jeden Tag doppelt so weit wie vorher. Nach drei Wochen schmerzt der Fuß bei jedem Schritt.", q:"Welche Ursache steckt dahinter?", o:["Ein Foul","Zu schnell gesteigertes Training (Überlastung)","Zu langes Aufwärmen","Zu warme Kleidung"], c:1, e:"Zu viel, zu schnell: Verdacht auf **Ermüdungsbruch**. Training immer **langsam steigern**."},
         {szene:"Beim Hockey bekommt Lukas den Schläger eines Gegners gegen das Schienbein. Er trägt keine Schoner.", q:"Wie hätte man die Verletzung am ehesten verhindern können?", o:["Mit Schienbeinschonern","Mit mehr Ausdauertraining","Mit längerem Dehnen","Mit mehr Essen"], c:0, e:"**Schutzausrüstung** fängt äußere Einwirkungen wie Schläge und Tritte ab."},
         {szene:"Nach dem Regen ist der Kunstrasen rutschig. Trotzdem wird mit vollem Tempo weitergespielt. Zwei Spieler rutschen weg und verletzen sich.", q:"Welche Art von Ursache ist der rutschige Platz?", o:["Innere Ursache","Äußere Ursache","Gar keine Ursache","Überlastung"], c:1, e:"Der Boden ist eine **äußere Ursache**. Vorbeugen: Tempo anpassen oder Spiel unterbrechen."}
-      ]},
-    { id:"reime", typ:"quiz", lernen:"reime", icon:"🎵", titel:"Reim-Werkstatt", art:"Merk-Reime ergänzen · 6 Reime",
-      anleitung:"Welches Wort fehlt im **Merk-Reim**? Lies ihn laut – so bleibt er hängen. Jede richtige Antwort = **1 Punkt**.",
-      fragen:[
-        {q:"„Ein Schlag, ein Stoß, ein blauer Fleck – die ______ geht von selber weg.“", o:["Prellung","Fraktur","Luxation"], c:0, e:"Die **Prellung** heilt meist von allein."},
-        {q:"„Gezerrt ist nur zu weit ______, beim Faserriss es plötzlich brennt.“", o:["gedehnt","gebrochen","gekühlt"], c:0, e:"Bei der Zerrung wird der Muskel nur **überdehnt**."},
-        {q:"„Knickt der Fuß nach innen ein, leidet meist das ______ allein.“", o:["Außenband","Kreuzband","Schienbein"], c:0, e:"Beim Umknicken nach innen trifft es meist das **Außenband**."},
-        {q:"„Ist das Gelenk aus der Pfanne raus, renkt es der ______ ein – nicht du zu Haus!“", o:["Arzt","Trainer","Nachbar"], c:0, e:"Eine Verrenkung gehört immer zum **Arzt**."},
-        {q:"„Kalter ______ reißt geschwind, drum wärm dich auf, mein liebes Kind!“", o:["Muskel","Knochen","Schuh"], c:0, e:"Kalte **Muskeln** sind weniger dehnbar und reißen leichter."},
-        {q:"„Innen liegt’s an mir allein, außen können Boden, ______ und Gegner sein.“", o:["Schuh","Müdigkeit","Technik"], c:0, e:"**Schuhe** sind eine äußere Ursache – Müdigkeit und Technik liegen bei dir selbst."}
       ]},
     { id:"mythos", typ:"swipe", icon:"🧐", titel:"Wahr oder falsch?", art:"Wischen · 10 Karten",
       anleitung:"Stimmt die Aussage? Wische nach **rechts = wahr**, nach **links = falsch** – oder tippe auf die Knöpfe.",
