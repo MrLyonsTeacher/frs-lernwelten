@@ -58,7 +58,7 @@ const mi = (x, y) => `<circle cx="${x}" cy="${y}" r="10" fill="#8A6A10"/><path d
 function ukurve(fig){
   const X = a => 50 + a * 380, Y = l => 250 - l * 180, f = a => Math.exp(-(((a - .5) / .26) ** 2));
   let p = ""; for(let a = 0; a <= 1.0001; a += .01) p += `${p ? "L" : "M"}${X(a).toFixed(1)} ${Y(f(a)).toFixed(1)}`;
-  const Z = [["locker", 0, .3, "zu locker", BL, "unkonzentriert,|lustlos, Fehler"], ["richtig", .3, .7, "genau richtig", GR, "wach, konzentriert –|beste Leistung"], ["aufgeregt", .7, 1, "zu aufgeregt", RO, "verkrampft, zittrig,|fehleranfällig"]];
+  const Z = [["locker", 0, .3, "zu locker", BL, "lustlos,|unkonzentriert"], ["richtig", .3, .7, "genau richtig", GR, "wach,|fokussiert"], ["aufgeregt", .7, 1, "zu aufgeregt", RO, "zittrig, verkrampft,|Fehler"]];
   let s = `<line x1="50" y1="40" x2="50" y2="256" stroke="#5B6C93" stroke-width="2"/>` + PFEIL(50, 256, 444, 256, "#5B6C93", 2) + TX(56, 34, "Leistung", {s:13, a:"start", c:HG}) + TX(440, 276, "Aufregung / Anspannung →", {s:12.5, a:"end", c:HG});
   Z.forEach(([id,a,b,t,c,u]) => {
     const g = `<rect x="${X(a)}" y="44" width="${X(b) - X(a)}" height="210" fill="${c}" opacity=".10"/>` + TX(X((a+b)/2), 300, t, {s:15, c}) + TX(X((a+b)/2), 320, u, {s:11.5, c:"#FFFFFF", w:600});

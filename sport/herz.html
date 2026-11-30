@@ -96,8 +96,8 @@ function zonen(fig){
 }
 FIG.zonen = () => zonen(true);
 
-// Pulskurven von Lena und Tom (Werte wie auf AB 01; Aufwärmen = Beispielwert)
-const MP = ["Ruhe","Aufwärmen","4:4","1 min Pause","4:4","Sprint","Cool-down"], LENA = [68,118,176,124,178,188,96], TOM = [84,136,186,158,190,196,128];
+// Pulskurven von Lena und Tom (Werte und Reihenfolge wie im Diagramm auf AB 01)
+const MP = ["Ruhe","Aufwärmen","4:4","1 min Pause","Sprint","4:4","Cool-down"], LENA = [68,112,176,124,188,178,96], TOM = [84,128,186,158,196,190,128];
 function pulskurve(){
   const X = i => 70 + i * 52, Y = v => 266 - (v - 60) * 1.55;
   let s = ZONEN.map(([,z,,,b,c]) => { const [a, e] = b.split("–").map(Number); return `<rect x="56" y="${Y(e)}" width="336" height="${Y(a) - Y(e)}" fill="${c}" opacity=".14"/>` + TX(400, Y((a + e) / 2) + 4, z, {s:11, a:"start", c}); }).join("");
@@ -105,16 +105,17 @@ function pulskurve(){
   const kurve = (W, c, d) => `<path d="${W.map((v,i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join("")}" fill="none" stroke="${c}" stroke-width="4" ${d ? 'stroke-dasharray="8 5"' : ""} stroke-linejoin="round"/>` + W.map((v,i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${c}"/>`).join("");
   s += kurve(TOM, OR, true) + kurve(LENA, BL, false);
   s += MP.map((m,i) => TX(X(i), 290 + (i % 2) * 14, m, {s:10.5, c:"#FFFFFF", w:600})).join("");
-  s += `<rect x="70" y="20" width="18" height="5" fill="${BL}"/>` + TX(94, 26, "Lena", {s:13, a:"start", c:BL}) + `<rect x="160" y="20" width="18" height="5" fill="${OR}"/>` + TX(184, 26, "Tom", {s:13, a:"start", c:OR}) + TX(392, 26, "Puls", {s:12, a:"end", c:HG});
+  s += `<rect x="70" y="20" width="18" height="5" fill="${BL}"/>` + TX(94, 26, "Lena (Verein, läuft 2× pro Woche)", {s:11.5, a:"start", c:BL}) + `<rect x="70" y="36" width="18" height="5" fill="${OR}"/>` + TX(94, 42, "Tom (wenig Ausdauersport)", {s:11.5, a:"start", c:OR}) + TX(392, 26, "Puls", {s:12, a:"end", c:HG});
   return KARTE(430, 318, s);
 }
 // Mias Ruhepuls über 12 Wochen (AB 02)
 function mia(){
-  const W = [76,75,74,73,71,70,75,72,69,67,66,65,65], X = i => 52 + i * 27, Y = v => 230 - (v - 60) * 10;
+  const W = [76,75,75,73,72,71,70,73,70,68,67,66,65], BEN = [74,75,74,74,75,74,73,74,75,74,74,73,74], X = i => 52 + i * 27, Y = v => 230 - (v - 60) * 10;
   let s = [60,65,70,75,80].map(v => `<line x1="44" y1="${Y(v)}" x2="384" y2="${Y(v)}" stroke="#2A3A60" stroke-width="1"/>` + TX(38, Y(v) + 4, v, {s:11.5, a:"end", c:HG, w:600})).join("");
-  s += `<rect x="${X(7) - 13}" y="40" width="26" height="${Y(60) - 40}" fill="${RO}" opacity=".16"/>` + TX(X(7), 52, "krank", {s:12, c:RO});
+  s += `<rect x="${X(7) - 13}" y="40" width="26" height="${Y(60) - 40}" fill="${RO}" opacity=".16"/>` + TX(X(7), 52, "krank – kein Training", {s:11, c:RO});
+  s += `<path d="${BEN.map((v,i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join("")}" fill="none" stroke="${HG}" stroke-width="3" stroke-dasharray="6 5"/>` + TX(384, Y(74) - 9, "Ben (trainiert nicht)", {s:11, a:"end", c:HG});
   s += `<path d="${W.map((v,i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join("")}" fill="none" stroke="${BL}" stroke-width="4" stroke-linejoin="round"/>` + W.map((v,i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="${BL}"/>`).join("");
-  s += [0,2,4,6,8,10,12].map(i => TX(X(i), 252, "W" + i, {s:11, c:HG, w:600})).join("") + TX(214, 24, "Mias Ruhepuls (morgens im Liegen)", {s:15, c:"#FFFFFF"}) + TX(X(0) + 8, Y(76) - 10, "76", {s:12, c:BL}) + TX(X(12), Y(65) - 12, "65", {s:12, c:BL});
+  s += [0,2,4,6,8,10,12].map(i => TX(X(i), 252, "W" + i, {s:11, c:HG, w:600})).join("") + TX(214, 24, "Ruhepuls morgens im Bett: Mia läuft 3× pro Woche 30 min", {s:12.5, c:"#FFFFFF"}) + TX(X(0) + 8, Y(76) - 10, "76", {s:12, c:BL}) + TX(X(12), Y(65) - 12, "65", {s:12, c:BL});
   return KARTE(410, 266, s);
 }
 
@@ -190,7 +191,7 @@ const LERNEN = {
     {bild:ICON.hmv, titel:"Tom und Lena", text:"**In Ruhe** pumpen beide etwa gleich viel Blut – Lenas Herz braucht dafür aber **deutlich weniger Schläge** (größeres Schlagvolumen). **Unter voller Belastung** pumpt Lenas Herz **27,3 l** pro Minute, Toms nur **19,5 l** – fast 8 Liter mehr Blut und Sauerstoff für Lenas Muskeln."},
     {bild:ICON.sportherz, titel:"Das Sportherz", text:"Regelmäßiges Ausdauertraining macht den Herzmuskel **kräftiger**, die Kammern werden **etwas größer**. Das **Sportherz** ist eine **gesunde Anpassung** – nicht krankhaft vergrößert. Wer lange nicht trainiert, **verliert** die Anpassung wieder."},
     {bild:ICON.anpassungen, titel:"Was sich verändert", text:"**Herzmuskel kräftiger** → mehr Blut pro Schlag · **Ruhepuls sinkt** → das Herz arbeitet sparsamer · **mehr Kapillaren** (feine Blutgefäße) → Sauerstoff kommt leichter in die Muskelzellen · **mehr Mitochondrien** („Kraftwerke“) → mehr Energie mit Sauerstoff · **mehr Blut** → mehr Sauerstoff-Transportmittel · **Puls sinkt nach Belastung schneller** → schnellere Erholung."},
-    {bild:mia(), titel:"Mias Ruhepuls", text:"Mia trainiert 12 Wochen lang Ausdauer. Ihr Ruhepuls sinkt von **76 auf 65** – **11 Schläge** weniger. In **Woche 7** war sie krank und hat nicht trainiert: Der Puls stieg wieder. Das zeigt: **Kontinuität** ist wichtig, und bei Krankheit wird pausiert. Anpassungen brauchen **Wochen bis Monate**."},
+    {bild:mia(), titel:"Mias Ruhepuls", text:"Mia läuft ab Woche 1 dreimal pro Woche 30 Minuten, Ben trainiert nicht. Mias Ruhepuls sinkt von **76 auf 65** – **11 Schläge** weniger. In **Woche 7** war sie krank und hat nicht trainiert: Der Puls stieg wieder. Bens Ruhepuls bleibt gleich. Das zeigt: **Kontinuität** ist wichtig, und bei Krankheit wird pausiert. Anpassungen brauchen **Wochen bis Monate**."},
     {bild:ICON.ruhepuls, titel:"Den echten Ruhepuls messen", text:"Den echten Ruhepuls misst du **morgens direkt nach dem Aufwachen**, **noch im Liegen**, **60 Sekunden** lang – nur dann sind die Werte vergleichbar. Im Unterricht messen wir nur einen **Ausgangspuls**: Da bist du schon gelaufen, hast dich umgezogen und geredet."}
   ]},
   reime: { titel:"Merk-Reime", folien:[
