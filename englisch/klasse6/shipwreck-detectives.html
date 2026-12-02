@@ -18,14 +18,20 @@
 <script>
 TH.start({
   k:6, kat:"grammar", id:"spn6", icon:"🔎", kartenSymbol:"⚓",
-  titel:"Shipwreck Detectives", untertitel:"Simple past: was/were, didn’t, Did …?",
-  text:"What happened to the old ship? Ask questions, find the mistakes and solve the case with was/were, didn’t and Did …?",
+  titel:"Shipwreck Detectives", untertitel:"Simple past: didn’t, Did …?, question words",
+  text:"What happened to the old ship? Ask questions, find the mistakes and solve the case with was/were, didn’t, Did …? and question words like where, when and why.",
   lernen: {
     neg: { titel:"was/were, didn’t, Did …?", folien:[
       {"bild": "🚫", "titel": "Negatives: didn’t", "formel": ["Person | didn’t | Grundform"], "bsp": ["I **didn’t play** football.", "She **didn’t go** to school."], "falsch": ["She didn’t ~~went~~ to school."], "de": "Nach **didn’t** kommt die **Grundform** – nicht die Vergangenheitsform."},
       {"bild": "❓", "titel": "Questions: Did …?", "formel": ["(Where) | Did | Person | Grundform …?"], "bsp": ["**Did** you **see** the film?", "Where **did** you **go**?"], "de": "Frage mit **Did** + Person + **Grundform**."},
       {"bild": "👍", "titel": "Short answers", "bsp": ["Did you like it? – Yes, I **did**. / No, I **didn’t**.", "Was it dark? – Yes, it **was**. / No, it **wasn’t**."], "de": "Kurzantwort mit **did/didn’t** oder **was/wasn’t, were/weren’t**."},
       {"bild": "🏰", "titel": "wasn’t / weren’t", "formel": ["I / he / she / it | wasn’t", "you / we / they | weren’t"], "bsp": ["The sea **wasn’t** calm.", "**Were** you on the ship?"], "de": "Bei was/were **kein** did: ~~didn’t be~~."}
+    ]},
+    qw: { titel:"Questions with question words", folien:[
+      {"bild": "🔤", "titel": "Question word + did", "formel": ["Fragewort | did | Person | Grundform …?"], "bsp": ["**Where did** you **go**?", "**What did** she **eat**?", "**When did** the ship **sink**?"], "falsch": ["Where did you ~~went~~?"], "de": "Fragewort vorne, dann **did + Person + Grundform**."},
+      {"bild": "🗺️", "titel": "Which question word?", "bsp": ["**where** – Ort (wo / wohin)", "**when** – Zeit (wann)", "**who** – Person (wer / wen)", "**what** – Sache (was)", "**why** – Grund (warum)", "**how** – Art und Weise (wie)"], "de": "Überlege: Will ich einen **Ort**, eine **Zeit**, eine **Person**, eine **Sache** oder einen **Grund** wissen?"},
+      {"bild": "💬", "titel": "The right answer", "bsp": ["Where did you go? – **To** the beach.", "When did you come home? – **At** six o’clock. / **Yesterday**.", "Why did you stay at home? – **Because** I was ill.", "How did you get there? – **By** boat."], "de": "Die Antwort passt zum Fragewort: where → Ort, when → Zeit, why → **because** …, how → **by** bus / boat …"},
+      {"bild": "🏰", "titel": "Question word + was / were", "bsp": ["**Where were** you yesterday?", "**Why was** the captain angry?"], "de": "Bei *to be* **kein did**: Fragewort + **was / were** + Person."}
     ]}
   },
   levels: [
@@ -96,6 +102,43 @@ TH.start({
         {q:"Which sentence is correct?", o:["He played tennis last week.","He plaied tennis last week.","He play tennis last week.","He playd tennis last week."], c:0, e:"play ends in vowel + y → just add -ed: **played**."},
         {q:"Which sentence is correct?", o:["The bus stoped.","The bus stopped.","The bus stopt.","The bus stoping."], c:1, e:"stop → **stopped** (double the p)."},
         {q:"Which sentence is correct?", o:["My sister buyed a bike.","My sister bought a bike.","My sister brought a bike.","My sister buys a bike yesterday."], c:1, e:"buy → **bought**. Careful: *brought* is the past of *bring*!"}
+      ]}
+    ,{ id:"qword", lernen:"qw", typ:"quiz", icon:"❔", titel:"Which Question Word?", art:"Question words · quiz",
+      anleitung:"Read the answer. Which **question word** fits?",
+      anleitungDe:"Lies die Antwort. Welches **Fragewort** passt?",
+      tipp:"Ort → where · Zeit → when · Person → who · Sache → what · Grund → why · Art und Weise → how",
+      fragen:[
+        {q:"**___** did you go last weekend? – To the beach.", o:["Where","When","Who"], c:0, e:"Ort → **Where**."},
+        {q:"**___** did the ship sink? – Last night.", o:["When","Where","What"], c:0, e:"Zeit → **When**."},
+        {q:"**___** did you meet on the boat? – An old sailor.", o:["Who","What","Where"], c:0, e:"Person → **Who**."},
+        {q:"**___** did the divers find? – A big box.", o:["What","Who","When"], c:0, e:"Sache → **What**."},
+        {q:"**___** did the captain leave the ship? – Because it was full of water.", o:["Why","How","Where"], c:0, e:"Grund (because …) → **Why**."},
+        {q:"**___** did you get to the island? – By boat.", o:["How","Why","Who"], c:0, e:"Art und Weise (by boat) → **How**."},
+        {q:"**___** were you yesterday afternoon? – At the harbour.", o:["Where","When","How"], c:0, e:"Ort → **Where** were you …?"},
+        {q:"**___** did you have for lunch? – Fish and chips.", o:["What","Who","Why"], c:0, e:"Sache → **What**."}
+      ]}
+    ,{ id:"askcode", lernen:"qw", regel:"Frage mit Fragewort: **Fragewort + did + Person + Grundform …?** Bei be: Fragewort + **was / were** + Person.", typ:"satzbau", icon:"🔦", titel:"Detective Questions", art:"Sentence builder · question words",
+      anleitung:"Build the detective’s question. Start with the **question word**.",
+      anleitungDe:"Bau die Frage des Detektivs. Beginne mit dem **Fragewort**.",
+      tipp:"Fragewort – did – Person – Grundform – Rest – ?",
+      punkte:2,
+      saetze:[
+        {w:["Where","did","you","find","the","map","?"], hint:"🇩🇪 Wo hast du die Karte gefunden?"},
+        {w:["When","did","the","storm","start","?"], hint:"🇩🇪 Wann hat der Sturm angefangen?"},
+        {w:["What","did","the","sailors","see","?"], hint:"🇩🇪 Was haben die Seeleute gesehen?"},
+        {w:["Who","did","you","call","?"], hint:"🇩🇪 Wen hast du angerufen?"},
+        {w:["Why","did","the","captain","go","home","?"], hint:"🇩🇪 Warum ist der Kapitän nach Hause gegangen?"},
+        {w:["Where","were","you","last","night","?"], hint:"🇩🇪 Wo warst du letzte Nacht? (mit were – kein did!)"}
+      ]}
+    ,{ id:"qmatch", lernen:"qw", typ:"memory", icon:"🐚", titel:"Question & Answer", art:"Find the matching answer · memory",
+      anleitung:"Find the pairs: **question + the right answer**.",
+      anleitungDe:"Finde die Paare: **Frage + passende Antwort**.",
+      tipp:"Where → Ort · When → Zeit · Who → Person · What → Sache · Why → because … · How → by …",
+      paare:[
+        {a:"Where did you go?", b:"To the island."}, {a:"When did you get up?", b:"At seven o’clock."},
+        {a:"Who did you see?", b:"My friend Ben."}, {a:"What did you buy?", b:"A new T-shirt."},
+        {a:"Why did you stay at home?", b:"Because I was ill."}, {a:"How did you get there?", b:"By bus."},
+        {a:"Did you like the film?", b:"Yes, I did."}, {a:"Were you at the beach?", b:"No, I wasn’t."}
       ]}
     ,{ id:"report", typ:"lueckentext", icon:"📜", titel:"The Detective’s Report", art:"Story · fill in the gaps",
       anleitung:"Tap a gap and choose the right word.",
