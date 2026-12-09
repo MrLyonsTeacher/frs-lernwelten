@@ -63,7 +63,7 @@ const FRS = {
         { id:"sch5", kat:"country", titel:"School in England", untertitel:"Uniforms, tutor groups, school days", pfad:"englisch/klasse5/school-in-england.html", icon:"👔", max:38 },
         { id:"fest5", kat:"country", titel:"Special Days in Britain", untertitel:"Halloween, Bonfire Night, Christmas", pfad:"englisch/klasse5/special-days.html", icon:"🎃", max:39 },
         { id:"pf5u1", kat:"lesson", titel:"Unit 1: Let’s start!", untertitel:"Zoom in & Way in · book p. 10–13", pfad:"englisch/klasse5/lernpfad-unit1.html", icon:"🧭", max:168 },
-        { id:"pf5n1", kat:"lesson", titel:"Emergency path: Unit 1 review", untertitel:"Family, rooms, be · book p. 14–20", pfad:"englisch/klasse5/lernpfad-notfall-unit1.html", icon:"🆘", max:170 },
+        { id:"pf5n1", kat:"lesson", titel:"Revision path: Unit 1", untertitel:"Family, rooms, be · book p. 14–20", pfad:"englisch/klasse5/lernpfad-revision-unit1.html", icon:"🔁", max:170 },
         { id:"shop5", kat:"country", titel:"At the Corner Shop", untertitel:"Money, food & shopping", pfad:"englisch/klasse5/corner-shop.html", icon:"💷", max:42 }
       ] },
       { k:6,  id:"e6",  themen:[
