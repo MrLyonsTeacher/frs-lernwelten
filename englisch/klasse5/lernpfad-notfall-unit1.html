@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Emergency path: Unit 1 review – Lesson path</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../lernwelt/lernwelt.css">
+<link rel="stylesheet" href="../../lernwelt/themes.css">
+</head>
+<body>
+<main class="lw" id="app"></main>
+<script src="../../qrcode.js"></script>
+<script src="../../ergebnis.js"></script>
+<script src="../../lernwelt/lernwelt.js"></script>
+<script src="../../lernwelt/thema.js"></script>
+<script>
+/* Notfall-Lernpfad Klasse 5 · Orange Line 1 · Unit 1 Station 1 + 2 (Buch S. 14–20).
+   Für spontane Vertretung: jederzeit einsetzbar, ca. 80 Min. (bei Einzelstunde: bis Station 5, Rest beim nächsten Mal).
+   Wiederholt Familie, ’s, am/is/are, Zimmerwörter, on/in/under/next to, there is/are und Fragen mit be.
+   Station 7 (Fragen mit be) erklärt das Thema selbst – funktioniert auch, wenn es im Unterricht noch nicht dran war.
+   Nur Wortschatz aus Orange Line 1 (Unit 1, V S. 191 ff.). Bildfragen beziehen sich auf Lukes Zimmer im Buch S. 18. */
+TH.start({
+  k:5, kat:"lesson", id:"pf5n1", icon:"🆘", kartenSymbol:"🌋",
+  bild:"../welten/k5-country.jpg",
+  titel:"Emergency path: Unit 1 review", untertitel:"Family, rooms, be · book p. 14–20",
+  text:"Today you practise Unit 1 on your own. Follow the Lava Trail station by station. You need your book, your exercise book and a pen.",
+
+  pfad:[
+    { titel:"Start", de:"Los geht’s", icon:"🚩", min:3, steps:["l:start"] },
+    { titel:"Family words", de:"Familienwörter · S. 14/15", icon:"👨‍👩‍👧", min:10, steps:["c:fam","l:famq","l:fammem","l:heft1"] },
+    { titel:"Luke’s, Holly’s or Dave’s?", de:"Wem gehört es? – ’s", icon:"🐶", min:8, steps:["c:s","l:whose","l:sbau"] },
+    { titel:"am, is or are?", de:"am, is oder are?", icon:"🧩", min:10, steps:["c:be","l:be","l:heft2"] },
+    { titel:"Luke’s room", de:"Lukes Zimmer · S. 18", icon:"🛏️", min:10, steps:["l:room","l:roomsort"] },
+    { titel:"Where is it?", de:"Wo ist es? · there is / are · S. 19", icon:"📦", min:12, steps:["c:where","l:prep","l:there","l:heft3"] },
+    { titel:"Questions with be", de:"Fragen mit be · S. 20", icon:"❓", min:8, steps:["c:q","l:qbau","l:qans"] },
+    { titel:"Mia’s room", de:"Mias Zimmer – schreiben", icon:"✍️", min:8, steps:["l:mia"] },
+    { titel:"Final challenge", de:"Abschluss-Challenge", icon:"🏆", min:6, steps:["l:final"] }
+  ],
+  pfadBonus:["l:vfam","l:vroom","l:vrush"],
+  pfadLinks:[ { icon:"🏠", titel:"Vocab Trainer: Unit 1", untertitel:"I’m from Greenwich · Mock Test", href:"vokabeltrainer.html?u=1" },
+              { icon:"🛏️", titel:"Unit 1 Words", untertitel:"Luke’s Room · Tidy Your Room", href:"words-unit1.html" } ],
+
+  lehrer:`<p><b>Worum geht es?</b> Notfall-Lernpfad für eine spontane Vertretung in Englisch Klasse 5 (Orange Line 1). Die Schüler wiederholen Unit 1, Station 1 und 2 (Buch S. 14–20): Familie, ’s, am/is/are, Zimmerwörter, Präpositionen, there is/are und Fragen mit be. Sie arbeiten allein mit iPad, Buch und Heft. Die App führt sie Schritt für Schritt; die nächste Station öffnet sich erst, wenn die vorige erledigt ist.</p>
+    <p><b>Was die Vertretung tun muss:</b></p>
+    <ol><li>Darauf achten, dass alle <b>Buch, Heft und Stift</b> auf dem Tisch haben.</li>
+    <li>Die Schüler arbeiten leise. Ton nur mit Kopfhörern – alle Texte stehen auch zum Lesen da.</li>
+    <li><b>Einzelstunde:</b> Die Schüler kommen etwa bis Station 5. Den Rest machen sie beim nächsten Mal – der Fortschritt bleibt auf dem iPad gespeichert.</li>
+    <li><b>5 Minuten vor Schluss:</b> Alle tippen oben auf <b>🏁 Finished?</b>, tragen ihr Kürzel ein und zeigen den <b>QR-Code</b>. Bitte abfotografieren oder mit <i>ergebnisse.html</i> scannen.</li>
+    <li>Wer früher fertig ist, macht die <b>Bonus-Spiele</b> (Vokabeln) unten auf der Seite.</li></ol>
+    <table><tr><th>Min.</th><th>Station</th><th>Buch / Heft</th></tr>
+    <tr><td>0–3</td><td>1 Start</td><td>Infos zum Ablauf</td></tr>
+    <tr><td>3–13</td><td>2 Family words</td><td>Heft: 4 Sätze über eine Familie</td></tr>
+    <tr><td>13–21</td><td>3 Luke’s, Holly’s or Dave’s? (’s)</td><td>–</td></tr>
+    <tr><td>21–31</td><td>4 am, is or are?</td><td>Heft: 5 Sätze mit am / is / are</td></tr>
+    <tr><td>31–41</td><td>5 Luke’s room</td><td>Buch S. 18</td></tr>
+    <tr><td>41–53</td><td>6 Where is it?</td><td>Buch S. 18/19 · Heft: 4 Sätze über das eigene Zimmer</td></tr>
+    <tr><td>53–61</td><td>7 Questions with be</td><td>–</td></tr>
+    <tr><td>61–69</td><td>8 Mia’s room</td><td>–</td></tr>
+    <tr><td>69–75</td><td>9 Final challenge</td><td>–</td></tr>
+    <tr><td>75–80</td><td>Ergebnis-Code zeigen</td><td>–</td></tr></table>
+    <p>Jede Heft-Aufgabe zeigt, wie der Kopf aussehen soll: links Seite und Aufgabe, in der Mitte die Überschrift, rechts das Datum.</p>
+    <p><b>Falls die iPads nicht gehen:</b> Buch S. 16, Aufgabe 8 und 9 und S. 19, Aufgabe 5a und 6a schriftlich ins Heft; danach S. 17, Aufgabe 13a (Sätze über die eigene Familie).</p>`,
+
+  lernen: {
+    fam: { titel:"Family words", folien:[
+      {bild:"👨‍👩‍👧‍👦", titel:"My family", text:"**mum** and **dad** = **parents** · **sister** and **brother** · **grandmother** and **grandfather**", de:"Mama und Papa = Eltern · Schwester und Bruder · Großmutter und Großvater"},
+      {bild:"👨‍👩‍👦", titel:"More family", text:"Your mum’s or dad’s sister is your **aunt**. Their brother is your **uncle**. Their children are your **cousins**.", de:"Die Schwester von Mama oder Papa ist deine **Tante**, ihr Bruder dein **Onkel**, ihre Kinder sind deine **Cousins / Cousinen**."},
+      {bild:"💬", titel:"Talk about your family", formel:"This is | my sister. | Her name is | Lucy.", bsp:["This is my **brother**. **His** name is Tom.","This is my **sister**. **Her** name is Lucy.","**He’s** eight. **She’s** five."], de:"Für einen Jungen / Mann: **his, he’s**. Für ein Mädchen / eine Frau: **her, she’s**."}
+    ]},
+    s: { titel:"Luke’s dog – ’s", folien:[
+      {bild:"🐶", titel:"Luke’s dog", formel:"Luke | ’s | dog", bsp:["**Luke’s** dog is Sherlock.","**Holly’s** guinea pigs are Fluff and Honey.","**Dave’s** cat is Sid."], de:"Mit **’s** zeigst du, wem etwas gehört: Luke’s dog = Lukes Hund. Der Apostroph (’) ist wichtig!"},
+      {bild:"🚲", titel:"Olivia’s bike", text:"The bike is Olivia’s. – It’s **Olivia’s** bike.", de:"So sagst du, wem etwas gehört: It’s Olivia’s bike. = Das ist Olivias Fahrrad."}
+    ]},
+    be: { titel:"am, is or are?", folien:[
+      {bild:"🧩", titel:"The verb be", formel:"I | am · he / she / it | is · you / we / they | are", bsp:["**I am** eleven. = **I’m** eleven.","**Luke is** a football fan. = **He’s** a football fan.","**Luke and Dave are** friends. = **They’re** friends."], de:"**I → am** · **he, she, it, Luke, my mum → is** · **you, we, they, Luke and Dave → are**"},
+      {bild:"✂️", titel:"Short forms", text:"I am → **I’m** · he is → **he’s** · she is → **she’s** · it is → **it’s** · you are → **you’re** · we are → **we’re** · they are → **they’re**", de:"Beim Sprechen nimmt man meistens die **Kurzform**."}
+    ]},
+    where: { titel:"Where is it?", folien:[
+      {bild:"📦", titel:"on · in · under · next to", text:"The ball is **on** the box. · The ball is **in** the box. · The ball is **under** the table. · The ball is **next to** the box.", de:"**on** = auf · **in** = in · **under** = unter · **next to** = neben"},
+      {bild:"🛏️", titel:"There is / there are", formel:"There is | a bed. · There are | two chairs.", bsp:["There **is** a dog next to the bed.","There**’s** a mobile on the table.","There **are** two boxes on the shelf."], de:"**There is** = Es gibt (ein Ding). **There are** = Es gibt (mehrere Dinge). 1 → is · 2, 3, 4 … → are"}
+    ]},
+    q: { titel:"Questions with be", folien:[
+      {bild:"❓", titel:"is / are jumps to the front", formel:"Luke is from Greenwich. | → | Is Luke from Greenwich?", bsp:["You **are** a fan. → **Are** you a fan?","There **is** a dog. → **Is** there a dog?"], de:"Bei einer Frage rückt **is / are** nach vorne. Am Ende steht ein **?**"},
+      {bild:"💬", titel:"Answers", text:"Are you a football fan? – **Yes, I’m a football fan.** / **No, I’m a music fan.**", de:"Du kannst mit einem ganzen Satz antworten: Yes, I’m … / No, I’m …"}
+    ]}
+  },
+
+  levels: [
+    /* ---------- 1 Start ---------- */
+    { id:"start", typ:"auftrag", icon:"🚩", titel:"Get ready", art:"How it works", bild:"🎒", punkte:0, warte:20,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome to the **Lava Trail**! Today you practise **Unit 1** on your own.",
+      anleitungDe:"Willkommen auf dem **Lava Trail**! Heute wiederholst du **Unit 1** selbstständig.",
+      aufgaben:[
+        {en:"Put your **book**, your **exercise book** and a **pen** on your table.", de:"Leg dein **Buch**, dein **Heft** und einen **Stift** auf den Tisch."},
+        {en:"Do the steps **one after the other**. The next step opens when you finish one.", de:"Mach die Schritte **nacheinander**. Der nächste Schritt geht auf, wenn du einen fertig hast."},
+        {en:"📖 = work with your book · ✏️ = write in your exercise book · 🎮 = play and collect flags", de:"📖 = mit dem Buch arbeiten · ✏️ = ins Heft schreiben · 🎮 = spielen und Flaggen sammeln"},
+        {en:"Work **quietly**. Need German? Tap the **flag** 🇩🇪 on a card.", de:"Arbeite **leise**. Deutsche Hilfe bekommst du mit der **Flagge** auf jeder Karte."}
+      ]},
+
+    /* ---------- 2 Family words ---------- */
+    { id:"famq", typ:"quiz", lernen:"fam", icon:"👨‍👩‍👧", titel:"Who is it?", art:"Family words · 10 questions",
+      anleitung:"Who is it? Choose the right family word.",
+      anleitungDe:"Wer ist das? Wähle das richtige Familienwort.",
+      tipp:"mum, dad, sister, brother, grandmother, grandfather, aunt, uncle, cousin",
+      fragen:[
+        {q:"Your mum’s mum is your …", o:["grandmother","aunt","sister"], c:0, e:"Your mum’s mum is your **grandmother**."},
+        {q:"Your dad’s brother is your …", o:["grandfather","uncle","cousin"], c:1, e:"Your dad’s brother is your **uncle**."},
+        {q:"Your mum’s sister is your …", o:["aunt","grandmother","mum"], c:0, e:"Your mum’s sister is your **aunt**."},
+        {q:"Your aunt’s son is your …", o:["brother","uncle","cousin"], c:2, e:"Your aunt’s children are your **cousins**."},
+        {q:"Your mum and dad are your …", o:["aunts","parents","cousins"], c:1, e:"Mum and dad = your **parents**."},
+        {q:"Your dad’s dad is your …", o:["uncle","cousin","grandfather"], c:2, e:"Your dad’s dad is your **grandfather**."},
+        {q:"A girl in your family. Her mum is your mum. She’s your …", o:["sister","aunt","cousin"], c:0, e:"She’s your **sister**."},
+        {q:"This is my brother. ___ name is Tom.", o:["Her","His","My"], c:1, e:"A boy → **his** name."},
+        {q:"This is my sister. ___ name is Lucy.", o:["His","Her","Your"], c:1, e:"A girl → **her** name."},
+        {q:"This is my grandfather. ___ cool.", o:["She’s","He’s","I’m"], c:1, e:"A man → **he’s** cool."}
+      ]},
+    { id:"fammem", typ:"memory", icon:"🧠", titel:"Family pairs", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Familienwörter aus Unit 1, Station 1.",
+      paare:[ {a:"aunt", b:"Tante"}, {a:"uncle", b:"Onkel"}, {a:"cousin", b:"Cousin / Cousine"}, {a:"parents", b:"Eltern"},
+              {a:"grandfather", b:"Großvater"}, {a:"brother", b:"Bruder"}, {a:"sister", b:"Schwester"}, {a:"family", b:"Familie"} ]},
+    { id:"heft1", typ:"auftrag", icon:"✏️", titel:"A family", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:2, warte:150, kopf:{ links:"Unit 1", mitte:"A family" },
+      anleitung:"Write about **your family** or a **dream family** in your **exercise book**.",
+      anleitungDe:"Schreib über **deine Familie** oder eine **Traumfamilie** in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 1 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 1, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **4 sentences** about 2 people. Use **his / her** and **he’s / she’s**.", de:"Schreib **4 Sätze** über 2 Personen. Benutze **his / her** und **he’s / she’s**."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["This is my **sister**. **Her** name is Mia. **She’s** eight.","This is my **uncle**. **His** name is Tim. **He’s** cool."] }},
+
+    /* ---------- 3 ’s ---------- */
+    { id:"whose", typ:"quiz", lernen:"s", icon:"🐶", titel:"Luke’s, Holly’s or Dave’s?", art:"’s · 8 questions",
+      anleitung:"Who does it belong to? Choose the right answer.",
+      anleitungDe:"Wem gehört es? Wähle die richtige Antwort.",
+      tipp:"Name + **’s** + Ding: Luke’s dog.",
+      fragen:[
+        {q:"Sherlock is …", o:["Dave’s cat","Luke’s dog","Holly’s dog"], c:1, e:"Sherlock is **Luke’s** dog."},
+        {q:"Fluff and Honey are …", o:["Holly’s guinea pigs","Olivia’s cats","Luke’s dogs"], c:0, e:"They are **Holly’s** guinea pigs."},
+        {q:"Sid is …", o:["Luke’s cat","Olivia’s dog","Dave’s cat"], c:2, e:"Sid is **Dave’s** cat."},
+        {q:"Which is right?", o:["Lukes dog","Luke’s dog","Luke dog’s"], c:1, e:"**Luke’s** dog – with an apostrophe (’)."},
+        {q:"The bike is Olivia’s. → It’s …", o:["Olivia’s bike","Olivias bike","bike’s Olivia"], c:0, e:"It’s **Olivia’s** bike."},
+        {q:"Six is ___ lucky number.", o:["Holly’s","Luke’s","Dave’s"], c:2, e:"Six is **Dave’s** lucky number."},
+        {q:"The new mobile under the T-shirt is … (book p. 18)", o:["Dave’s","Luke’s","Olivia’s"], c:1, e:"It’s **Luke’s** new mobile."},
+        {q:"The bike is Tom’s. → It’s …", o:["Tom’s bike","Toms bike","Tom bike"], c:0, e:"It’s **Tom’s** bike."}
+      ]},
+    { id:"sbau", typ:"satzbau", icon:"🧱", titel:"Build the sentences", art:"’s · 5 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"Name + ’s steht vor dem Ding.",
+      saetze:[
+        {w:["This","is","Luke’s","dog."], hint:"Das ist Lukes Hund."},
+        {w:["Holly’s","guinea pigs","are","nice."], hint:"Hollys Meerschweinchen sind nett."},
+        {w:["Dave’s","cat","is","Sid."], hint:"Daves Katze ist Sid."},
+        {w:["It’s","Olivia’s","bike."], hint:"Das ist Olivias Fahrrad."},
+        {w:["My","sister’s","name","is","Lucy."], hint:"Der Name meiner Schwester ist Lucy."}
+      ]},
+
+    /* ---------- 4 am, is or are? ---------- */
+    { id:"be", typ:"quiz", lernen:"be", icon:"🧩", titel:"am, is or are?", art:"The verb be · 12 questions", fest:true,
+      anleitung:"Choose **am**, **is** or **are**.",
+      anleitungDe:"Wähle **am**, **is** oder **are**.",
+      tipp:"I → am · he, she, it → is · you, we, they → are",
+      fragen:[
+        {q:"I ___ eleven.", o:["am","is","are"], c:0, e:"**I am** eleven."},
+        {q:"Luke ___ under the bed.", o:["am","is","are"], c:1, e:"Luke = he → **is**."},
+        {q:"Luke and Dave ___ late.", o:["am","is","are"], c:2, e:"Luke and Dave = they → **are**."},
+        {q:"You ___ my friend.", o:["am","is","are"], c:2, e:"**You are** my friend."},
+        {q:"The mobile ___ blue.", o:["am","is","are"], c:1, e:"The mobile = it → **is**."},
+        {q:"I ___ from Germany.", o:["am","is","are"], c:0, e:"**I am** from Germany."},
+        {q:"We ___ in class 5.", o:["am","is","are"], c:2, e:"**We are** in class 5."},
+        {q:"My sister ___ five.", o:["am","is","are"], c:1, e:"My sister = she → **is**."},
+        {q:"Fluff and Honey ___ guinea pigs.", o:["am","is","are"], c:2, e:"Fluff and Honey = they → **are**."},
+        {q:"I ___ a football fan.", o:["am","is","are"], c:0, e:"**I am** a football fan."},
+        {q:"Sherlock ___ a crazy dog.", o:["am","is","are"], c:1, e:"Sherlock = it → **is**."},
+        {q:"My aunt and uncle ___ nice.", o:["am","is","are"], c:2, e:"aunt and uncle = they → **are**."}
+      ]},
+    { id:"heft2", typ:"auftrag", icon:"✏️", titel:"am, is, are", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:2, warte:150, kopf:{ links:"Unit 1", mitte:"am · is · are" },
+      anleitung:"Write **5 sentences** in your **exercise book**: about you, your family and your friends.",
+      anleitungDe:"Schreib **5 Sätze** in dein **Heft**: über dich, deine Familie und deine Freunde.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 1 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 1, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Use **am** one time, **is** two times and **are** two times.", de:"Benutze **am** einmal, **is** zweimal und **are** zweimal."},
+        {en:"Mark **am / is / are** with a colour: red = am, blue = is, green = are.", de:"Markiere **am / is / are** farbig: rot = am, blau = is, grün = are."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["I **am** eleven.","My brother **is** cool.","My friends **are** cool."] }},
+
+    /* ---------- 5 Luke's room ---------- */
+    { id:"room", typ:"quiz", icon:"🛏️", titel:"Look at Luke’s room", art:"Book p. 18 · 10 questions",
+      anleitung:"Open your book at **page 18**. Look at the picture of Luke’s room and answer the questions.",
+      anleitungDe:"Schlag dein Buch auf **Seite 18** auf. Schau dir das Bild von Lukes Zimmer an und beantworte die Fragen.",
+      tipp:"Die Antwort findest du im Bild oder im Text auf S. 18.",
+      fragen:[
+        {q:"Where is **Luke**?", o:["under the bed","on the bed","next to the door"], c:0, e:"Luke is **under the bed**."},
+        {q:"What is Luke looking for?", o:["his football","his new mobile","his T-shirt"], c:1, e:"He can’t find his **new mobile**."},
+        {q:"What colour is Luke’s **new mobile**?", o:["red","black","blue"], c:2, e:"His new mobile is **blue**."},
+        {q:"Where is the new mobile?", o:["under a T-shirt","in a box","on the shelf"], c:0, e:"It’s on the chair, **under a T-shirt**."},
+        {q:"What colour is the T-shirt on the **chair**?", o:["green","red and white","black"], c:1, e:"The T-shirt is **red and white**."},
+        {q:"What is **on the shelf**?", o:["a mobile","a dog","two boxes and a football"], c:2, e:"There are **two boxes** and a **football** on the shelf."},
+        {q:"What colour is the football on the shelf?", o:["black and white","red","yellow"], c:0, e:"It’s **black and white**."},
+        {q:"What is red and **on the table**?", o:["a box","a mobile","a book"], c:1, e:"There’s a **red mobile** on the table – it isn’t Luke’s new one."},
+        {q:"Who is **next to Luke**?", o:["Dave","Olivia","Sherlock, the dog"], c:2, e:"**Sherlock**, Luke’s dog."},
+        {q:"Luke and Dave are …", o:["late","ready","under the bed"], c:0, e:"They are **late**."}
+      ]},
+    { id:"roomsort", typ:"sortieren", icon:"🗂️", titel:"Room or family?", art:"Sort the words", bisRichtig:true,
+      anleitung:"Is it a **room word** or a **family word**? Tap the right group. Play until every word is right.",
+      anleitungDe:"Ist es ein **Zimmerwort** oder ein **Familienwort**? Tippe auf die richtige Gruppe. Spiel, bis alle Wörter richtig sind.",
+      tipp:"Room words: table, chair, shelf … · Family words: aunt, uncle …",
+      koerbe:[ {t:"in my room", info:"🛏️", tipp:"Zimmer: table, bed, shelf …"}, {t:"my family", info:"👨‍👩‍👧", tipp:"Familie: aunt, cousin …"} ],
+      items:[ {t:"table", k:0}, {t:"chair", k:0}, {t:"shelf", k:0}, {t:"poster", k:0}, {t:"box", k:0}, {t:"bed", k:0},
+              {t:"aunt", k:1}, {t:"uncle", k:1}, {t:"cousin", k:1}, {t:"grandmother", k:1}, {t:"parents", k:1}, {t:"brother", k:1} ]},
+
+    /* ---------- 6 Where is it? ---------- */
+    { id:"prep", typ:"quiz", lernen:"where", icon:"📦", titel:"on, in, under or next to?", art:"Prepositions · 8 questions",
+      anleitung:"Look at **page 18** again. Choose the right word.",
+      anleitungDe:"Schau noch einmal auf **S. 18**. Wähle das richtige Wort.",
+      tipp:"on = auf · in = in · under = unter · next to = neben",
+      fragen:[
+        {q:"Luke is ___ the bed.", o:["on","under","in"], c:1, e:"Luke is **under** the bed."},
+        {q:"The two boxes are ___ the shelf.", o:["on","under","next to"], c:0, e:"They are **on** the shelf."},
+        {q:"The red mobile is ___ the table.", o:["under","in","on"], c:2, e:"It’s **on** the table."},
+        {q:"Sherlock is ___ Luke.", o:["next to","in","on"], c:0, e:"Sherlock is **next to** Luke."},
+        {q:"The new mobile is ___ a T-shirt.", o:["on","under","next to"], c:1, e:"It’s **under** a T-shirt."},
+        {q:"The football is ___ the box.", o:["under","next to","in"], c:2, e:"The football is **in** the box."},
+        {q:"auf = …", o:["on","in","under"], c:0, e:"**on** = auf."},
+        {q:"neben = …", o:["under","next to","in"], c:1, e:"**next to** = neben."}
+      ]},
+    { id:"there", typ:"quiz", icon:"🛏️", titel:"There is or there are?", art:"is / are · 8 questions", fest:true,
+      anleitung:"Choose **is** or **are**.",
+      anleitungDe:"Wähle **is** oder **are**.",
+      tipp:"1 thing → is · 2, 3, 4 … things → are",
+      fragen:[
+        {q:"There ___ a bed in Luke’s room.", o:["is","are"], c:0, e:"One bed → **is**."},
+        {q:"There ___ two boxes on the shelf.", o:["is","are"], c:1, e:"Two boxes → **are**."},
+        {q:"There ___ a dog next to Luke.", o:["is","are"], c:0, e:"One dog → **is**."},
+        {q:"There ___ three posters.", o:["is","are"], c:1, e:"Three posters → **are**."},
+        {q:"There ___ books on the table.", o:["is","are"], c:1, e:"books (more than one) → **are**."},
+        {q:"There ___ an alarm clock.", o:["is","are"], c:0, e:"One alarm clock → **is**."},
+        {q:"There ___ one table.", o:["is","are"], c:0, e:"One table → **is**."},
+        {q:"There ___ eleven chairs in my room.", o:["is","are"], c:1, e:"Eleven chairs → **are**."}
+      ]},
+    { id:"heft3", typ:"auftrag", icon:"✏️", titel:"My room", art:"Exercise book", bild:"✏️", buch:"page 21, exercise 14", material:["✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"Unit 1", mitte:"My room" },
+      anleitung:"Write about **your room** (or a dream room) in your **exercise book**.",
+      anleitungDe:"Schreib über **dein Zimmer** (oder ein Traumzimmer) in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 1 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 1, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **4 sentences** with **there is / there are** and **on, in, under, next to**.", de:"Schreib **4 Sätze** mit **there is / there are** und **on, in, under, next to**."},
+        {en:"Extra: draw your room.", de:"Extra: Zeichne dein Zimmer."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["There **is** a bed **next to** the window.","There **are** two posters **next to** the door.","My football **is under** the bed."] }},
+
+    /* ---------- 7 Questions with be ---------- */
+    { id:"qbau", typ:"satzbau", lernen:"q", icon:"❓", titel:"Build the questions", art:"Questions with be · 6 sentences",
+      anleitung:"Tap the words in the right order. Make a **question**.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an. Bilde eine **Frage**.",
+      tipp:"Is / Are steht am Anfang. Am Ende kommt das Fragezeichen.",
+      regel:"Luke **is** … → **Is** Luke …? · You **are** … → **Are** you …?",
+      saetze:[
+        {w:["Is","Luke","from","Greenwich?"], hint:"Kommt Luke aus Greenwich?"},
+        {w:["Are","you","a","football","fan?"], hint:"Bist du ein Fußballfan?"},
+        {w:["Is","Sherlock","a","dog?"], hint:"Ist Sherlock ein Hund?"},
+        {w:["Are","Luke","and","Dave","friends?"], hint:"Sind Luke und Dave Freunde?"},
+        {w:["Is","there","a","dog","in","your","house?"], hint:"Gibt es einen Hund in deinem Haus?"},
+        {w:["Are","you","eleven?"], hint:"Bist du elf?"}
+      ]},
+    { id:"qans", typ:"quiz", icon:"💬", titel:"Is or Are?", art:"Questions · 8 questions", fest:true,
+      anleitung:"Choose **Is** or **Are**.",
+      anleitungDe:"Wähle **Is** oder **Are**.",
+      tipp:"he, she, it, Luke → Is · you, we, they, Luke and Dave → Are",
+      fragen:[
+        {q:"___ Luke’s room a mess?", o:["Is","Are"], c:0, e:"**Is** Luke’s room a mess? – Yes!"},
+        {q:"___ you a music fan?", o:["Is","Are"], c:1, e:"**Are** you …?"},
+        {q:"___ Fluff and Honey cats?", o:["Is","Are"], c:1, e:"Fluff and Honey = they → **Are**."},
+        {q:"___ your mobile blue?", o:["Is","Are"], c:0, e:"your mobile = it → **Is**."},
+        {q:"___ there two boxes on the shelf?", o:["Is","Are"], c:1, e:"two boxes → **Are** there …?"},
+        {q:"___ Holly from Greenwich?", o:["Is","Are"], c:0, e:"Holly = she → **Is**."},
+        {q:"___ your parents nice?", o:["Is","Are"], c:1, e:"parents = they → **Are**."},
+        {q:"___ there a cat in your house?", o:["Is","Are"], c:0, e:"a cat → **Is** there …?"}
+      ]},
+
+    /* ---------- 8 Mia's room (typing) ---------- */
+    { id:"mia", typ:"tippbau", icon:"✍️", titel:"Mia’s room", art:"Type the sentences · 6 sentences",
+      anleitung:"Look at Mia’s room. **Type** the sentences. After 3 tries you can get help.",
+      anleitungDe:"Schau dir Mias Zimmer an. **Tippe** die Sätze ein. Nach 3 Versuchen kannst du Hilfe holen.",
+      tipp:"Selbst getippt = 2 Flaggen, mit Hilfe = 1 Flagge. Achte auf is / are und on / in / under / next to.",
+      karte:"🛏️ bed · 🐱 cat <b>on</b> the bed · 📦📦 2 boxes <b>under</b> the bed · 📚 books <b>on</b> the shelf · ⚽ football <b>next to</b> the chair · 📱 mobile <b>in</b> the box",
+      saetze:[
+        {aufgabe:"the **bed**", hint:"Es gibt ein Bett.", w:["There","is","a","bed."], alt:["There’s a bed."]},
+        {aufgabe:"the **cat**", hint:"Die Katze ist auf dem Bett.", w:["The","cat","is","on","the","bed."], alt:["There is a cat on the bed.","There’s a cat on the bed.","The cat’s on the bed."]},
+        {aufgabe:"the **boxes**", hint:"Es gibt zwei Kisten unter dem Bett.", w:["There","are","two","boxes","under","the","bed."], alt:["Two boxes are under the bed."]},
+        {aufgabe:"the **books**", hint:"Die Bücher sind auf dem Regal.", w:["The","books","are","on","the","shelf."], alt:["There are books on the shelf."]},
+        {aufgabe:"the **football**", hint:"Der Fußball ist neben dem Stuhl.", w:["The","football","is","next","to","the","chair."], alt:["There is a football next to the chair.","There’s a football next to the chair."]},
+        {aufgabe:"the **mobile**", hint:"Das Handy ist in der Kiste.", w:["The","mobile","is","in","the","box."], alt:["There is a mobile in the box.","There’s a mobile in the box."]}
+      ]},
+
+    /* ---------- 9 Final challenge ---------- */
+    { id:"final", typ:"quiz", icon:"🏆", titel:"Final challenge", art:"Quiz · 10 questions · 2 flags each", punkte:2,
+      anleitung:"Show what you know about Unit 1! Every right answer gives **2 flags**.",
+      anleitungDe:"Zeig, was du über Unit 1 weißt! Jede richtige Antwort gibt **2 Flaggen**.",
+      tipp:"Alles aus den Stationen 2 bis 8.",
+      fragen:[
+        {q:"Your dad’s sister is your …", o:["aunt","cousin","grandmother"], c:0, e:"**aunt** = Tante."},
+        {q:"This is my brother. ___ name is Ben.", o:["Her","His","Its"], c:1, e:"A boy → **His** name."},
+        {q:"Which is right?", o:["Hollys guinea pigs","Holly guinea pig’s","Holly’s guinea pigs"], c:2, e:"**Holly’s** guinea pigs."},
+        {q:"We ___ in class 5.", o:["are","is","am"], c:0, e:"**We are** …"},
+        {q:"Luke ___ under the bed.", o:["are","is","am"], c:1, e:"Luke → **is**."},
+        {q:"There ___ two boxes on the shelf.", o:["is","am","are"], c:2, e:"two boxes → **are**."},
+        {q:"unter = …", o:["under","on","next to"], c:0, e:"**under** = unter."},
+        {q:"Regal = …", o:["table","shelf","chair"], c:1, e:"**shelf** = Regal."},
+        {q:"Which question is right?", o:["You are eleven?","Eleven are you?","Are you eleven?"], c:2, e:"**Are you eleven?** – are first, ? at the end."},
+        {q:"“Are you a football fan?” – “…”", o:["Yes, I’m a football fan.","Yes, he’s a football fan.","Yes, you’re a fan."], c:0, e:"**Yes, I’m a football fan.**"}
+      ]},
+
+    /* ---------- Bonus: Vokabeln ---------- */
+    { id:"vfam", typ:"memory", icon:"👪", titel:"Family words", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Wörter von Unit 1, Station 1.",
+      paare:[ {a:"mum", b:"Mama"}, {a:"dad", b:"Papa"}, {a:"grandmother", b:"Großmutter"}, {a:"grandfather", b:"Großvater"},
+              {a:"cousin", b:"Cousin / Cousine"}, {a:"parents", b:"Eltern"}, {a:"friend", b:"Freund / Freundin"}, {a:"name", b:"Name"} ]},
+    { id:"vroom", typ:"memory", icon:"🛏️", titel:"Room words", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Wörter von Unit 1, Station 2.",
+      paare:[ {a:"shelf", b:"Regal"}, {a:"chair", b:"Stuhl"}, {a:"table", b:"Tisch"}, {a:"bed", b:"Bett"},
+              {a:"box", b:"Kiste"}, {a:"poster", b:"Poster"}, {a:"under", b:"unter"}, {a:"next to", b:"neben"} ]},
+    { id:"vrush", typ:"rush", icon:"⚡", titel:"Word rush", art:"German → English · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the English word? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt das Wort auf Englisch? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"Wörter von Unit 1.",
+      items:[
+        {q:"Tante", o:["aunt","uncle","cousin"], c:0}, {q:"Onkel", o:["aunt","uncle","grandfather"], c:1}, {q:"Eltern", o:["sisters","cousins","parents"], c:2},
+        {q:"Regal", o:["shelf","chair","box"], c:0}, {q:"Stuhl", o:["table","chair","bed"], c:1}, {q:"Kiste", o:["poster","book","box"], c:2},
+        {q:"auf", o:["on","in","under"], c:0}, {q:"neben", o:["under","next to","on"], c:1}, {q:"unter", o:["in","on","under"], c:2},
+        {q:"Schwester", o:["sister","brother","daughter"], c:0}, {q:"Bett", o:["box","bed","bag"], c:1}, {q:"Handy", o:["poster","football","mobile"], c:2},
+        {q:"zu spät", o:["late","ready","crazy"], c:0}, {q:"Großvater", o:["grandmother","grandfather","uncle"], c:1}, {q:"Tisch", o:["chair","shelf","table"], c:2}
+      ]}
+  ]
+});
+</script>
+</body>
+</html>
