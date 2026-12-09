@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Revision path: Unit 2 – Lesson path</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../lernwelt/lernwelt.css">
+<link rel="stylesheet" href="../../lernwelt/themes.css">
+</head>
+<body>
+<main class="lw" id="app"></main>
+<script src="../../qrcode.js"></script>
+<script src="../../ergebnis.js"></script>
+<script src="../../lernwelt/lernwelt.js"></script>
+<script src="../../lernwelt/thema.js"></script>
+<script>
+/* Revision path (Vertretungs-Lernpfad) Klasse 8 · Orange Line 4 · Unit 2 „Teens in the Midwest“, Stand 09.12.2026:
+   Way in, Station 1 (high school, modals & Ersatzformen) und Station 2 (student jobs, if-clauses type 1, one/ones) – Buch S. 32–41.
+   Für spontane Vertretung: jederzeit einsetzbar, ca. 80 Min. (Einzelstunde: bis Station 5, Rest beim nächsten Mal).
+   Nur Wortschatz aus Orange Line bis Unit 2 Station 2 (geprüft gegen vok5/vok6/vok8). Lesetext in Station 6 selbst geschrieben.
+   Bei jeder neuen Unit erweitern (neue Stationen anhängen bzw. Revision path: Unit 3 anlegen). */
+TH.start({
+  k:8, kat:"lesson", id:"pf8n2", icon:"🔁", kartenSymbol:"🎈",
+  bild:"../welten/k8-country.jpg",
+  titel:"Revision path: Unit 2", untertitel:"High school, modals, if I, one/ones · book p. 32–41",
+  text:"Today you practise Unit 2 on your own. Follow the Sky Trail station by station. You need your book, your exercise book and a pen.",
+
+  pfad:[
+    { titel:"Start", de:"Los geht’s", icon:"🚩", min:3, steps:["l:start"] },
+    { titel:"The Midwest", de:"Wörter aus dem Way in · S. 32/33", icon:"🌪️", min:6, steps:["c:midq","l:midq","l:midmem"] },
+    { titel:"High school life", de:"Highschool · S. 34", icon:"🏫", min:10, steps:["l:hsq","l:aebe","l:heft1"] },
+    { titel:"Rules – now and then", de:"Modalverben & Ersatzformen · G3", icon:"📜", min:12, steps:["c:modq","l:modq","l:modbau","l:heft2"] },
+    { titel:"Jobs and people", de:"Wörter von Station 2", icon:"💼", min:8, steps:["c:persq","l:persq","l:jobmem"] },
+    { titel:"Reading: Maya’s summer job", de:"Lesen · S. 38", icon:"📖", min:8, steps:["c:readq","l:readq","l:heft3"] },
+    { titel:"What will happen if …?", de:"If-clauses type 1 · S. 40 · G4", icon:"🛣️", min:12, steps:["c:ifq","l:ifq","l:ifbau","l:heft4"] },
+    { titel:"This one or that one?", de:"one / ones · S. 41 · G5", icon:"🛍️", min:8, steps:["c:oneq","l:oneq","l:onebau"] },
+    { titel:"My first day at work", de:"Schreiben", icon:"✍️", min:6, steps:["l:heft5"] },
+    { titel:"Final challenge", de:"Abschluss-Challenge", icon:"🏆", min:5, steps:["l:final"] }
+  ],
+  pfadBonus:["l:vmid","l:vjob","l:vrush"],
+  pfadLinks:[ { icon:"🌽", titel:"Vocab Trainer: Unit 2", untertitel:"Teens in the Midwest · Mock Test", href:"vokabeltrainer.html?u=2" },
+              { icon:"🛍️", titel:"Mall of America", untertitel:"Adjectives & adverbs · one/ones", href:"mall-of-america.html" },
+              { icon:"🛣️", titel:"Road Trip: What If …?", untertitel:"If-clauses I & II", href:"what-if.html" } ],
+
+  lehrer:`<p><b>Worum geht es?</b> Wiederholungs-Lernpfad (Revision path) für eine spontane Vertretung in Englisch Klasse 8 (Orange Line 4). Die Schüler wiederholen Unit 2 „Teens in the Midwest“ bis zum aktuellen Stand (Buch S. 32–41): Midwest-Wörter, Highschool, Modalverben und Ersatzformen (auch in der Vergangenheit), Wörter rund um Ferienjobs, if-clauses type 1 und one/ones. Sie arbeiten allein mit iPad, Buch und Heft. Die App führt sie Schritt für Schritt; die nächste Station öffnet sich erst, wenn die vorige erledigt ist. Die Aufgaben passen sich automatisch an das Niveau G/M/E an (E schreibt die Antworten selbst).</p>
+    <p><b>Was die Vertretung tun muss:</b></p>
+    <ol><li>Darauf achten, dass alle <b>Buch, Heft und Stift</b> auf dem Tisch haben.</li>
+    <li>Die Schüler arbeiten leise. Ton nur mit Kopfhörern – alle Texte stehen auch zum Lesen da.</li>
+    <li><b>Einzelstunde:</b> Die Schüler kommen etwa bis Station 5. Den Rest machen sie beim nächsten Mal – der Fortschritt bleibt auf dem iPad gespeichert.</li>
+    <li><b>5 Minuten vor Schluss:</b> Alle tippen oben auf <b>🏁 Finished?</b>, tragen ihr Kürzel ein und zeigen den <b>QR-Code</b>. Bitte abfotografieren oder mit <i>ergebnisse.html</i> scannen.</li>
+    <li>Wer früher fertig ist, macht die <b>Bonus-Spiele</b> (Vokabeln) unten auf der Seite.</li></ol>
+    <table><tr><th>Min.</th><th>Station</th><th>Buch / Heft</th></tr>
+    <tr><td>0–3</td><td>1 Start</td><td>Infos zum Ablauf</td></tr>
+    <tr><td>3–9</td><td>2 The Midwest</td><td>–</td></tr>
+    <tr><td>9–19</td><td>3 High school life</td><td>Buch S. 34 · Heft: 5 Unterschiede</td></tr>
+    <tr><td>19–31</td><td>4 Rules – now and then</td><td>Heft: 5 Regeln aus der Grundschule</td></tr>
+    <tr><td>31–39</td><td>5 Jobs and people</td><td>–</td></tr>
+    <tr><td>39–47</td><td>6 Reading: Maya’s summer job</td><td>Buch S. 38 · Heft: 5 Sätze</td></tr>
+    <tr><td>47–59</td><td>7 What will happen if …?</td><td>Heft: Buch S. 41, Ex. 11</td></tr>
+    <tr><td>59–67</td><td>8 This one or that one?</td><td>–</td></tr>
+    <tr><td>67–73</td><td>9 My first day at work</td><td>Heft: kurzer Text</td></tr>
+    <tr><td>73–78</td><td>10 Final challenge</td><td>–</td></tr>
+    <tr><td>78–80</td><td>Ergebnis-Code zeigen</td><td>–</td></tr></table>
+    <p>Jede Heft-Aufgabe zeigt, wie der Kopf aussehen soll: links Seite und Aufgabe, in der Mitte die Überschrift, rechts das Datum.</p>
+    <p><b>Falls die iPads nicht gehen:</b> Buch S. 34 lesen und 5 Unterschiede zur eigenen Schule ins Heft schreiben; danach S. 40, Aufgabe 9b, und S. 41, Aufgabe 10b und 11 schriftlich ins Heft. Grammatik zum Nachschlagen: G3–G5, S. 162–164.</p>`,
+
+  lernen: {
+    mid: { titel:"The Midwest", folien:[
+      {bild:"🌽", titel:"Big and flat", text:"The Midwest is in the middle of the USA. A lot of it is **flat** **farmland**. In spring and summer there can be **storms** and **tornadoes**.", de:"Der Mittlere Westen liegt in der Mitte der USA. Viel davon ist **flaches** **Ackerland**. Im Frühling und Sommer gibt es oft **Stürme** und **Tornados**."},
+      {bild:"🏈", titel:"High school", text:"In the fall many high schools have **Homecoming**: a big football game and a **dance**. Lots of teens have a **part-time** job and **earn** their own money.", de:"Im Herbst feiern viele Highschools **Homecoming** mit Footballspiel und **Ball**. Viele Jugendliche haben einen **Teilzeit**-Job und **verdienen** eigenes Geld."}
+    ]},
+    mod: { titel:"Rules – now and then", folien:[
+      {bild:"📜", titel:"Present", formel:"must = have to · mustn’t = not be allowed to · can = be able to", bsp:["You **must** / **have to** be on time.","You **mustn’t** / **aren’t allowed to** use your phone in class.","You **don’t have to** wear a uniform. (= there’s no need)"], de:"**mustn’t** = darf nicht · **don’t have to** = muss nicht. Nicht verwechseln!"},
+      {bild:"⏪", titel:"Past", formel:"had to · wasn’t / weren’t allowed to · was / were able to · didn’t have to", bsp:["Last year we **had to** wear a uniform.","We **weren’t allowed to** eat in class.","After two weeks I **was able to** find all the classrooms."], de:"**must** hat keine Vergangenheit → **had to**. Für **mustn’t** nimmt man **wasn’t / weren’t allowed to**, für **can** auch **was / were able to** (oder could)."},
+      {bild:"❓", titel:"Questions", text:"**Did** you **have to** wear a uniform? · **Were** you **allowed to** stay up late? · **Were** you **able to** understand everything?", de:"Fragen in der Vergangenheit: **Did** … have to …? · **Were** you allowed to …?"}
+    ]},
+    job: { titel:"Jobs and people", folien:[
+      {bild:"💼", titel:"A part-time job", text:"First you read an **ad**. Then you **apply for** the job. At the **interview** you talk to the **manager**. Your **co-workers** are the other **staff**. You get a **wage** for your work.", de:"Zuerst liest du eine **Anzeige**. Dann **bewirbst** du dich. Beim **Vorstellungsgespräch** sprichst du mit dem **Geschäftsführer**. Deine **Kollegen** sind das übrige **Personal**. Für deine Arbeit bekommst du **Lohn**."},
+      {bild:"🙂", titel:"What are they like?", text:"**helpful · hard-working · responsible · generous · willing** – and not so nice: **lazy · bossy · rude · selfish · stubborn**", de:"hilfsbereit · fleißig · verantwortungsvoll · großzügig · bereitwillig – faul · rechthaberisch · unhöflich · selbstsüchtig · stur"}
+    ]},
+    read: { titel:"Maya’s summer job", folien:[
+      {bild:"🛒", titel:"Part 1", text:"Maya is sixteen and lives in a small town in Ohio. Last summer she **badly** wanted money for her **driver’s license**, so she **applied for** a job as a **sales associate** in a clothes **store**. At the **interview** the **manager** asked about her **strengths** and **weaknesses**. Maya said: “I’m **hard-working**, but sometimes I’m **shy**.” She got the job!"},
+      {bild:"👕", titel:"Part 2", text:"On her first day Maya **had to** **fold** T-shirts and **sort** shoes. She **wasn’t allowed to** use her phone in the store. Her **co-worker** Tyler was **lazy** and **rude**. He **teased** her and **threw** a pair of **pants** on the floor. Maya didn’t **react**. **Luckily** the manager saw everything and talked to Tyler about his **behavior**."},
+      {bild:"💵", titel:"Part 3", text:"The **pay** wasn’t great – just the **minimum wage**. But at the end of the summer the manager **offered** Maya a **bonus** because she was so **responsible**. “If you come back next summer, you will get more money,” he said. Maya says: “It was a good **lesson** – I learned a lot **outside** school.”"}
+    ]},
+    if: { titel:"If-clauses type 1", folien:[
+      {bild:"🛣️", titel:"What will happen if …?", formel:"If + simple present, | will + verb", bsp:["If it **rains**, we **will stay** at home.","If you **don’t hurry**, you **will miss** the bus.","We **will win** if we **play** well."], de:"Im **if**-Teil steht **nie will**, sondern das simple present. Im anderen Teil steht **will** + Verb. Steht der if-Teil vorne, kommt ein **Komma**."},
+      {bild:"⚠️", titel:"Careful!", text:"If he **works** hard … (he → -s!) · If she **doesn’t** come … · I **won’t** (= will not) go if …", de:"he / she / it → **-s** im if-Teil · Verneinung: **don’t / doesn’t** im if-Teil, **won’t** im anderen Teil"}
+    ]},
+    one: { titel:"one / ones", folien:[
+      {bild:"🛍️", titel:"Don’t say it twice", formel:"one = singular · ones = plural", bsp:["I don’t like the red cap. I like the blue **one**.","These shoes are too small. Have you got bigger **ones**?","Which **one** do you want? – The cheap **one**."], de:"Statt das Nomen zu wiederholen, sagt man **one** (ein Ding) oder **ones** (mehrere Dinge). Achtung: jeans, pants, sunglasses sind Mehrzahl → **ones**."},
+      {bild:"❓", titel:"Which one?", text:"**Which one** do you like? – The **red one**. · **Which ones** are yours? – The **white ones**.", de:"Mit **Which one / Which ones** fragst du nach einem bestimmten Ding aus einer Auswahl."}
+    ]}
+  },
+
+  levels: [
+    /* ---------- 1 Start ---------- */
+    { id:"start", typ:"auftrag", icon:"🚩", titel:"Get ready", art:"How it works", bild:"🎒", punkte:0, warte:20,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome to the **Sky Trail**! Today you practise **Unit 2** on your own.",
+      anleitungDe:"Willkommen auf dem **Sky Trail**! Heute wiederholst du **Unit 2** selbstständig.",
+      aufgaben:[
+        {en:"Put your **book**, your **exercise book** and a **pen** on your table.", de:"Leg dein **Buch**, dein **Heft** und einen **Stift** auf den Tisch."},
+        {en:"Do the steps **one after the other**. The next step opens when you finish one.", de:"Mach die Schritte **nacheinander**. Der nächste Schritt geht auf, wenn du einen fertig hast."},
+        {en:"📖 = work with your book · ✏️ = write in your exercise book · 🎮 = play and collect points", de:"📖 = mit dem Buch arbeiten · ✏️ = ins Heft schreiben · 🎮 = spielen und Punkte sammeln"},
+        {en:"Work **quietly**. Need German? Tap the **flag** 🇩🇪 on a card.", de:"Arbeite **leise**. Deutsche Hilfe bekommst du mit der **Flagge** auf jeder Karte."}
+      ]},
+
+    /* ---------- 2 The Midwest ---------- */
+    { id:"midq", typ:"quiz", lernen:"mid", icon:"🌪️", titel:"Midwest words", art:"Way in · 8 questions",
+      anleitung:"Read the sentence. Which word is missing?",
+      anleitungDe:"Lies den Satz. Welches Wort fehlt?",
+      tipp:"Wörter aus dem Way in, S. 32/33.",
+      fragen:[
+        {q:"A very bad storm that moves fast over the land is a …", o:["cloud","tornado","dance"], c:1, e:"A **tornado** = Wirbelsturm."},
+        {q:"Land where farmers grow food is …", o:["farmland","schedule","alley"], c:0, e:"**farmland** = Ackerland."},
+        {q:"The Midwest has no mountains. It’s very …", o:["former","terrifying","flat"], c:2, e:"**flat** = flach."},
+        {q:"At a restaurant the staff ___ the food.", o:["serve","force","earn"], c:0, e:"They **serve** the food."},
+        {q:"In the fall, students and former students meet at …", o:["the reservation","Homecoming","the alley"], c:1, e:"**Homecoming** = Ehemaligentreffen."},
+        {q:"Your timetable at an American school is your …", o:["grade","store","schedule"], c:2, e:"**schedule** (AE) = Stundenplan."},
+        {q:"Many teens work in a shop after school. In AE a shop is a …", o:["store","cloud","settler"], c:0, e:"**store** (AE) = Laden."},
+        {q:"A job for only some hours a week is a ___ job.", o:["best known","part-time","per"], c:1, e:"**part-time** = Teilzeit-."}
+      ]},
+    { id:"midmem", typ:"memory", icon:"🧠", titel:"Midwest pairs", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more points.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Punkte.",
+      tipp:"Wörter aus dem Way in.",
+      paare:[ {a:"storm", b:"Sturm"}, {a:"settler", b:"Siedler/in"}, {a:"government", b:"Regierung"}, {a:"to earn", b:"verdienen"},
+              {a:"direction", b:"Richtung"}, {a:"terrifying", b:"furchterregend"}, {a:"former", b:"ehemalig"}, {a:"cloud", b:"Wolke"} ]},
+
+    /* ---------- 3 High school life ---------- */
+    { id:"hsq", typ:"quiz", icon:"🏫", titel:"At an American high school", art:"Station 1 words · 10 questions",
+      anleitung:"Read the sentence. Which word is it?",
+      anleitungDe:"Lies die Beschreibung. Welches Wort ist gemeint?",
+      tipp:"Wörter von Station 1 (S. 34–37).",
+      fragen:[
+        {q:"You keep your books and jacket in it at school.", o:["a pass","a locker","a squad"], c:1, e:"a **locker** = Schließfach."},
+        {q:"The head of an American school is the …", o:["principal","freshman","cheerleader"], c:0, e:"the **principal** (AE) = Schulleiter/in."},
+        {q:"A subject that you can choose yourself.", o:["a core subject","a campus","an elective"], c:2, e:"an **elective** = Wahlfach."},
+        {q:"You did something bad, so you must stay at school after classes.", o:["detention","vacation","recess"], c:0, e:"**detention** = Nachsitzen."},
+        {q:"A student in grade 9 at a high school.", o:["a principal","a freshman","a host family"], c:1, e:"a **freshman** (AE) = Neuntklässler/in."},
+        {q:"The rules about what clothes you can wear.", o:["the pledge","the schedule","the dress code"], c:2, e:"the **dress code** = Kleiderordnung."},
+        {q:"A break between classes at an American school.", o:["recess","detention","an option"], c:0, e:"**recess** (AE) = Pause."},
+        {q:"All the buildings and the land of a school.", o:["the hall","the campus","the locker"], c:1, e:"the **campus** = Schulgelände."},
+        {q:"A free period when students work quietly at school.", o:["a competition","a blast","a study hall period"], c:2, e:"a **study hall period** = Freistunde."},
+        {q:"An exchange student lives with a …", o:["host family","squad","principal"], c:0, e:"a **host family** = Gastfamilie."}
+      ]},
+    { id:"aebe", typ:"memory", icon:"🇺🇸", titel:"American or British?", art:"AE – BE · memory",
+      anleitung:"Find the pairs: the **American** word and the **British** word with the same meaning.",
+      anleitungDe:"Finde die Paare: das **amerikanische** und das **britische** Wort mit derselben Bedeutung.",
+      tipp:"AE = amerikanisches Englisch, BE = britisches Englisch.",
+      paare:[ {a:"vacation", b:"holidays"}, {a:"recess", b:"break"}, {a:"store", b:"shop"}, {a:"schedule", b:"timetable"},
+              {a:"Math", b:"maths"}, {a:"pants", b:"trousers"}, {a:"restroom", b:"toilet"}, {a:"principal", b:"head teacher"} ]},
+    { id:"heft1", typ:"auftrag", icon:"✏️", titel:"Two schools", art:"Book + exercise book", bild:"📖", buch:"page 34", material:["📖 Book","✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"p. 34", mitte:"Two schools" },
+      anleitung:"Read the text on **page 34** again. What is different at **our school**?",
+      anleitungDe:"Lies den Text auf **Seite 34** noch einmal. Vergleiche dann die amerikanische Highschool mit **unserer Schule**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: p. 34 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links S. 34, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **5 sentences**: What is different? Use **but**, **while** or **at our school**.", de:"Schreib **5 Sätze** über Unterschiede. Benutze **but**, **while** oder **at our school**."},
+        {en:"Extra: Which school do you like better? Why? (2 sentences)", de:"Extra: Welche Schule gefällt dir besser? Warum? (2 Sätze)"}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["American students have **lockers**, **but** at our school we don’t have any.","At an American high school there is a **dress code**. **At our school** we can wear what we want."] }},
+
+    /* ---------- 4 Rules – now and then ---------- */
+    { id:"modq", typ:"quiz", lernen:"mod", icon:"📜", titel:"Rules – now and then", art:"Modals & substitutes · 12 questions",
+      anleitung:"Choose the right form.",
+      anleitungDe:"Wähle die richtige Form.",
+      tipp:"must → had to · mustn’t → wasn’t / weren’t allowed to · can → was / were able to · don’t have to → didn’t have to",
+      fragen:[
+        {q:"Last year we ___ wear a school uniform. It was a rule.", o:["had to","must","have to"], c:0, e:"Past → **had to**. (must hat keine Vergangenheit.)"},
+        {q:"In study hall you ___ talk. It isn’t OK.", o:["don’t have to","aren’t allowed to","are able to"], c:1, e:"verboten → **aren’t allowed to** (= mustn’t)."},
+        {q:"It’s Saturday! I ___ get up early today. (no need)", o:["mustn’t","am not able to","don’t have to"], c:2, e:"nicht nötig → **don’t have to**."},
+        {q:"After two weeks Luise ___ find all the classrooms.", o:["was able to","is able","must"], c:0, e:"Past, können → **was able to**."},
+        {q:"At my old school we ___ use our phones at break. It wasn’t OK.", o:["didn’t have to","weren’t allowed to","weren’t able"], c:1, e:"Past, verboten → **weren’t allowed to**."},
+        {q:"Yesterday I ___ go to detention because I was late.", o:["must","have to","had to"], c:2, e:"Past → **had to**."},
+        {q:"___ you allowed to stay up late at your host family?", o:["Were","Did","Had"], c:0, e:"**Were** you allowed to …?"},
+        {q:"___ you have to wear a uniform at your old school?", o:["Were","Did","Was"], c:1, e:"**Did** you have to …?"},
+        {q:"Next year I ___ drive a car. I’ll be seventeen then.", o:["was able to","can to","will be able to"], c:2, e:"Next year → **will be able to**."},
+        {q:"We ___ do homework yesterday. The teacher was ill. (no need)", o:["didn’t have to","mustn’t","weren’t able to"], c:0, e:"nicht nötig (Past) → **didn’t have to**."},
+        {q:"Students ___ leave the campus. They need a pass for that.", o:["don’t have to","mustn’t","are able to"], c:1, e:"verboten → **mustn’t**."},
+        {q:"I was ill, so I ___ go to the Homecoming dance.", o:["didn’t have to","must not","wasn’t able to"], c:2, e:"nicht können (Past) → **wasn’t able to** (= couldn’t)."}
+      ]},
+    { id:"modbau", typ:"satzbau", icon:"🧱", titel:"Build the sentences", art:"Rules in the past · 5 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"had to · was / were allowed to · was / were able to",
+      saetze:[
+        {w:["We","had","to","wear","a","uniform."], hint:"Wir mussten eine Uniform tragen."},
+        {w:["Students","weren’t","allowed","to","eat","in","class."], hint:"Schüler durften im Unterricht nicht essen."},
+        {w:["Luise","was","able","to","find","her","classes."], hint:"Luise konnte ihre Klassenräume finden."},
+        {w:["Did","you","have","to","get","a","pass?"], hint:"Musstest du einen Ausweis holen?"},
+        {w:["I","didn’t","have","to","take","the","bus."], hint:"Ich musste nicht den Bus nehmen."}
+      ]},
+    { id:"heft2", typ:"auftrag", icon:"✏️", titel:"Rules at my old school", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"G3", mitte:"Rules at my old school" },
+      anleitung:"Think of your **old school** (Grundschule). Write about the rules there in your **exercise book**.",
+      anleitungDe:"Denk an deine **Grundschule**. Schreib über die Regeln dort in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: G3 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links G3, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **5 sentences**. Use **had to**, **didn’t have to**, **were allowed to**, **weren’t allowed to** and **were able to**.", de:"Schreib **5 Sätze**. Benutze **had to**, **didn’t have to**, **were allowed to**, **weren’t allowed to** und **were able to**."},
+        {en:"Underline the modal forms.", de:"Unterstreiche die Ersatzformen."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["At my old school we **had to** be in class at 8 o’clock.","We **weren’t allowed to** run in the hall."] }},
+
+    /* ---------- 5 Jobs and people ---------- */
+    { id:"persq", typ:"quiz", lernen:"job", icon:"🙂", titel:"What are they like?", art:"People words · 10 questions",
+      anleitung:"Read about the person. Which word is right?",
+      anleitungDe:"Lies über die Person. Welches Wort beschreibt sie?",
+      tipp:"Wörter von Station 2.",
+      fragen:[
+        {q:"Ben always tells everyone what to do.", o:["shy","bossy","generous"], c:1, e:"He’s **bossy** = rechthaberisch."},
+        {q:"Kim gives her friends money and presents.", o:["generous","stubborn","lazy"], c:0, e:"She’s **generous** = großzügig."},
+        {q:"Sam stays in bed and never does his homework.", o:["responsible","willing","lazy"], c:2, e:"He’s **lazy** = faul."},
+        {q:"Ava doesn’t like to talk to people she doesn’t know.", o:["shy","rude","bossy"], c:0, e:"She’s **shy** = schüchtern."},
+        {q:"Leo never changes his mind, even when he’s wrong.", o:["generous","stubborn","cooperative"], c:1, e:"He’s **stubborn** = stur."},
+        {q:"Mia works a lot and always does her best.", o:["selfish","lazy","hard-working"], c:2, e:"She’s **hard-working** = fleißig."},
+        {q:"Jake never helps others. He only thinks about his own things.", o:["selfish","willing","shy"], c:0, e:"He’s **selfish** = selbstsüchtig."},
+        {q:"Zoe says bad things to people in the store and never says “please”.", o:["responsible","rude","generous"], c:1, e:"She’s **rude** = unhöflich."},
+        {q:"Noah always does his job well and is never late.", o:["lazy","bossy","responsible"], c:2, e:"He’s **responsible** = verantwortungsvoll."},
+        {q:"Her room is a mess and she always forgets her stuff.", o:["disorganized","generous","shy"], c:0, e:"She’s **disorganized** = unorganisiert."}
+      ]},
+    { id:"jobmem", typ:"memory", icon:"💼", titel:"Job words", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more points.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Punkte.",
+      tipp:"Wörter von Station 2.",
+      paare:[ {a:"wage", b:"Lohn"}, {a:"interview", b:"Vorstellungsgespräch"}, {a:"co-worker", b:"Arbeitskollege/-kollegin"}, {a:"to apply for", b:"sich bewerben um"},
+              {a:"allowance", b:"Taschengeld"}, {a:"driver’s license", b:"Führerschein"}, {a:"staff", b:"Personal"}, {a:"to waste", b:"verschwenden"} ]},
+
+    /* ---------- 6 Reading ---------- */
+    { id:"readq", typ:"quiz", lernen:"read", icon:"📖", titel:"Maya’s summer job", art:"Reading · 8 questions",
+      anleitung:"Read the story about **Maya** (tap 📖 to read it again). Choose the right answer.",
+      anleitungDe:"Lies die Geschichte über **Maya** (mit 📖 kannst du sie noch einmal lesen). Wähle die richtige Antwort.",
+      tipp:"Die Antworten stehen im Text.",
+      fragen:[
+        {q:"Why did Maya want a job?", o:["She wanted money for her driver’s license.","She wanted new clothes.","Her parents told her to."], c:0, e:"She wanted money for her **driver’s license**."},
+        {q:"Where did she work?", o:["at a restaurant","in a clothes store","at a farm"], c:1, e:"She was a sales associate in a **clothes store**."},
+        {q:"What did Maya say about her weakness?", o:["She’s lazy.","She’s bossy.","She’s sometimes shy."], c:2, e:"“Sometimes I’m **shy**.”"},
+        {q:"What did she have to do on her first day?", o:["fold T-shirts and sort shoes","serve food","clean the restrooms"], c:0, e:"She had to **fold T-shirts** and **sort shoes**."},
+        {q:"What wasn’t she allowed to do?", o:["talk to people","use her phone in the store","take a break"], c:1, e:"She **wasn’t allowed to use her phone**."},
+        {q:"How did Tyler behave?", o:["He was helpful.","He was generous.","He was lazy and rude."], c:2, e:"Tyler was **lazy and rude**."},
+        {q:"Why did Maya get a bonus?", o:["She was responsible.","She worked at night.","Tyler left."], c:0, e:"Because she was so **responsible**."},
+        {q:"What will happen if Maya comes back next summer?", o:["She will be the manager.","She will get more money.","She won’t get a job."], c:1, e:"“If you come back next summer, you **will get more money**.”"}
+      ]},
+    { id:"heft3", typ:"auftrag", icon:"✏️", titel:"A lesson outside school", art:"Book + exercise book", bild:"📖", buch:"page 38", material:["📖 Book","✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"p. 38", mitte:"A lesson outside school" },
+      anleitung:"Read the text on **page 38** again. Write about it in your **exercise book**.",
+      anleitungDe:"Lies den Text auf **Seite 38** noch einmal. Schreib darüber in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: p. 38 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links S. 38, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **5 sentences** in the **simple past**: What happened at work? What was difficult?", de:"Schreib **5 Sätze** im **simple past**: Was ist bei der Arbeit passiert? Was war schwierig?"},
+        {en:"Use **first**, **then**, **after that**, **finally**.", de:"Benutze **first**, **then**, **after that**, **finally**."}
+      ],
+      muster:{ titel:"📌 Example (about Maya)", zeilen:["**First** Maya applied for a job in a clothes store.","**Then** she had an interview with the manager."] }},
+
+    /* ---------- 7 If-clauses type 1 ---------- */
+    { id:"ifq", typ:"quiz", lernen:"if", icon:"🛣️", titel:"What will happen if …?", art:"If-clauses type 1 · 10 questions",
+      anleitung:"Choose the right form.",
+      anleitungDe:"Wähle die richtige Form.",
+      tipp:"if + simple present · will + verb",
+      fragen:[
+        {q:"If it ___ tomorrow, we will stay at home.", o:["will rain","rains","rained"], c:1, e:"if-Teil → simple present: **rains**."},
+        {q:"If you work hard, you ___ a bonus.", o:["will get","get","got"], c:0, e:"anderer Teil → **will get**."},
+        {q:"If she ___ the bus, she will be late.", o:["will miss","miss","misses"], c:2, e:"she → **misses** (he/she/it -s!)."},
+        {q:"We ___ the game if we don’t play well.", o:["don’t win","won’t win","didn’t win"], c:1, e:"**won’t win** = will not win."},
+        {q:"If Tom ___ his homework, he will get detention.", o:["doesn’t do","won’t do","don’t do"], c:0, e:"if-Teil, Verneinung → **doesn’t do**."},
+        {q:"If I get the job, I ___ a new phone.", o:["buy","bought","will buy"], c:2, e:"anderer Teil → **will buy**."},
+        {q:"If you ___ rude to people in the store, the manager will be angry.", o:["are","will be","were"], c:0, e:"if-Teil → **are**."},
+        {q:"My parents ___ happy if I pass my driving test.", o:["are","will be","were"], c:1, e:"anderer Teil → **will be**."},
+        {q:"If he ___ late again, he will lose his job.", o:["come","will come","comes"], c:2, e:"he → **comes**."},
+        {q:"Which sentence is right?", o:["If it’s sunny, we’ll go to the lake.","If it will be sunny, we go to the lake.","If it’s sunny, we went to the lake."], c:0, e:"**If it’s sunny, we’ll go …** – kein will im if-Teil."}
+      ]},
+    { id:"ifbau", typ:"satzbau", icon:"🧱", titel:"Build the if-sentences", art:"If-clauses type 1 · 5 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"If-Teil vorne → Komma danach.",
+      saetze:[
+        {w:["If","it","rains,","we","will","stay","inside."], hint:"Wenn es regnet, bleiben wir drinnen."},
+        {w:["If","you","apply","now,","you","will","get","the","job."], hint:"Wenn du dich jetzt bewirbst, bekommst du den Job."},
+        {w:["She","will","be","late","if","she","doesn’t","hurry."], hint:"Sie kommt zu spät, wenn sie sich nicht beeilt."},
+        {w:["If","I","earn","money,","I","will","save","it."], hint:"Wenn ich Geld verdiene, spare ich es."},
+        {w:["We","won’t","go","if","there","is","a","storm."], hint:"Wir gehen nicht, wenn es einen Sturm gibt."}
+      ]},
+    { id:"heft4", typ:"auftrag", icon:"✏️", titel:"A job for me", art:"Book + exercise book", bild:"📖", buch:"page 41, exercise 11", material:["📖 Book","✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"p. 41, ex. 11", mitte:"A job for me" },
+      anleitung:"Think: You get a part-time job. What will happen? Do **page 41, exercise 11** in your **exercise book**.",
+      anleitungDe:"Stell dir vor, du bekommst einen Teilzeitjob. Was wird passieren? Mach **S. 41, Aufgabe 11** in deinem **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: p. 41, ex. 11 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links S. 41, Aufg. 11, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **5 if-sentences**. Use different jobs: dog walker, babysitter, sales associate …", de:"Schreib **5 if-Sätze**. Benutze verschiedene Jobs: Hundeausführer, Babysitter, Verkäufer …"},
+        {en:"Mark the **verb in the if-part** in blue and **will + verb** in red.", de:"Kreise das **Verb im if-Teil** blau und **will + Verb** rot ein."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["If I **work** as a dog walker, I **will be** outside a lot.","If I **earn** money, I **will save** it for a driver’s license."] }},
+
+    /* ---------- 8 one / ones ---------- */
+    { id:"oneq", typ:"quiz", lernen:"one", icon:"🛍️", titel:"one or ones?", art:"one / ones · 8 questions", fest:true,
+      anleitung:"Choose **one** or **ones**.",
+      anleitungDe:"Wähle **one** oder **ones**.",
+      tipp:"ein Ding → one · mehrere Dinge → ones",
+      fragen:[
+        {q:"I don’t like the green jacket. I like the blue ___.", o:["one","ones"], c:0, e:"jacket (1) → **one**."},
+        {q:"These shoes are too small. Have you got bigger ___?", o:["one","ones"], c:1, e:"shoes (more) → **ones**."},
+        {q:"My phone is broken. I need a new ___.", o:["one","ones"], c:0, e:"phone (1) → **one**."},
+        {q:"Which jeans do you want? – The black ___.", o:["one","ones"], c:1, e:"jeans = plural → **ones**."},
+        {q:"Which sunglasses are yours? – The cheap ___.", o:["one","ones"], c:1, e:"sunglasses = plural → **ones**."},
+        {q:"This T-shirt is too expensive. Have you got a cheaper ___?", o:["one","ones"], c:0, e:"a T-shirt → **one**."},
+        {q:"I lost my pens. Can I borrow your red ___?", o:["one","ones"], c:1, e:"pens (more) → **ones**."},
+        {q:"There are two lockers. Which ___ is yours?", o:["one","ones"], c:0, e:"Which locker (1) → **one**."}
+      ]},
+    { id:"onebau", typ:"satzbau", icon:"🧱", titel:"At the store", art:"one / ones · 4 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"Adjektiv + one / ones: the blue one, bigger ones",
+      saetze:[
+        {w:["Which","one","do","you","like?"], hint:"Welches gefällt dir?"},
+        {w:["I","like","the","red","one."], hint:"Mir gefällt das rote."},
+        {w:["Have","you","got","cheaper","ones?"], hint:"Haben Sie billigere?"},
+        {w:["I’ll","take","the","white","ones."], hint:"Ich nehme die weißen."}
+      ]},
+
+    /* ---------- 9 Writing ---------- */
+    { id:"heft5", typ:"auftrag", icon:"✍️", titel:"My first day at work", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:3, warte:240, kopf:{ links:"Unit 2", mitte:"My first day at work" },
+      anleitung:"Yesterday was your **first day** at a part-time job. Write a short text in your **exercise book**.",
+      anleitungDe:"Stell dir vor, gestern war dein **erster Tag** in einem Teilzeitjob. Schreib einen kurzen Text in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 2 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 2, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **8 sentences** in the **simple past**: Where did you work? What did you have to do? What weren’t you allowed to do? What were your co-workers like?", de:"Schreib **8 Sätze** im **simple past**: Wo hast du gearbeitet? Was musstest du machen? Was durftest du nicht? Wie waren deine Kollegen?"},
+        {en:"End with **one if-sentence** about your next day.", de:"Schreib am Ende **einen if-Satz** über deinen nächsten Arbeitstag."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["Yesterday I started my job as a sales associate.","**First** I **had to** fold T-shirts. I **wasn’t allowed to** use my phone.","My co-worker was **helpful**.","If I work hard, the manager **will give** me more hours."] }},
+
+    /* ---------- 10 Final challenge ---------- */
+    { id:"final", typ:"quiz", icon:"🏆", titel:"Final challenge", art:"Quiz · 10 questions · 2 points each", punkte:2,
+      anleitung:"Show what you know about Unit 2! Every right answer gives **2 points**.",
+      anleitungDe:"Zeig, was du über Unit 2 weißt! Jede richtige Antwort gibt **2 Punkte**.",
+      tipp:"Alles aus den Stationen 2 bis 9.",
+      fragen:[
+        {q:"Wirbelsturm = …", o:["storm","cloud","tornado"], c:2, e:"**tornado** = Wirbelsturm."},
+        {q:"You did something bad and must stay at school after classes. That’s …", o:["detention","recess","an elective"], c:0, e:"**detention** = Nachsitzen."},
+        {q:"Yesterday we ___ clean the classroom.", o:["must","had to","have to"], c:1, e:"Past → **had to**."},
+        {q:"Phones in class? No – we ___ use them.", o:["aren’t allowed to","don’t have to","aren’t able"], c:0, e:"verboten → **aren’t allowed to**."},
+        {q:"Someone who never wants to work is …", o:["generous","responsible","lazy"], c:2, e:"**lazy** = faul."},
+        {q:"If you ___ for the job, you will get an interview.", o:["will apply","apply","applied"], c:1, e:"if-Teil → **apply**."},
+        {q:"If it rains, we ___ at home.", o:["will stay","stay","stayed"], c:0, e:"anderer Teil → **will stay**."},
+        {q:"These pants are too long. Have you got shorter ___?", o:["one","it","ones"], c:2, e:"pants = plural → **ones**."},
+        {q:"Lohn = …", o:["bonus","wage","staff"], c:1, e:"**wage** = Lohn."},
+        {q:"to steal – stole – …", o:["stolen","stealed","stole"], c:0, e:"steal – stole – **stolen**."}
+      ]},
+
+    /* ---------- Bonus: Vokabeln ---------- */
+    { id:"vmid", typ:"memory", icon:"🌽", titel:"Midwest & high school", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more points.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Punkte.",
+      tipp:"Wörter von Way in und Station 1.",
+      paare:[ {a:"strict", b:"streng"}, {a:"familiar", b:"vertraut"}, {a:"instead", b:"stattdessen"}, {a:"to promise", b:"versprechen"},
+              {a:"nowhere", b:"nirgendwo"}, {a:"competition", b:"Konkurrenz"}, {a:"to stay up", b:"aufbleiben"}, {a:"exchange", b:"Austausch"} ]},
+    { id:"vjob", typ:"memory", icon:"🧹", titel:"At work", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more points.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Punkte.",
+      tipp:"Wörter von Station 2.",
+      paare:[ {a:"to fold", b:"falten"}, {a:"to dust", b:"abstauben"}, {a:"to tease", b:"hänseln"}, {a:"to offer", b:"anbieten"},
+              {a:"behavior", b:"Verhalten"}, {a:"strength", b:"Stärke"}, {a:"weakness", b:"Schwäche"}, {a:"twice", b:"zweimal"} ]},
+    { id:"vrush", typ:"rush", icon:"⚡", titel:"Word rush", art:"German → English · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the English word? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt das Wort auf Englisch? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"Wörter von Unit 2.",
+      items:[
+        {q:"Wolke", o:["cloud","storm","flat"], c:0}, {q:"Regierung", o:["settler","government","direction"], c:1}, {q:"verdienen", o:["serve","force","earn"], c:2},
+        {q:"Schließfach", o:["locker","pass","hall"], c:0}, {q:"streng", o:["pretty","strict","true"], c:1}, {q:"Pause (AE)", o:["vacation","schedule","recess"], c:2},
+        {q:"faul", o:["lazy","rude","shy"], c:0}, {q:"Lohn", o:["bonus","wage","pay"], c:1}, {q:"stehlen", o:["throw","tear","steal"], c:2},
+        {q:"Gastfamilie", o:["host family","squad","staff"], c:0}, {q:"Führerschein", o:["allowance","driver’s license","pass"], c:1}, {q:"glücklicherweise", o:["mostly","badly","luckily"], c:2},
+        {q:"zweimal", o:["twice","per","pair"], c:0}, {q:"großzügig", o:["selfish","generous","stubborn"], c:1}, {q:"sich bewerben", o:["to offer","to react","to apply"], c:2}
+      ]}
+  ]
+});
+</script>
+</body>
+</html>

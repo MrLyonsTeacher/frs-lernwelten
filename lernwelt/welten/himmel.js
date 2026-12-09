@@ -287,6 +287,8 @@ export function build(A){
     for(const v of mv) A.near.set(v[0],v[1],v[2],null); for(const v of mf) FN.set(v[0],v[1],v[2],null);
     for(const v of mv) A.near.set(DK.x+DKB.x-v[0],v[1],v[2]+dz,v[3]);
     for(const v of mf) FN.set(2*DK.x+2*DKB.x-v[0],v[1],v[2]+2*dz,v[3]); }
+  // Lernpfad (nur sichtbar, wenn per 🔑 freigegeben): das Luftschiff am Hafen links vorne
+  S.lesson = {col:0x8AE0FF, ort:"Sky Trail · Airship Dock", top:[DK.x-14, DK.y+21, DK.z+5], base:DK.y, lift:2, cam:{pos:[DK.x+16, DK.y+30, DK.z+80], look:[DK.x-10, DK.y+14, DK.z+5]}};
 
   // ---------- Wasserfälle: Quelle auf der Insel, Bach zum Rand, Fall an der Felswand entlang, unten Gischt ----------
   const MIST = [];

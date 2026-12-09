@@ -139,7 +139,8 @@ const FRS = {
         { id:"mid8", kat:"country", titel:"Teens in the Midwest", untertitel:"High school & tornado alley", pfad:"englisch/klasse8/teens-midwest.html", icon:"🌽", max:40 },
         { id:"ne8", kat:"country", titel:"The Northeast & Thanksgiving", untertitel:"Mayflower & independence", pfad:"englisch/klasse8/northeast-thanksgiving.html", icon:"🦃", max:36 },
         { id:"cal8", kat:"country", titel:"California Dreams", untertitel:"Gold Rush & the West", pfad:"englisch/klasse8/california-dreams.html", icon:"🌴", max:35 },
-        { id:"south8", kat:"country", titel:"Southern Life", untertitel:"Food, music & civil rights", pfad:"englisch/klasse8/southern-life.html", icon:"🎷", max:38 }
+        { id:"south8", kat:"country", titel:"Southern Life", untertitel:"Food, music & civil rights", pfad:"englisch/klasse8/southern-life.html", icon:"🎷", max:38 },
+        { id:"pf8n2", kat:"lesson", titel:"Revision path: Unit 2", untertitel:"High school, modals, if I, one/ones · book p. 32–41", pfad:"englisch/klasse8/lernpfad-revision-unit2.html", icon:"🔁", max:175 }
       ] },
       { k:9,  id:"e9",  themen:[
         { id:"mod9", kat:"grammar", titel:"Respect the Rock", untertitel:"Modals in the past & future · substitutes", pfad:"englisch/klasse9/modals-past.html", icon:"🪨", max:43 },
