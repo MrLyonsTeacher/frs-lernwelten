@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Revision path: Unit 1 – Lesson path</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../lernwelt/lernwelt.css">
+<link rel="stylesheet" href="../../lernwelt/themes.css">
+</head>
+<body>
+<main class="lw" id="app"></main>
+<script src="../../qrcode.js"></script>
+<script src="../../ergebnis.js"></script>
+<script src="../../lernwelt/lernwelt.js"></script>
+<script src="../../lernwelt/thema.js"></script>
+<script>
+/* Revision path (Notfall-/Vertretungs-Lernpfad) Klasse 6 · Orange Line 2 · Unit 1 „Friends“ – Stand 09.12.2026
+   (Station 1, Station 2, Reading corner S. 18–19, Writing „My best day“; Grammatik: simple past mit Aussage, Verneinung,
+   Fragen und Kurzantworten, Adjektiv/Adverb, mine/yours/his/hers).
+   Für spontane Vertretung: jederzeit einsetzbar, ca. 80 Min. (bei Einzelstunde: bis Station 5, Rest beim nächsten Mal).
+   Nur Wortschatz aus Orange Line 1 und Orange Line 2 Unit 1 (geprüft gegen vok5/vok6).
+   Bei jeder neuen Unit erweitern: neue Datei lernpfad-revision-unit2.html usw. (eigene id, eigener Katalog-Eintrag). */
+TH.start({
+  k:6, kat:"lesson", id:"pf6n1", icon:"🔁", kartenSymbol:"🌊",
+  bild:"../welten/k6-grammar.jpg",
+  titel:"Revision path: Unit 1", untertitel:"Friends: holidays, simple past, feelings · book p. 18–19",
+  text:"Today you practise Unit 1 on your own. Follow the Coral Trail station by station. You need your book, your exercise book and a pen.",
+
+  pfad:[
+    { titel:"Start", de:"Los geht’s", icon:"🚩", min:3, steps:["l:start"] },
+    { titel:"Holiday words", de:"Ferien-Wörter · Station 1", icon:"🏖️", min:8, steps:["c:holq","l:holq","l:holmem"] },
+    { titel:"What did you do?", de:"Simple past – Aussagen", icon:"⏰", min:11, steps:["c:irr","l:irr","l:pastsort","l:heft1"] },
+    { titel:"didn’t", de:"Simple past – Verneinung", icon:"🚫", min:7, steps:["c:negq","l:negq","l:negbau"] },
+    { titel:"Did you …?", de:"Fragen und Kurzantworten", icon:"❓", min:9, steps:["c:qbau","l:qbau","l:short"] },
+    { titel:"How do you feel?", de:"Gefühle · Station 2", icon:"😊", min:6, steps:["c:feelq","l:feelq"] },
+    { titel:"Mine or yours? · good or well?", de:"mine / yours · Adjektiv oder Adverb", icon:"🧩", min:8, steps:["c:posq","l:posq","c:advq","l:advq"] },
+    { titel:"A lucky day for Luke", de:"Lesen · Buch S. 18–19", icon:"📖", min:8, steps:["l:read","l:heft2"] },
+    { titel:"My best day", de:"Schreiben – E-Mail", icon:"✍️", min:11, steps:["c:day","l:day","l:heft3"] },
+    { titel:"Final challenge", de:"Abschluss-Challenge", icon:"🏆", min:4, steps:["l:final"] }
+  ],
+  pfadBonus:["l:vfeel","l:vphr","l:vrush"],
+  pfadLinks:[ { icon:"🤝", titel:"Vocab Trainer: Unit 1", untertitel:"Friends · Mock Test", href:"vokabeltrainer.html?u=1" },
+              { icon:"🔀", titel:"Irregular Verbs", untertitel:"Past forms · Mock Test", href:"vokabeltrainer.html?u=irr" },
+              { icon:"🎒", titel:"Orange Line 2 · Unit 1", untertitel:"Holidays, feelings, past forms", href:"words-ol2-unit1.html" } ],
+
+  lehrer:`<p><b>Worum geht es?</b> Wiederholungs-Lernpfad (Revision path) für eine spontane Vertretung in Englisch Klasse 6 (Orange Line 2). Die Schüler wiederholen Unit 1 „Friends“ bis zum aktuellen Stand: Ferien-Wörter, simple past (Aussagen, Verneinung, Fragen, Kurzantworten), Gefühle, mine / yours / his / hers, Adjektiv oder Adverb, die Geschichte „A lucky day for Luke“ (Buch S. 18–19) und eine E-Mail über den besten Tag. Sie arbeiten allein mit iPad, Buch und Heft. Die App führt sie Schritt für Schritt; die nächste Station öffnet sich erst, wenn die vorige erledigt ist.</p>
+    <p><b>Was die Vertretung tun muss:</b></p>
+    <ol><li>Darauf achten, dass alle <b>Buch, Heft und Stift</b> auf dem Tisch haben.</li>
+    <li>Die Schüler arbeiten leise. Ton nur mit Kopfhörern – alle Texte stehen auch zum Lesen da.</li>
+    <li><b>Einzelstunde:</b> Die Schüler kommen etwa bis Station 5. Den Rest machen sie beim nächsten Mal – der Fortschritt bleibt auf dem iPad gespeichert.</li>
+    <li><b>5 Minuten vor Schluss:</b> Alle tippen oben auf <b>🏁 Finished?</b>, tragen ihr Kürzel ein und zeigen den <b>QR-Code</b>. Bitte abfotografieren oder mit <i>ergebnisse.html</i> scannen.</li>
+    <li>Wer früher fertig ist, macht die <b>Bonus-Spiele</b> (Vokabeln) unten auf der Seite.</li></ol>
+    <table><tr><th>Min.</th><th>Station</th><th>Buch / Heft</th></tr>
+    <tr><td>0–3</td><td>1 Start</td><td>Infos zum Ablauf</td></tr>
+    <tr><td>3–11</td><td>2 Holiday words</td><td>–</td></tr>
+    <tr><td>11–22</td><td>3 What did you do? (simple past)</td><td>Heft: 5 Sätze „Last summer“</td></tr>
+    <tr><td>22–29</td><td>4 didn’t</td><td>–</td></tr>
+    <tr><td>29–38</td><td>5 Did you …? (Fragen, Kurzantworten)</td><td>–</td></tr>
+    <tr><td>38–44</td><td>6 How do you feel? (Gefühle)</td><td>–</td></tr>
+    <tr><td>44–52</td><td>7 mine / yours · good / well</td><td>–</td></tr>
+    <tr><td>52–60</td><td>8 A lucky day for Luke</td><td>Buch S. 18–19 · Heft: falsche Sätze verbessern</td></tr>
+    <tr><td>60–71</td><td>9 My best day</td><td>Heft: E-Mail (5 Punkte)</td></tr>
+    <tr><td>71–75</td><td>10 Final challenge</td><td>–</td></tr>
+    <tr><td>75–80</td><td>Ergebnis-Code zeigen</td><td>–</td></tr></table>
+    <p>Jede Heft-Aufgabe zeigt, wie der Kopf aussehen soll: links Unit 1, in der Mitte die Überschrift, rechts das Datum.</p>
+    <p><b>Falls die iPads nicht gehen:</b> Buch S. 18–19 lesen; ins Heft: 6 Sätze aus der Geschichte, die im simple past stehen, abschreiben und die Verben unterstreichen; danach 3 Fragen an Luke oder Gwen schreiben (Did you …? / Why did you …?). Zum Schluss eine E-Mail „My best day“ (wo, mit wem, Wetter, zwei Aktivitäten, wie es war).</p>`,
+
+  lernen: {
+    hol: { titel:"Holiday words", folien:[
+      {bild:"🏖️", titel:"Holidays", text:"to **sunbathe** on the beach · to **climb** a mountain · to **take** photos · to **buy** a souvenir · to **stay** in a hotel · to **pack** a suitcase", de:"am Strand sonnenbaden · einen Berg besteigen · Fotos machen · ein Souvenir kaufen · in einem Hotel übernachten · einen Koffer packen"},
+      {bild:"💬", titel:"How was your holiday?", text:"How was your holiday? – **Brilliant!** · **Not bad.** · **Boring.** · **Awful.**", de:"Wie waren deine Ferien? – Großartig! · Nicht schlecht. · Langweilig. · Furchtbar."}
+    ]},
+    past: { titel:"The simple past", folien:[
+      {bild:"⏰", titel:"Regular verbs: -ed", formel:"play | → | played", bsp:["We **visited** my grandparents.","I **stayed** in a hotel.","They **climbed** a mountain."], de:"Regelmäßige Verben bekommen **-ed**. Das simple past nimmst du für Dinge, die **vorbei** sind (yesterday, last summer)."},
+      {bild:"🔀", titel:"Irregular verbs", text:"go → **went** · take → **took** · eat → **ate** · buy → **bought** · sing → **sang** · feel → **felt** · see → **saw** · have → **had**", de:"Unregelmäßige Verben musst du lernen. Sie stehen in deinem Buch in der Liste der unregelmäßigen Verben."}
+    ]},
+    neg: { titel:"didn’t", folien:[
+      {bild:"🚫", titel:"Negative sentences", formel:"I | didn’t | go | to the beach.", bsp:["Luke **didn’t listen** to Gwen.","We **didn’t stay** in a hotel.","She **didn’t take** photos."], de:"Verneinung: **didn’t + Grundform**. Nach didn’t steht nie went oder played, sondern **go** oder **play**."},
+      {bild:"🙅", titel:"was → wasn’t", text:"The phone **wasn’t** in his pocket. · We **weren’t** at home.", de:"Bei **be**: was → **wasn’t**, were → **weren’t** (ohne didn’t)."}
+    ]},
+    q: { titel:"Did you …?", folien:[
+      {bild:"❓", titel:"Questions", formel:"Did | you | visit | your grandparents?", bsp:["**Did** you **go** to the beach?","**Where did** you **stay**?","**What did** you **eat**?"], de:"Fragen: **(Fragewort +) Did + Person + Grundform**."},
+      {bild:"💬", titel:"Short answers", text:"Did you go to the beach? – **Yes, I did.** / **No, I didn’t.** · Was it fun? – **Yes, it was.** / **No, it wasn’t.**", de:"Kurzantworten: **Yes, … did. / No, … didn’t.** Bei was / were: **Yes, … was. / No, … wasn’t.**"}
+    ]},
+    feel: { titel:"How do you feel?", folien:[
+      {bild:"😊", titel:"Feelings", text:"**relaxed** 😌 · **excited** 🤩 · **glad** 🙂 · **surprised** 😮 · **nervous** 😬 · **worried** 😟", de:"entspannt · aufgeregt, begeistert · froh · überrascht · nervös · besorgt"},
+      {bild:"😠", titel:"More feelings", text:"**angry** 😠 · **unhappy** 😞 · **confused** 😕 · **jealous** 😒 · **afraid** 😨", de:"wütend · unglücklich · verwirrt · eifersüchtig, neidisch · ängstlich"}
+    ]},
+    pos: { titel:"mine, yours, his, hers", folien:[
+      {bild:"🎒", titel:"Whose is it?", formel:"It’s my bag. | → | It’s mine.", bsp:["It’s **your** phone. → It’s **yours**.","It’s **his** comic. → It’s **his**.","It’s **her** ball. → It’s **hers**."], de:"Am Satzende ohne Nomen: **mine, yours, his, hers**. Bei his bleibt es gleich."}
+    ]},
+    adv: { titel:"good or well?", folien:[
+      {bild:"🐢", titel:"Adjective or adverb?", formel:"a careful girl | · | She writes carefully.", bsp:["She is a **good** singer. – She sings **well**.","Be **careful**! – Write **carefully**.","He was **nervous**. – He looked at me **nervously**."], de:"Das **Adjektiv** beschreibt ein Nomen (Wer? Was?). Das **Adverb** beschreibt ein Verb (**Wie** macht man etwas?). Meist: Adjektiv + **-ly**. Achtung: good → **well**."}
+    ]},
+    day: { titel:"My best day – an e-mail", folien:[
+      {bild:"✉️", titel:"Five points", text:"1 **Where** were you? · 2 **Who** was with you? · 3 How was the **weather**? · 4 **Two things** you did · 5 How did you **like** it?", de:"1 Wo warst du? · 2 Wer war dabei? · 3 Wie war das Wetter? · 4 Zwei Dinge, die du gemacht hast · 5 Wie hat es dir gefallen?"},
+      {bild:"📌", titel:"Start and end", text:"**Dear** Emma, / **Hi** Tom, … · **Love**, / **Best wishes**, + your name", de:"Anfang: Dear … / Hi … · Ende: Love, / Best wishes, und dein Name."}
+    ]}
+  },
+
+  levels: [
+    /* ---------- 1 Start ---------- */
+    { id:"start", typ:"auftrag", icon:"🚩", titel:"Get ready", art:"How it works", bild:"🎒", punkte:0, warte:20,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome to the **Coral Trail**! Today you practise **Unit 1** on your own.",
+      anleitungDe:"Willkommen auf dem **Coral Trail**! Heute wiederholst du **Unit 1** selbstständig.",
+      aufgaben:[
+        {en:"Put your **book**, your **exercise book** and a **pen** on your table.", de:"Leg dein **Buch**, dein **Heft** und einen **Stift** auf den Tisch."},
+        {en:"Do the steps **one after the other**. The next step opens when you finish one.", de:"Mach die Schritte **nacheinander**. Der nächste Schritt geht auf, wenn du einen fertig hast."},
+        {en:"📖 = work with your book · ✏️ = write in your exercise book · 🎮 = play and collect flags", de:"📖 = mit dem Buch arbeiten · ✏️ = ins Heft schreiben · 🎮 = spielen und Flaggen sammeln"},
+        {en:"Work **quietly**. Need German? Tap the **flag** 🇩🇪 on a card.", de:"Arbeite **leise**. Deutsche Hilfe bekommst du mit der **Flagge** auf jeder Karte."}
+      ]},
+
+    /* ---------- 2 Holiday words ---------- */
+    { id:"holq", typ:"quiz", lernen:"hol", icon:"🏖️", titel:"Holiday fun", art:"Holiday words · 10 questions",
+      anleitung:"What did they do on holiday? Choose the right words.",
+      anleitungDe:"Was haben sie in den Ferien gemacht? Wähle die richtigen Wörter.",
+      tipp:"sunbathe, climb, take photos, buy a souvenir, stay, pack, go shopping",
+      fragen:[
+        {q:"🧳 Before the holiday Mum put all our things in a big bag. She …", o:["packed a suitcase","climbed a mountain","bought a souvenir"], c:0, e:"She **packed a suitcase**."},
+        {q:"⛰️ We went up and up and up. We …", o:["went shopping","climbed a mountain","stayed at home"], c:1, e:"We **climbed a mountain**."},
+        {q:"☀️🏖️ I was in the sun on the beach all day. I …", o:["sunbathed","packed","visited a museum"], c:0, e:"I **sunbathed** on the beach."},
+        {q:"📸 I had my phone with me all day. I …", o:["started a band","took photos","went shopping"], c:1, e:"I **took photos**."},
+        {q:"🏨 We slept in room 204 and had breakfast there. We …", o:["stayed in a hotel","stayed on a farm","stayed at home"], c:0, e:"We **stayed in a hotel**."},
+        {q:"✈️ We went from Germany to Spain by plane. We …", o:["went by bus","climbed a mountain","went to another country"], c:2, e:"We **went to another country**."},
+        {q:"🎁 I wanted something to take home for my friend. I …", o:["bought a souvenir","got married","took photos"], c:0, e:"I **bought a souvenir**."},
+        {q:"🎸 My cousin and his friends play music together now. They …", o:["went hiking","sunbathed","started a band"], c:2, e:"They **started a band**."},
+        {q:"⛺ We didn’t stay in a hotel. We slept in a tent. We …", o:["went camping","went skiing","went shopping"], c:0, e:"We **went camping**."},
+        {q:"How was your holiday? 😃 – …!", o:["Awful","Brilliant","Boring"], c:1, e:"😃 = **Brilliant!**"}
+      ]},
+    { id:"holmem", typ:"memory", icon:"🧠", titel:"Holiday pairs", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Wörter aus Unit 1, Station 1.",
+      paare:[ {a:"to pack a suitcase", b:"einen Koffer packen", alt:["pack a suitcase"]}, {a:"to climb a mountain", b:"einen Berg besteigen", alt:["climb a mountain"]},
+              {a:"to take photos", b:"Fotos machen", alt:["take photos"]}, {a:"to go shopping", b:"einkaufen gehen", alt:["go shopping"]},
+              {a:"to get married", b:"heiraten", alt:["get married"]}, {a:"wedding", b:"Hochzeit"},
+              {a:"grandparents", b:"Großeltern"}, {a:"summer", b:"Sommer"} ]},
+
+    /* ---------- 3 Simple past: statements ---------- */
+    { id:"irr", typ:"quiz", lernen:"past", icon:"🔀", titel:"Irregular verbs", art:"Simple past · 12 questions",
+      anleitung:"What is the **simple past**? Choose the right form.",
+      anleitungDe:"Wie heißt das **simple past**? Wähle die richtige Form.",
+      tipp:"Unregelmäßige Verben musst du auswendig wissen.",
+      fragen:[
+        {q:"**go** → yesterday I …", o:["went","goed","goes"], c:0, e:"go → **went**"},
+        {q:"**take** → yesterday I …", o:["taked","took","takes"], c:1, e:"take → **took**"},
+        {q:"**eat** → yesterday I …", o:["eated","eats","ate"], c:2, e:"eat → **ate**"},
+        {q:"**buy** → yesterday I …", o:["bought","buyed","brought"], c:0, e:"buy → **bought**"},
+        {q:"**sing** → yesterday I …", o:["singed","sang","sings"], c:1, e:"sing → **sang**"},
+        {q:"**feel** → yesterday I …", o:["felt","feeled","fell"], c:0, e:"feel → **felt**"},
+        {q:"**bring** → yesterday I …", o:["bringed","bought","brought"], c:2, e:"bring → **brought**"},
+        {q:"**lose** → yesterday I …", o:["losed","lost","lose"], c:1, e:"lose → **lost**"},
+        {q:"**see** → yesterday I …", o:["saw","seed","sees"], c:0, e:"see → **saw**"},
+        {q:"**give** → yesterday I …", o:["gived","gave","give"], c:1, e:"give → **gave**"},
+        {q:"**have** → yesterday I …", o:["haved","has","had"], c:2, e:"have → **had**"},
+        {q:"**meet** → yesterday I …", o:["met","meeted","meat"], c:0, e:"meet → **met**"}
+      ]},
+    { id:"pastsort", typ:"sortieren", icon:"🗂️", titel:"Regular or irregular?", art:"Sort the verbs", bisRichtig:true,
+      anleitung:"Is the simple past form **regular** (-ed) or **irregular**? Tap the right group. Play until every verb is right.",
+      anleitungDe:"Ist die simple-past-Form **regelmäßig** (-ed) oder **unregelmäßig**? Tippe auf die richtige Gruppe. Spiel, bis alle Verben richtig sind.",
+      tipp:"regular: visit → visited · irregular: go → went",
+      koerbe:[ {t:"regular (-ed)", info:"✅", tipp:"visited, stayed …"}, {t:"irregular", info:"🔀", tipp:"went, took …"} ],
+      items:[ {t:"visited", k:0}, {t:"stayed", k:0}, {t:"climbed", k:0}, {t:"packed", k:0}, {t:"phoned", k:0}, {t:"shouted", k:0},
+              {t:"went", k:1}, {t:"took", k:1}, {t:"ate", k:1}, {t:"sang", k:1}, {t:"slept", k:1}, {t:"woke up", k:1} ]},
+    { id:"heft1", typ:"auftrag", icon:"✏️", titel:"Last summer", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"Unit 1", mitte:"Last summer" },
+      anleitung:"What did you do **last summer**? Write in your **exercise book**.",
+      anleitungDe:"Was hast du **letzten Sommer** gemacht? Schreib in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 1 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 1, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Write **5 sentences** in the simple past: **2 regular** verbs (-ed) and **3 irregular** verbs.", de:"Schreib **5 Sätze** im simple past: **2 regelmäßige** Verben (-ed) und **3 unregelmäßige** Verben."},
+        {en:"**Underline** the verbs: green = regular, red = irregular.", de:"**Unterstreiche** die Verben: grün = regelmäßig, rot = unregelmäßig."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["Last summer we **visited** my grandparents.","We **went** to the beach every day.","I **took** a lot of photos."] }},
+
+    /* ---------- 4 didn't ---------- */
+    { id:"negq", typ:"quiz", lernen:"neg", icon:"🚫", titel:"Say what didn’t happen", art:"Negative sentences · 8 questions",
+      anleitung:"Choose the right **negative** form.",
+      anleitungDe:"Wähle die richtige **Verneinung**.",
+      tipp:"didn’t + Grundform: didn’t go, didn’t take · be: wasn’t / weren’t",
+      fragen:[
+        {q:"Luke ___ to Gwen on the bus.", o:["didn’t listen","didn’t listened","not listened"], c:0, alt:["did not listen"], e:"Luke **didn’t listen** to Gwen."},
+        {q:"We ___ in a hotel. We slept in a tent.", o:["didn’t stayed","didn’t stay","don’t stayed"], c:1, alt:["did not stay"], e:"We **didn’t stay** in a hotel."},
+        {q:"I ___ a souvenir. I had no money.", o:["didn’t bought","not bought","didn’t buy"], c:2, alt:["did not buy"], e:"I **didn’t buy** a souvenir."},
+        {q:"The phone ___ in his pocket.", o:["wasn’t","didn’t","weren’t"], c:0, alt:["was not"], e:"be → The phone **wasn’t** in his pocket."},
+        {q:"My parents ___ to the concert.", o:["didn’t went","didn’t go","not go"], c:1, alt:["did not go"], e:"They **didn’t go** to the concert."},
+        {q:"She ___ any photos.", o:["didn’t take","didn’t took","not took"], c:0, alt:["did not take"], e:"She **didn’t take** any photos."},
+        {q:"We ___ at home last weekend.", o:["wasn’t","didn’t","weren’t"], c:2, alt:["were not"], e:"we → **weren’t**"},
+        {q:"Holly ___ well. She stayed in bed.", o:["didn’t feel","didn’t felt","wasn’t feel"], c:0, alt:["did not feel"], e:"Holly **didn’t feel** well."}
+      ]},
+    { id:"negbau", typ:"satzbau", icon:"🧱", titel:"Build the sentences", art:"didn’t · 4 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"Person + didn’t + Grundform + Rest",
+      saetze:[
+        {w:["I","didn’t","climb","the","mountain."], hint:"Ich bin nicht auf den Berg gestiegen."},
+        {w:["Luke","didn’t","enjoy","his","dinner."], hint:"Luke hat sein Abendessen nicht genossen."},
+        {w:["We","didn’t","go","shopping","in","the","city."], hint:"Wir sind nicht in der Stadt einkaufen gegangen."},
+        {w:["My","cousin","didn’t","understand","the","game."], hint:"Mein Cousin hat das Spiel nicht verstanden."}
+      ]},
+
+    /* ---------- 5 Did you …? ---------- */
+    { id:"qbau", typ:"satzbau", lernen:"q", icon:"❓", titel:"Build the questions", art:"Questions · 5 sentences",
+      anleitung:"Tap the words in the right order. Make a **question**.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an. Bilde eine **Frage**.",
+      tipp:"(Fragewort) + Did + Person + Grundform …?",
+      regel:"You **went** … → **Did** you **go** …? · Where **did** you **stay**?",
+      saetze:[
+        {w:["Did","you","visit","your","grandparents?"], hint:"Hast du deine Großeltern besucht?"},
+        {w:["Where","did","you","stay?"], hint:"Wo habt ihr übernachtet?"},
+        {w:["What","did","you","eat?"], hint:"Was hast du gegessen?"},
+        {w:["Did","Gwen","find","the","phone?"], hint:"Hat Gwen das Handy gefunden?"},
+        {w:["Was","the","weather","good?"], hint:"War das Wetter gut?"}
+      ]},
+    { id:"short", typ:"quiz", icon:"💬", titel:"Short answers", art:"Yes, … did. / No, … didn’t. · 8 questions",
+      anleitung:"Choose the right **short answer**.",
+      anleitungDe:"Wähle die richtige **Kurzantwort**.",
+      tipp:"Did …? → did / didn’t · Was …? → was / wasn’t · Were …? → were / weren’t",
+      fragen:[
+        {q:"Did you go to the beach? – Yes, ___.", o:["I did","I was","I do"], c:0, e:"Did …? – Yes, **I did**."},
+        {q:"Did your parents stay in a hotel? – No, ___.", o:["they weren’t","they didn’t","they don’t"], c:1, e:"Did …? – No, **they didn’t**."},
+        {q:"Was the weather good? – Yes, ___.", o:["it did","it does","it was"], c:2, e:"Was …? – Yes, **it was**."},
+        {q:"Did Luke listen to Gwen? – No, ___.", o:["he didn’t","he wasn’t","she didn’t"], c:0, e:"Luke → **he didn’t**."},
+        {q:"Were you nervous? – No, ___.", o:["I didn’t","I wasn’t","I weren’t"], c:1, e:"Were you …? – No, **I wasn’t**."},
+        {q:"Did Gwen help Luke? – Yes, ___.", o:["she did","he did","she was"], c:0, e:"Gwen → **she did**."},
+        {q:"Did you take photos? – No, ___.", o:["I wasn’t","I don’t","I didn’t"], c:2, e:"Did …? – No, **I didn’t**."},
+        {q:"Was the concert boring? – No, ___.", o:["it didn’t","it wasn’t","it weren’t"], c:1, e:"Was …? – No, **it wasn’t**."}
+      ]},
+
+    /* ---------- 6 Feelings ---------- */
+    { id:"feelq", typ:"quiz", lernen:"feel", icon:"😊", titel:"Feelings quiz", art:"Feelings · 8 questions",
+      anleitung:"Read the situation. How do you feel? Choose the right word.",
+      anleitungDe:"Lies die Situation. Wie fühlst du dich? Wähle das richtige Wort.",
+      tipp:"relaxed, excited, glad, surprised, nervous, worried, angry, unhappy, confused, jealous, afraid",
+      fragen:[
+        {q:"Tomorrow we fly to another country! I’m …", o:["excited","jealous","confused"], c:0, e:"I’m **excited**."},
+        {q:"My friend has got a new phone. I want it too! I’m …", o:["relaxed","jealous","glad"], c:1, e:"I’m **jealous**."},
+        {q:"My brother ruined my comic on purpose. I’m …", o:["relaxed","glad","angry"], c:2, e:"I’m **angry**."},
+        {q:"I lie in the sun on the beach with a good book. I’m …", o:["relaxed","nervous","worried"], c:0, e:"I’m **relaxed**."},
+        {q:"It’s 10 o’clock and my little sister isn’t home. I’m …", o:["glad","worried","excited"], c:1, e:"I’m **worried**."},
+        {q:"I don’t understand the question. I’m …", o:["surprised","jealous","confused"], c:2, e:"I’m **confused**."},
+        {q:"A big dog runs to me. I’m …", o:["afraid","relaxed","glad"], c:0, e:"I’m **afraid**."},
+        {q:"My grandparents came to my party – I didn’t know! I’m …", o:["angry","surprised","nervous"], c:1, e:"I’m **surprised**."}
+      ]},
+
+    /* ---------- 7 mine / yours · good / well ---------- */
+    { id:"posq", typ:"quiz", lernen:"pos", icon:"🎒", titel:"Whose is it?", art:"mine, yours, his, hers · 6 questions",
+      anleitung:"Choose **mine, yours, his** or **hers**.",
+      anleitungDe:"Wähle **mine, yours, his** oder **hers**.",
+      tipp:"my → mine · your → yours · his → his · her → hers",
+      fragen:[
+        {q:"This is my phone. It’s ___.", o:["mine","my","hers"], c:0, e:"my phone → It’s **mine**."},
+        {q:"Is this your ball, Tom? – Yes, it’s ___.", o:["yours","mine","hers"], c:1, e:"Tom says: It’s **mine**."},
+        {q:"That’s Holly’s bag. It’s ___.", o:["his","her","hers"], c:2, e:"Holly → It’s **hers**."},
+        {q:"Dave lent me his comic. It’s ___.", o:["his","hers","mine"], c:0, e:"Dave → It’s **his**."},
+        {q:"Can I borrow your pen? I lost ___.", o:["yours","mine","hers"], c:1, e:"I lost **mine** (= my pen)."},
+        {q:"Gwen, is this phone ___? – No, it’s Luke’s.", o:["your","hers","yours"], c:2, e:"Gwen, is this **yours**?"}
+      ]},
+    { id:"advq", typ:"quiz", lernen:"adv", icon:"🐢", titel:"Adjective or adverb?", art:"good or well? · 8 questions", fest:true,
+      anleitung:"Choose the **adjective** or the **adverb**.",
+      anleitungDe:"Wähle das **Adjektiv** oder das **Adverb**.",
+      tipp:"Nomen beschreiben → Adjektiv · Verb beschreiben (Wie?) → Adverb (-ly) · good → well",
+      E:{},
+      fragen:[
+        {q:"Gwen is a ___ friend.", o:["good","well"], c:0, e:"friend (Nomen) → **good**."},
+        {q:"Holly sings very ___.", o:["good","well"], c:1, e:"sings (Verb) → **well**."},
+        {q:"Please write ___.", o:["careful","carefully"], c:1, e:"write (Verb) → **carefully**."},
+        {q:"Be ___ on the stairs!", o:["careful","carefully"], c:0, e:"be → Adjektiv: **careful**."},
+        {q:"Luke ___ looked in his pocket.", o:["nervous","nervously"], c:1, e:"looked (Wie?) → **nervously**."},
+        {q:"The dog was very ___.", o:["angry","angrily"], c:0, e:"was → Adjektiv: **angry**."},
+        {q:"We waited ___ at the bus stop.", o:["happy","happily"], c:1, e:"waited (Wie?) → **happily**."},
+        {q:"The weather was ___.", o:["terrible","terribly"], c:0, e:"was → Adjektiv: **terrible**."}
+      ]},
+
+    /* ---------- 8 Reading ---------- */
+    { id:"read", typ:"quiz", icon:"📖", titel:"A lucky day for Luke", art:"Book p. 18–19 · right or wrong? · 10 questions", fest:true,
+      anleitung:"Open your book at **page 18**. Read the story **A lucky day for Luke**. Then: right or wrong?",
+      anleitungDe:"Schlag dein Buch auf **Seite 18** auf. Lies die Geschichte **A lucky day for Luke**. Dann: richtig oder falsch?",
+      tipp:"Die Antworten stehen in der Geschichte auf S. 18–19.",
+      E:{},
+      fragen:[
+        {q:"Luke and Gwen were on the bus.", o:["right","wrong"], c:0, e:"**Right.**"},
+        {q:"Luke listened to Gwen on the bus.", o:["right","wrong"], c:1, e:"**Wrong.** He didn’t listen to her. He played a game."},
+        {q:"Luke played a game on his phone.", o:["right","wrong"], c:0, e:"**Right.**"},
+        {q:"Luke had a very bad score in the game.", o:["right","wrong"], c:1, e:"**Wrong.** He had a very high score."},
+        {q:"At the bus stop, the phone wasn’t in his pocket.", o:["right","wrong"], c:0, e:"**Right.**"},
+        {q:"Luke phoned the bus company.", o:["right","wrong"], c:0, e:"**Right.**"},
+        {q:"Luke enjoyed his dinner.", o:["right","wrong"], c:1, e:"**Wrong.** He didn’t enjoy his dinner."},
+        {q:"Luke was unhappy at dinner.", o:["right","wrong"], c:0, e:"**Right.**"},
+        {q:"Gwen took Luke’s phone home and didn’t give it back.", o:["right","wrong"], c:1, e:"**Wrong.** Gwen gave Luke his phone."},
+        {q:"In the end, Luke was very happy.", o:["right","wrong"], c:0, e:"**Right.**"}
+      ]},
+    { id:"heft2", typ:"auftrag", icon:"✏️", titel:"Correct the sentences", art:"Exercise book", bild:"✏️", buch:"page 18–19", material:["📖 Book","✏️ Exercise book"], punkte:2, warte:120, kopf:{ links:"Unit 1", mitte:"A lucky day for Luke" },
+      anleitung:"Write the **true** sentences in your **exercise book**.",
+      anleitungDe:"Schreib die **richtigen** Sätze in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 1 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 1, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Correct these sentences: 1 Luke listened to Gwen. · 2 Luke had a very bad score. · 3 Luke enjoyed his dinner.", de:"Verbessere diese Sätze: 1 Luke hörte Gwen zu. · 2 Luke hatte einen sehr schlechten Punktestand. · 3 Luke genoss sein Abendessen."},
+        {en:"Write a **negative** sentence and a **true** sentence each time.", de:"Schreib jedes Mal einen **verneinten** Satz und einen **richtigen** Satz."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["Luke **didn’t listen** to Gwen. He **played** a game on his phone."] },
+      loesung:{ titel:"✅ Check", zeilen:["1 Luke **didn’t listen** to Gwen. He **played** a game on his phone.","2 Luke **didn’t have** a bad score. He **had** a very high score.","3 Luke **didn’t enjoy** his dinner. He **was** unhappy."] }},
+
+    /* ---------- 9 My best day ---------- */
+    { id:"day", typ:"tippbau", lernen:"day", icon:"✍️", titel:"Mia’s best day", art:"Type the sentences · 5 sentences",
+      anleitung:"Look at Mia’s notes. **Type** the sentences in the simple past. After 3 tries you can get help.",
+      anleitungDe:"Schau dir Mias Notizen an. **Tippe** die Sätze im simple past ein. Nach 3 Versuchen kannst du Hilfe holen.",
+      tipp:"Selbst getippt = 2 Flaggen, mit Hilfe = 1 Flagge. Achte auf die simple-past-Formen.",
+      karte:"📍 <b>go</b> to the beach · 👨‍👩‍👧 with my <b>cousin</b> · ☀️ the weather: <b>sunny</b> · 🏐 <b>play</b> beach volleyball · 🍦 <b>eat</b> ice cream · 😃 it: <b>brilliant</b>",
+      saetze:[
+        {aufgabe:"📍 **Where?**", hint:"Ich bin an den Strand gegangen.", w:["I","went","to","the","beach."], alt:["I went to the beach"]},
+        {aufgabe:"👨‍👩‍👧 **Who?**", hint:"Mein Cousin war bei mir.", w:["My","cousin","was","with","me."], alt:["I was with my cousin.","I went with my cousin."]},
+        {aufgabe:"☀️ **Weather?**", hint:"Das Wetter war sonnig.", w:["The","weather","was","sunny."], alt:["It was sunny."]},
+        {aufgabe:"🏐 + 🍦 **What did you do?**", hint:"Wir spielten Beachvolleyball und aßen Eis.", w:["We","played","beach","volleyball","and","ate","ice","cream."], alt:["We played beach volleyball and we ate ice cream."]},
+        {aufgabe:"😃 **How was it?**", hint:"Es war großartig!", w:["It","was","brilliant!"], alt:["It was brilliant.","The day was brilliant!"]}
+      ]},
+    { id:"heft3", typ:"auftrag", icon:"✉️", titel:"Write your e-mail", art:"Exercise book", bild:"✉️", material:["✏️ Exercise book"], punkte:2, warte:240, kopf:{ links:"Unit 1", mitte:"My best day" },
+      anleitung:"Write an **e-mail** to a friend about **your best day** in the holidays.",
+      anleitungDe:"Schreib eine **E-Mail** an einen Freund / eine Freundin über **deinen besten Tag** in den Ferien.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 1 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 1, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Start with **Dear … / Hi …** and end with **Love, / Best wishes,** and your name.", de:"Fang mit **Dear … / Hi …** an und hör mit **Love, / Best wishes,** und deinem Namen auf."},
+        {en:"Write about **5 points**: where · who · weather · two things you did · how you liked it.", de:"Schreib über **5 Punkte**: wo · wer · Wetter · zwei Dinge, die du gemacht hast · wie es dir gefallen hat."},
+        {en:"Use the **simple past**. Extra: one sentence with **didn’t** and one **feeling** (excited, relaxed …).", de:"Benutze das **simple past**. Extra: ein Satz mit **didn’t** und ein **Gefühl** (excited, relaxed …)."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["Hi Emma,","my best day was in August. I **went** to the beach with my family. The weather **was** hot. We **played** frisbee and **took** photos.","I **was** very relaxed. It **was** brilliant!","Love, Mia"] }},
+
+    /* ---------- 10 Final challenge ---------- */
+    { id:"final", typ:"quiz", icon:"🏆", titel:"Final challenge", art:"Quiz · 10 questions · 2 flags each", punkte:2,
+      anleitung:"Show what you know about Unit 1! Every right answer gives **2 flags**.",
+      anleitungDe:"Zeig, was du über Unit 1 weißt! Jede richtige Antwort gibt **2 Flaggen**.",
+      tipp:"Alles aus den Stationen 2 bis 9.",
+      fragen:[
+        {q:"Last summer we ___ in a tent.", o:["sleeped","slept","sleep"], c:1, e:"sleep → **slept**"},
+        {q:"I ___ my phone yesterday. Can you help me?", o:["lost","losed","lose"], c:0, e:"lose → **lost**"},
+        {q:"She ___ to the party. She was at home.", o:["didn’t went","didn’t go","not go"], c:1, alt:["did not go"], e:"**didn’t go**"},
+        {q:"___ you buy a souvenir?", o:["Were","Do","Did"], c:2, e:"**Did** you buy …?"},
+        {q:"Did Tom phone you? – Yes, ___.", o:["he did","he was","he phoned"], c:0, e:"**Yes, he did.**"},
+        {q:"I have a test tomorrow. I’m very …", o:["relaxed","nervous","glad"], c:1, e:"I’m **nervous**."},
+        {q:"Is this Holly’s comic? – Yes, it’s ___.", o:["her","his","hers"], c:2, e:"It’s **hers**."},
+        {q:"Luke plays football very ___.", o:["well","good","goodly"], c:0, e:"play (Verb) → **well**."},
+        {q:"Never mind! = …", o:["Das ist ungerecht!","Macht nichts.","Hör auf!"], c:1, e:"Never mind. = **Macht nichts.**"},
+        {q:"How was your holiday? – 😃 …", o:["Awful.","Boring.","Awesome!"], c:2, e:"😃 = **Awesome!**"}
+      ]},
+
+    /* ---------- Bonus: Vokabeln ---------- */
+    { id:"vfeel", typ:"memory", icon:"😊", titel:"Feelings", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Wörter aus Unit 1, Station 2.",
+      paare:[ {a:"surprised", b:"überrascht"}, {a:"worried", b:"besorgt"}, {a:"angry", b:"wütend"}, {a:"glad", b:"froh"},
+              {a:"excited", b:"aufgeregt; begeistert"}, {a:"confused", b:"verwirrt"}, {a:"jealous", b:"eifersüchtig; neidisch"}, {a:"afraid", b:"ängstlich"} ]},
+    { id:"vphr", typ:"memory", icon:"💬", titel:"Everyday English", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Sätze aus Unit 1.",
+      paare:[ {a:"Never mind.", b:"Macht nichts."}, {a:"Don’t worry.", b:"Mach dir keine Sorgen."}, {a:"What’s wrong?", b:"Was ist los?"}, {a:"It doesn’t matter.", b:"Es ist egal."},
+              {a:"That isn’t fair!", b:"Das ist ungerecht!"}, {a:"Stop it!", b:"Hör auf!"}, {a:"on purpose", b:"absichtlich"}, {a:"That’s what happened.", b:"Das ist passiert."} ]},
+    { id:"vrush", typ:"rush", icon:"⚡", titel:"Word rush", art:"German → English · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the English word? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt das Wort auf Englisch? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"Wörter aus Unit 1.",
+      items:[
+        {q:"ausleihen", o:["to borrow","to lend","to use"], c:0}, {q:"verlieren", o:["to understand","to lose","to bring"], c:1}, {q:"Streit", o:["wedding","club","argument"], c:2},
+        {q:"plötzlich", o:["suddenly","again","before"], c:0}, {q:"Tasche; Hosentasche", o:["stairs","pocket","hall"], c:1}, {q:"Abendessen", o:["takeaway","tuna","dinner"], c:2},
+        {q:"heiraten", o:["to get married","to get off","to get to know"], c:0}, {q:"vorsichtig", o:["silly","careful","polite"], c:1}, {q:"aufwachen", o:["to look up","to rush down","to wake up"], c:2},
+        {q:"Großeltern", o:["grandparents","parents","cousins"], c:0}, {q:"morgen", o:["tonight","tomorrow","summer"], c:1}, {q:"höflich", o:["glad","relaxed","polite"], c:2},
+        {q:"Warteschlange", o:["queue","stop","scene"], c:0}, {q:"benutzen", o:["to happen","to use","to show"], c:1}, {q:"wahr", o:["well","little","true"], c:2}
+      ]}
+  ]
+});
+</script>
+</body>
+</html>

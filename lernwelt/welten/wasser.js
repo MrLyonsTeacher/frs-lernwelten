@@ -250,6 +250,8 @@ export function build(A){
 
   // ---------- Weißer Säulenturm (abgebrochen) mit Korallen obendrauf ----------
   { const [tx,tz] = TOWER, y=G;
+    // Lernpfad (nur sichtbar, wenn per 🔑-Freigabe geöffnet): der weiße Säulenturm am Coral Trail
+    S.lesson = {x:tx, z:tz, r:6, col:0xFF8A5A, ort:"Coral Trail · White Tower", top:[tx, y+36, tz], base:y+12, lift:2, cam:{pos:[tx+22,y+28,tz+52], look:[tx+4,y+16,tz]}};
     cyl(tx,y,tz,4.2,2,"marbleB"); ring(tx,y+1,tz,4.2,"trim");
     for(let h=2;h<30;h++){ const broken = h>24 && ((h-24)*2 > (Math.atan2(0,1)+3)) ; ring(tx,y+h,tz,3.2,(X,Y,Z)=>{ const a=Math.atan2(Z-tz,X-tx); if(h>24 && Math.sin(a*2+1)*3+27 < h) return null; return (Math.round((a+Math.PI)/(Math.PI*2)*16))%2 ? "pillar" : "marble"; }, 1.6); }
     for(const hh of [9,18]) ring(tx,y+hh,tz,3.8,"trim");

@@ -92,7 +92,8 @@ const FRS = {
         { id:"v6t5", kat:"vocabulary", titel:"Vocab Trainer: Unit 5", untertitel:"In the news · Mock Test", grp:"test", pfad:"englisch/klasse6/vokabeltrainer.html?u=5", icon:"📰", max:50 },
         { id:"v6ti", kat:"vocabulary", titel:"Irregular Verbs", untertitel:"Past forms · Mock Test", grp:"test", pfad:"englisch/klasse6/vokabeltrainer.html?u=irr", icon:"🔀", max:50 },
         { id:"lon6", kat:"country",    titel:"London Explorer",          untertitel:"Sights, the Tube & history",        pfad:"englisch/klasse6/london-explorer.html",      icon:"🎡", max:50 },
-        { id:"fd6",  kat:"country",    titel:"The Galley Café",          untertitel:"Food & drink",                      pfad:"englisch/klasse6/food-and-drink.html",       icon:"🍟", max:54 }
+        { id:"fd6",  kat:"country",    titel:"The Galley Café",          untertitel:"Food & drink",                      pfad:"englisch/klasse6/food-and-drink.html",       icon:"🍟", max:54 },
+        { id:"pf6n1", kat:"lesson", titel:"Revision path: Unit 1", untertitel:"Friends: holidays, simple past, feelings · book p. 18–19", pfad:"englisch/klasse6/lernpfad-revision-unit1.html", icon:"🔁", max:170 }
       ]},
       { k:7,  id:"e7",  themen:[
         { id:"adv7", kat:"grammar", titel:"The Gem Polishers", untertitel:"Adjectives & adverbs", pfad:"englisch/klasse7/adjectives-adverbs.html", icon:"⛏️", max:55 },
