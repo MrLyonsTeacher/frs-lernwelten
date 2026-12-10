@@ -262,6 +262,7 @@ function exam(){
     const st = take(LTXT.s, 6);
     h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(6)}</div>
       <div class="listen"><button class="btn" type="button" data-a="play">▶ Listen</button><span class="small">Hör gut zu (Kopfhörer!). Du darfst den Dialog <b>zweimal</b> anhören. <span id="plays">0/2</span></span></div>
+      <p class="small" id="lishelp" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Stummschalter / Fokus-Modus am iPad ausschalten und noch einmal tippen. In Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen kann eine englische Stimme geladen werden.</p>
       <div class="task">Right or wrong? <small>Richtig oder falsch?</small></div>`;
     st.forEach(([s,r],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${mc("lis", s, r?"right":"wrong", [r?"wrong":"right"]).replace('class="mcrow"','class="mcrow"')}</div>`; });
   }
@@ -311,25 +312,48 @@ function exam(){
     <div class="row" style="margin-top:18px"><button class="btn gold" data-a="submit">Abgeben und auswerten</button></div></section>`;
   let plays = 0;
   V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
-    if(b.dataset.a==="play"){ if(plays>=2) return; plays++; $("#plays").textContent = plays+"/2"; if(plays>=2) b.disabled = true; speakDialog(LTXT.lines); return; }
-    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ try{ speechSynthesis.cancel(); }catch(e){} home(); } return; }
+    if(b.dataset.a==="play"){ if(plays>=2 || SPEAKING) return; b.disabled = true; b.textContent = "🔊 …";
+      let counted = false;
+      speakDialog(LTXT.lines, () => { counted = true; plays++; $("#plays").textContent = plays+"/2"; },
+        ok => { b.textContent = "▶ Listen"; b.disabled = plays>=2; if(!ok && !counted) $("#lishelp").hidden = false; });
+      return; }
+    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); home(); } return; }
     if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; result(maxPts); } };
 }
 
-/* Vorlesen: zwei Stimmen (wenn vorhanden) */
-function speakDialog(lines){
-  try{ speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v=>/^en(-|_)GB/i.test(v.lang)), va = vs.length ? vs : speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
-    const who = [...new Set(lines.map(l=>l[0]))];
-    lines.forEach(([w,t])=>{ const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .88; const i = who.indexOf(w);
-      if(va.length) u.voice = va[i % va.length]; u.pitch = i ? 1.25 : .9; speechSynthesis.speak(u); });
-  }catch(e){ alert("Vorlesen geht auf diesem Gerät leider nicht."); }
+/* Vorlesen: Satz für Satz nacheinander (iPad/Safari verschluckt sonst Sätze in der Warteschlange), zwei Stimmen wenn vorhanden */
+const TTS = "speechSynthesis" in window && window.SpeechSynthesisUtterance;
+let VOICES = [];
+function loadVoices(){ try{ const all = speechSynthesis.getVoices().filter(v=>v.lang && /^en/i.test(v.lang.replace("_","-")));
+  const sc = v => (/en[-_]GB/i.test(v.lang)?50:0) + (/premium|enhanced|natural|neural/i.test(v.name)?100:0) + (/daniel|serena|kate|arthur|martha|google|samantha|karen|moira|tessa/i.test(v.name)?20:0)
+    - (/compact|eloquence|novelty|whisper|bad news|bells|boing|jester|organ|zarvox|trinoids|albert|fred|junior|ralph|grandma|grandpa|rocko|shelley|flo|reed|sandy|eddy|superstar|cellos|bubbles|wobble|good news|hysterical|pipe/i.test(v.name)?200:0);
+  VOICES = all.sort((x,y)=>sc(y)-sc(x)).filter((v,i,arr)=>sc(v)>-100 || arr.length<3); }catch(e){ VOICES = []; } }
+if(TTS){ loadVoices(); try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){} }
+let SPEAKING = false;
+function speakDialog(lines, onStart, onDone){
+  if(!TTS){ alert("Vorlesen geht in diesem Browser leider nicht. Bitte öffne die Seite in Safari oder Chrome."); onDone && onDone(false); return; }
+  loadVoices(); try{ speechSynthesis.cancel(); }catch(e){}
+  const who = [...new Set(lines.map(l=>l[0]))]; let i = 0, started = false; SPEAKING = true;
+  const next = () => { if(!SPEAKING) return; if(i>=lines.length){ SPEAKING = false; onDone && onDone(started); return; }
+    const [w,t] = lines[i++], k = who.indexOf(w), u = new SpeechSynthesisUtterance(t);
+    const v = VOICES.length ? VOICES[Math.min(k, VOICES.length-1)] : null;
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+    u.rate = .88; u.pitch = (VOICES.length>1) ? 1 : (k ? 1.3 : .85);
+    let done = false; const go = () => { if(done) return; done = true; clearTimeout(guard); setTimeout(next, 450); };
+    u.onstart = () => { if(!started){ started = true; onStart && onStart(); } };
+    u.onend = go; u.onerror = go;
+    const guard = setTimeout(go, 1500 + t.length*110);   // falls onend nie kommt (iOS)
+    try{ speechSynthesis.resume(); }catch(e){}
+    speechSynthesis.speak(u); };
+  setTimeout(next, 250);   // nach cancel() kurz warten, sonst wird der erste Satz auf iOS verschluckt
 }
+function stopSpeak(){ SPEAKING = false; try{ speechSynthesis.cancel(); }catch(e){} }
 
 const answerOf = x => x.kind==="mc" ? (document.querySelector(`input[name=q${x.n}]:checked`)||{}).value || "" : ($("#q"+x.n)||{}).value || "";
 
 /* ---------- Auswertung ---------- */
 function result(maxPts){
-  try{ speechSynthesis.cancel(); }catch(e){}
+  stopSpeak();
   let tot = 0; const per = {}, errs = [];
   for(const x of Q){ const mine = answerOf(x).trim(); let g;
     if(x.kind==="typ") g = grade(mine, x.ans); else g = norm(mine)===norm(x.sol) ? 2 : 0;
