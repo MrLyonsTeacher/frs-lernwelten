@@ -93,6 +93,7 @@ const FRS = {
         { id:"v6ti", kat:"vocabulary", titel:"Irregular Verbs", untertitel:"Past forms · Mock Test", grp:"test", pfad:"englisch/klasse6/vokabeltrainer.html?u=irr", icon:"🔀", max:50 },
         { id:"lon6", kat:"country",    titel:"London Explorer",          untertitel:"Sights, the Tube & history",        pfad:"englisch/klasse6/london-explorer.html",      icon:"🎡", max:50 },
         { id:"fd6",  kat:"country",    titel:"The Galley Café",          untertitel:"Food & drink",                      pfad:"englisch/klasse6/food-and-drink.html",       icon:"🍟", max:54 },
+        { id:"ka6u1", kat:"exam", titel:"Class test 2: Unit 1", untertitel:"Checklist · games · mock exam", pfad:"englisch/klasse6/ka2-mock-exam.html", icon:"🏆", max:65 },
         { id:"pf6n1", kat:"lesson", titel:"Revision path: Unit 1", untertitel:"Friends: holidays, simple past, feelings · book p. 18–19", pfad:"englisch/klasse6/lernpfad-revision-unit1.html", icon:"🔁", max:170 }
       ]},
       { k:7,  id:"e7",  themen:[
@@ -257,7 +258,7 @@ const FRS = {
 
 // Hilfsfunktionen
 // Grundbereiche + Zusatzbereiche (z. B. Lernpfad), sobald die Klasse dort Themen hat
-FRS.bereicheFuer = k => { const c = FRS.englisch.klassen.find(x => x.k === +k), extra = Object.keys(FRS.kategorien).filter(b => !FRS.grundBereiche.includes(b) && FRS.kategorien[b].nurFreigabe && c && c.themen.some(t => t.kat === b)); return FRS.grundBereiche.concat(extra); };
+FRS.bereicheFuer = k => { const c = FRS.englisch.klassen.find(x => x.k === +k), extra = Object.keys(FRS.kategorien).filter(b => !FRS.grundBereiche.includes(b) && (FRS.kategorien[b].nurFreigabe || b === "exam") && c && c.themen.some(t => t.kat === b)); return FRS.grundBereiche.concat(extra); };
 FRS.welt = k => FRS.welten[+k];
 FRS.klasse = k => FRS.englisch.klassen.find(x => x.k === +k);
 FRS.find = id => {

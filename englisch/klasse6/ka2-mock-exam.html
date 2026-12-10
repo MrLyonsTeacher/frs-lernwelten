@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Class test 2 · Mock exam – Water World</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--ink:#16305A;--card:#fff;--soft:#EEF5FF;--muted:#4A6A98;--accent:#3A78E0;--gold:#FFC24A;--ok:#1F9D55;--okbg:#DDF5E6;--bad:#D6402F;--badbg:#FDE4E0;--half:#FFF3CC;--line:#16305A;--track:#D2E2F6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#CFE4FF,#EAF4FF 55%,#F6FAFF) fixed;min-height:100dvh;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2.5px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top .back{font-family:Fredoka;font-weight:600;text-decoration:none;background:var(--gold);color:#2A1E06;padding:8px 14px;border-radius:12px;border:2px solid var(--line)}
+.top h1{margin:0;font-size:20px;flex:1;min-width:160px}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px}
+.panel{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 0 rgba(22,48,90,.15)}
+.panel h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+.hero{background:linear-gradient(135deg,#16305A,#2B5FA8);color:#fff}
+.hero h2{font-size:28px}.hero .sub{color:#D8E6FF}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:600 15px Lexend;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{font:700 17px Fredoka;padding:12px 20px;border-radius:14px;border:2.5px solid var(--line);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--ink)}.btn.gold{background:var(--gold);color:#2A1E06}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.topic{border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--soft)}
+.topic b{font:700 18px Fredoka;display:block}
+.topic .can{font-size:14px;margin:4px 0 8px}
+.topic .links{display:flex;flex-wrap:wrap;gap:6px}
+.topic .links a{font:600 13px Lexend;padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+.topic .score{float:right;font:700 14px Fredoka;padding:2px 8px;border-radius:999px;background:var(--track)}
+.part{margin:22px 0 6px;padding:8px 14px;border-radius:12px;background:var(--ink);color:#fff;font:600 19px Fredoka;display:flex;justify-content:space-between}
+.task{margin:14px 0 4px;font:600 17px Fredoka}
+.task small{display:block;font:400 13px Lexend;color:var(--muted)}
+.it{padding:10px 0;border-bottom:1px dashed #B8CCE8;font-size:17px;line-height:1.6}
+.it .n{display:inline-block;min-width:28px;font-weight:700;color:var(--muted)}
+.mcrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mcrow label{display:flex;gap:8px;align-items:center;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:16px}
+.mcrow input{width:20px;height:20px}
+.mcrow label:has(input:checked){background:#D9E8FF}
+.mcrow label.ok{background:var(--okbg);border-color:var(--ok)}.mcrow label.bad{background:var(--badbg);border-color:var(--bad)}
+input.t{font:600 17px Lexend;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);width:150px;max-width:100%}
+input.t.w{width:220px}
+input.t.ok{background:var(--okbg);border-color:var(--ok)}input.t.bad{background:var(--badbg);border-color:var(--bad)}input.t.half{background:var(--half);border-color:#C79200}
+select.t{font:600 16px Lexend;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+select.t.ok{background:var(--okbg);border-color:var(--ok)}select.t.bad{background:var(--badbg);border-color:var(--bad)}
+.sol{display:inline-block;margin-left:6px;font-size:14px;font-weight:700;color:var(--ok)}
+.text{background:#FFFDF4;border:2px solid #E5D7A8;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.7;white-space:pre-line}
+.listen{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:12px 14px}
+textarea{width:100%;min-height:220px;font:16px Lexend;padding:12px;border-radius:14px;border:2px solid var(--line);color:var(--ink)}
+.check label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:16px}.check input{width:20px;height:20px;margin-top:2px}
+.res{text-align:center}
+.ring{width:180px;height:180px;border-radius:50%;margin:8px auto;display:grid;place-items:center;border:8px solid var(--line);background:#fff;font:700 50px Fredoka}
+.ring small{display:block;font:600 15px Fredoka;color:var(--muted)}
+.note{display:inline-block;font:700 26px Fredoka;padding:6px 18px;border-radius:16px;background:var(--gold);color:#2A1E06;border:2.5px solid var(--line)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;text-align:left}
+.bk div{padding:10px 12px;border-radius:14px;background:var(--soft);border:2px solid var(--line)}
+.bk .bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden;margin:6px 0}.bk .bar i{display:block;height:100%;background:var(--accent)}
+.bk a{font-size:13px}
+.err{width:100%;border-collapse:collapse}.err td{padding:6px 8px;border-bottom:1px solid #E8C8C4;font-size:14px;text-align:left;vertical-align:top}
+.small{font-size:13px;color:var(--muted)}
+.legend span{display:inline-block;padding:2px 8px;border-radius:8px;margin-right:6px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../welt.html?k=6&a=exam">← Water World</a><h1>🏆 Class test 2 · Unit 1 „Friends“</h1></div>
+<main class="wrap" id="v"></main>
+<script src="../../lernwelt/freigabe.js"></script>
+<script>
+/* Exam Prep Klasse 6 · KA 2 (Unit 1, Fr 18.12.2026): Checkliste mit Übungs-Links + Mock exam wie die echte KA
+   (Listening per Vorlesestimme, Reading, Vocabulary, Grammar, Writing-Selbstcheck). Aufgaben werden bei jedem Durchgang neu gemischt.
+   Nur Wortschatz aus Orange Line 1 + Orange Line 2 Unit 1. Niveaus G/M/E: G wählt aus, M tippt die Formen, E tippt fast alles. */
+"use strict";
+const ID = "ka6u1", K = 6;
+const $ = s => document.querySelector(s), V = $("#v");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const take = (a,n) => shuffle(a).slice(0,n);
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const norm = s => String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”]/g,"").replace(/\s+/g," ").trim();
+const lev = (a,b) => { const m=a.length,n=b.length; if(Math.abs(m-n)>1) return 2; const d=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=n;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[n]; };
+/* 2 = richtig · 1 = fast richtig (ein Tippfehler, gelb, kein Punkt) · 0 = falsch */
+const grade = (inp, answers) => { const x = norm(inp); if(!x) return 0; let best = 0; for(const a of answers.map(norm)){ if(x===a) return 2; if(a.length>=5 && lev(x,a)<=1) best = 1; } return best; };
+const NOTEN = [[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
+const noteOf = p => NOTEN.find(n=>p>=n[0]);
+
+/* Antwortpositionen: die richtige Antwort steht nie 4-mal hintereinander an derselben Stelle */
+let lastPos = [];
+function arrange(opts, correct){
+  for(let t=0;t<40;t++){ const o = shuffle(opts), pos = o.indexOf(correct);
+    if(!(lastPos.length>=3 && lastPos.slice(-3).every(p=>p===pos))){ lastPos.push(pos); return o; } }
+  const o = shuffle(opts); lastPos.push(o.indexOf(correct)); return o;
+}
+
+/* ---------- Übungs-Links (Checkliste M3) ---------- */
+const L = {
+  vt1:["🤝 Vocab Trainer: Unit 1","vokabeltrainer.html?u=1"], irr:["🔀 Irregular Verbs","vokabeltrainer.html?u=irr"], o21:["🎒 Orange Line 2 · Unit 1","words-ol2-unit1.html"],
+  life:["🐚 Word Reef: Everyday Life","word-reef-life.html"], sp:["⏰ Time Travel Agency","simple-past.html"], spn:["🔎 Shipwreck Detectives","shipwreck-detectives.html"],
+  adv:["🐠 Reef Describers","reef-describers.html"], pos:["🧳 Lost & Found Beach","lost-and-found.html"] };
+const TOPICS = [
+  {id:"lis", t:"Listening", can:"I can understand a dialogue about friends and holidays.", links:["o21"], buch:"Workbook Unit 1 · Mock exam Part 1"},
+  {id:"rea", t:"Reading", can:"I can understand a story about friends.", links:["o21"], buch:"Book p. 18–19"},
+  {id:"voc", t:"Vocabulary", can:"I know the words of Unit 1: family, holiday activities, feelings.", links:["vt1","o21","life"]},
+  {id:"adv", t:"Adjectives & adverbs", can:"I can say how someone does something: nice → nicely, good → well.", links:["adv"], buch:"GT p. 4–7"},
+  {id:"pos", t:"Possessive pronouns", can:"I can use mine, yours, his, hers, ours, theirs.", links:["pos"], buch:"GT p. 8–9"},
+  {id:"sp",  t:"Simple past: statements & negatives", can:"I can say what happened – and what didn’t happen.", links:["sp","irr"], buch:"GT p. 10–12"},
+  {id:"spq", t:"Simple past: questions & short answers", can:"I can ask: Did you …? Where did …? – and answer: Yes, I did.", links:["spn"], buch:"GT p. 13–15"},
+  {id:"wri", t:"Writing: an e-mail", can:"I can write an e-mail about my holidays (where, who, weather, two activities, how I liked it).", links:[], buch:"Your e-mail from lesson 4 · GT p. 16"}
+];
+
+/* ---------- Aufgabenpools ---------- */
+const LISTEN = [
+  { titel:"Holly’s weekend", lines:[["Tom","Hi Holly. How was your weekend?"],["Holly","Not bad. I went to a wedding with my parents. My cousin got married."],["Tom","Cool! Did you dance?"],["Holly","Yes, I did. But then I lost my bag."],["Tom","Oh no! Was your phone in it?"],["Holly","Yes, it was. I was really worried."],["Tom","Did you find it?"],["Holly","My grandfather found it under a table. He gave it back to me after the party."],["Tom","Lucky you!"]],
+    s:[["Holly went to a wedding with her parents.",1],["Holly’s sister got married.",0],["Holly didn’t dance at the wedding.",0],["Her phone was in her bag.",1],["Holly’s grandfather found the bag.",1],["The bag was in the garden.",0],["Holly was relaxed when she lost her bag.",0]] },
+  { titel:"Olivia’s summer", lines:[["Dave","Hi Olivia! Did you have a good summer?"],["Olivia","Yes, it was brilliant. We went to Wales."],["Dave","Did you stay in a hotel?"],["Olivia","No, we didn’t. We slept in a tent."],["Dave","Was the weather good?"],["Olivia","Yes, it was sunny every day. We climbed a mountain and I took a lot of photos."],["Dave","Did you buy a souvenir?"],["Olivia","Yes, I bought a T-shirt for my brother. But he didn’t like it!"]],
+    s:[["Olivia’s summer was brilliant.",1],["Olivia and her family stayed in a hotel.",0],["The weather was bad.",0],["They climbed a mountain.",1],["Olivia took a lot of photos.",1],["Olivia bought a T-shirt for her sister.",0],["Her brother didn’t like the souvenir.",1]] }
+];
+const READ = [
+  { titel:"The new girl", text:`Last Monday a new girl came to Mia’s class. Her name was Lena and she was from Germany. She was very nervous because she didn’t know the other students.
+In the break Lena was alone in the playground. Mia felt sorry for her. She went to Lena and said, “Hi! Do you want to play basketball with us?”
+Lena was glad. “Yes, please! I played basketball at my old school.” They played together and Lena was really good.
+After school Mia and Lena walked home together. Lena said, “Thank you, Mia. I was so worried this morning. Now I’m glad.”
+On Friday Lena invited Mia to her house. They ate pizza and watched a film. “It’s good to have a new friend,” said Mia.`,
+    gist:["How two girls made friends",["A basketball game at school","A trip to Germany"]],
+    s:[["Lena was from Germany.",1],["Lena was relaxed on her first day.",0],["Mia asked Lena to play basketball.",1],["Lena didn’t play well.",0],["Mia and Lena walked home together.",1],["On Friday Mia invited Lena to her house.",0],["They ate pizza on Friday.",1]],
+    w:[["nervös","nervous"],["froh","glad"],["einladen (simple past)","invited"],["allein","alone"]] },
+  { titel:"Where is Max?", text:`Last summer Ben stayed with his grandparents on a farm. One afternoon he went for a walk with their dog, Max.
+Suddenly Max wasn’t there. Ben shouted, “Max! Come back!” But the dog didn’t come. Ben looked and looked. He was really worried.
+After an hour Ben walked back to the farm. He felt awful. “Grandmother, I lost Max,” he said.
+His grandmother said, “Don’t worry. Look in the kitchen!” Max was under the table with a big piece of cake.
+Ben said, “You’re a bad dog, Max!” In the evening Ben phoned his friend Tom and told him the story. “That was a crazy day!” he said.`,
+    gist:["A dog that was lost",["A birthday party on a farm","A walk in the mountains"]],
+    s:[["Ben stayed with his grandparents.",1],["Max was Ben’s cat.",0],["Max came back when Ben shouted.",0],["Ben was worried.",1],["Max was in the kitchen.",1],["Ben’s grandmother was angry with Max.",0],["Ben phoned his friend in the evening.",1]],
+    w:[["plötzlich","suddenly"],["Küche","kitchen"],["besorgt","worried"],["furchtbar","awful"]] }
+];
+/* Vokabeln: Lückensätze mit deutscher Hilfe */
+const VGAP = [
+  ["My mother’s mother is my ___.","grandmother",["grandfather","cousin"],"Großmutter"],
+  ["My cousin got ___ last weekend. After the wedding there was a big party.","married",["lost","worried"],"heiraten"],
+  ["Before a holiday you ___ your suitcase.","pack",["climb","lend"],"packen"],
+  ["Can I ___ your pen? – Sure, here you are.","borrow",["lose","happen"],"ausleihen"],
+  ["We ___ in a hotel near the beach.","stayed",["packed","climbed"],"übernachten"],
+    ["Don’t forget to say goodbye ___ you go.","before",["again","suddenly"],"bevor"],
+  ["Mum, what’s for ___? I’m hungry.","dinner",["pocket","queue"],"Abendessen"],
+  ["Be ___ on the stairs!","careful",["polite","silly"],"vorsichtig"],
+  ["We were in the ___ for the bus for twenty minutes.","queue",["hall","pocket"],"Warteschlange"],
+  ["The phone was in my ___.","pocket",["queue","tent"],"Hosentasche"],
+  ["My brother broke my bike on ___. That isn’t fair!","purpose",["holiday","time"],"absichtlich (on …)"]
+];
+const FEEL = [
+  ["You find a present on your bed. You are …","surprised",["worried","tired"]],
+  ["Tomorrow you fly to London! You are …","excited",["unhappy","angry"]],
+  ["Your friend has got a new bike. You want one too. You are …","jealous",["glad","relaxed"]],
+  ["Your cat didn’t come home last night. You are …","worried",["excited","glad"]],
+  ["You lie in the sun with a good book. You feel …","relaxed",["nervous","angry"]],
+  ["You don’t understand the homework. You are …","confused",["glad","excited"]],
+  ["Your brother ate your cake on purpose. You are …","angry",["relaxed","surprised"]],
+  ["You have a test in ten minutes. You are …","nervous",["relaxed","glad"]],
+  ["Your friend helped you with your homework. You are …","glad",["angry","jealous"]]
+];
+const ODD = [
+  [["aunt","cousin","grandfather","wedding"],"wedding"],[["mine","yours","hers","when"],"when"],[["surprised","angry","nervous","suitcase"],"suitcase"],
+  [["went","took","ate","yesterday"],"yesterday"],[["beach","mountain","sea","dinner"],"dinner"],[["borrow","lend","give","worried"],"worried"],[["brilliant","awful","boring","pocket"],"pocket"]
+];
+const ADV = [
+  ["Holly sings very ___.","well","good"],["Gwen is a ___ friend.","good","well"],["Please write ___.","carefully","careful"],["That is a ___ photo.","beautiful","beautifully"],
+  ["The dog played ___ in the garden.","happily","happy"],["The weather was ___. It rained every day.","awful","awfully"],
+  ["He did his homework very ___.","easily","easy"],["Luke looked ___ in his pocket.","nervously","nervous"],["The film was really ___.","crazy","crazily"],["Be ___ with my phone!","careful","carefully"],["Mr Lyons answered ___.","politely","polite"]
+];
+const POS = [
+  ["This is my bag. It’s ___.","mine",["my","me"]],["Is this your phone, Tom? – Yes, it’s ___.","mine",["yours","his"]],["That’s Holly’s ball. It’s ___.","hers",["her","his"]],
+  ["Dave lent me his comic. It’s ___.","his",["hers","him"]],["Gwen, is this pen ___?","yours",["your","you"]],["We bought this tent. It’s ___.","ours",["our","theirs"]],
+  ["Tom and Holly found a cat. Now the cat is ___.","theirs",["their","ours"]],["I forgot my pen. Can I use ___, Olivia?","yours",["your","hers"]],["Jay’s grandfather had a ball and gave Jay ___.","his",["him","hers"]]
+];
+/* simple past: Lückentexte (Verb in Klammern) */
+const SPTEXT = [
+  { titel:"Ella’s birthday", parts:["Last Saturday Ella ",["invited","invite"]," her friends to her birthday party. All her friends ",["were","be"]," there. Only Sam ",["wasn’t","not be"]," at the party. He ",["didn’t come","not come"]," because he ",["went","go"]," to a wedding. In the evening the girls ",["danced","dance"]," a lot. Some boys ",["didn’t like","not like"]," the music. Then everyone ",["sang","sing"]," ‘Happy Birthday’ and Ella ",["opened","open"]," her presents. She ",["was","be"]," surprised when she ",["found","find"]," a T-shirt with photos of her friends. On the next day Ella ",["wasn’t","not be"]," tired at all!"] },
+  { titel:"A day at the beach", parts:["Last summer Ben and his family ",["went","go"]," to the beach. The weather ",["was","be"]," great. Ben ",["took","take"]," a lot of photos and his sister ",["sunbathed","sunbathe"]," all day. They ",["didn’t go","not go"]," into the sea because it ",["was","be"]," very cold. At lunchtime Dad ",["bought","buy"]," ice cream for everyone. In the afternoon Ben ",["lost","lose"]," his phone on the beach. He ",["was","be"]," really worried. But a girl ",["found","find"]," it and ",["gave","give"]," it back to him. Ben ",["didn’t forget","not forget"]," to say thank you."] }
+];
+const QW = [
+  ["___ you buy that sweatshirt? – In the new shopping centre.","Where did",["Where was","What did"]],
+  ["___ your holiday, Holly? – It was great.","How was",["How did","Where was"]],
+  ["___ you so angry, Jay? – Because I lost the game.","Why were",["Why did","When were"]],
+  ["___ the boys play yesterday? – They played cricket.","What did",["What were","Where did"]],
+  ["___ you go to London? – Last summer.","When did",["When were","What did"]],
+  ["___ the weather like? – It was wet and cold.","What was",["What did","How did"]],
+  ["___ you stay? – In a hotel near the beach.","Where did",["Where were","When did"]],
+  ["___ your parents at the wedding? – Yes, they were.","Were",["Did","Was"]],
+  ["___ Gwen find your phone? – Yes, she did.","Did",["Was","Were"]],
+  ["___ Tom go to the party? – Because his friend invited him.","Why did",["Why was","When did"]]
+];
+const SHORT = [
+  ["Did you and your friend go shopping on Saturday? – Yes, …","we did",["we were","we do"]],
+  ["Was your friend happy about the new timetable? – No, …","he wasn’t",["he didn’t","he weren’t"]],
+  ["Were your parents at home at the weekend? – Yes, …","they were",["they did","they was"]],
+  ["Were you late for school today? – No, …","I wasn’t",["I didn’t","I weren’t"]],
+  ["Did Luke listen to Gwen on the bus? – No, …","he didn’t",["he wasn’t","she didn’t"]],
+  ["Did Holly’s grandfather find the bag? – Yes, …","he did",["he was","she did"]],
+  ["Was the Maths lesson interesting? – Yes, …","it was",["it did","it were"]],
+  ["Did you help your friend with the homework? – Yes, …","I did",["I was","I helped"]],
+  ["Did your parents stay in a hotel? – No, …","they didn’t",["they weren’t","they don’t"]],
+  ["Was Lena nervous on her first day? – Yes, …","she was",["she did","she were"]]
+];
+
+/* ---------- Zustand ---------- */
+let NIV = store.get("ka6u1-niv", "M");
+let PARTS = new Set(["lis","rea","voc","gram","wri"]);
+const PNAME = {lis:"Listening", rea:"Reading", voc:"Vocabulary", gram:"Grammar", wri:"Writing"};
+
+function home(){
+  if(window.FREI && FREI.locked(K,"exam")){ V.innerHTML = `<section class="panel" style="text-align:center"><div style="font-size:56px">🔒</div><h2>Not open yet</h2><p class="sub">Your teacher will open <b>Exam Prep</b> soon.<br>Dieser Bereich ist noch gesperrt – deine Lehrkraft schaltet ihn bald frei.</p><a class="btn gold" href="../welt.html?k=6">← Water World</a></section>`; return; }
+  const best = store.get("ka6u1-best", null), tops = store.get("ka6u1-topics", {});
+  V.innerHTML = `
+  <section class="panel hero"><h2>🏆 Class test 2 – get ready!</h2>
+    <p class="sub">Friday, 18 December · Unit 1 „Friends“ · Listening · Reading · Vocabulary · Grammar · Writing<br>
+    1 · Look at the topics and practise with the games. &nbsp;2 · Then do the <b>mock exam</b> – it is like the real class test and new every time.</p></section>
+  <section class="panel"><h2>📝 Mock exam</h2>
+    <p class="sub">ca. 30 Minuten · ohne Buch und Heft · am Ende bekommst du Prozent, eine vorläufige Note und Tipps, was du noch üben solltest.${best?` · Dein Bestwert: <b>${best.pct} % (Note ${best.note})</b>`:""}</p>
+    <div class="row"><b>Niveau:</b><div class="chips">${["G","M","E"].map(n=>`<button class="chip" data-niv="${n}" aria-pressed="${NIV===n}">${n}</button>`).join("")}</div>
+      <span class="small">G: du wählst aus · M: du schreibst die Formen · E: du schreibst fast alles selbst</span></div>
+    <div class="row"><b>Teile:</b><div class="chips">${Object.keys(PNAME).map(p=>`<button class="chip" data-part="${p}" aria-pressed="${PARTS.has(p)}">${PNAME[p]}</button>`).join("")}</div></div>
+    <p class="small">Mit allen Teilen zählt der Test für deinen Bestwert. Einzelne Teile sind ein Übungstest.</p>
+    <div class="row" style="margin-top:8px"><button class="btn gold" data-a="start">Start the mock exam ▸</button></div></section>
+  <section class="panel"><h2>✅ Checklist – practise here</h2><p class="sub">Die Themen aus deiner Checkliste. Die Zahl zeigt dein Ergebnis im letzten Mock exam.</p>
+    <div class="topics">${TOPICS.map(t=>`<div class="topic">${tops[t.id]!=null?`<span class="score">${tops[t.id]} %</span>`:""}<b>${esc(t.t)}</b><div class="can">${esc(t.can)}</div>
+      <div class="links">${t.links.map(k=>`<a href="${L[k][1]}">${esc(L[k][0])}</a>`).join("")}</div>${t.buch?`<div class="small" style="margin-top:6px">📖 ${esc(t.buch)}</div>`:""}</div>`).join("")}</div></section>`;
+  V.onclick = e => { const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.niv){ NIV = b.dataset.niv; store.set("ka6u1-niv", NIV); return home(); }
+    if(b.dataset.part){ const p = b.dataset.part; if(PARTS.has(p)){ if(PARTS.size>1) PARTS.delete(p); } else PARTS.add(p); return home(); }
+    if(b.dataset.a==="start"){ exam(); window.scrollTo(0,0); } };
+}
+
+/* ---------- Mock exam bauen ---------- */
+let Q = [], N = 0, LTXT = null;
+function mc(topic, html, correct, wrong){ const opts = arrange([correct].concat(wrong), correct); const n = ++N;
+  Q.push({n, topic, kind:"mc", sol:correct, q:html==="gist"?"What is the story about?":html});
+  return `<div class="mcrow">${opts.map(o=>`<label><input type="radio" name="q${n}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</div>`; }
+function typ(topic, sol, alt, cls, q){ const n = ++N; Q.push({n, topic, kind:"typ", sol, ans:[sol].concat(alt||[]), q});
+  return `<input class="t ${cls||""}" id="q${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; }
+function sel(topic, sol, wrong, q){ const n = ++N; const opts = arrange([sol].concat(wrong), sol); Q.push({n, topic, kind:"sel", sol, q});
+  return `<select class="t" id="q${n}"><option value="">…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`; }
+const PAST = {come:"came", like:"liked", go:"went", forget:"forgot", be:"was"};
+function spWrong(a, base){
+  if(base==="be") return a==="was" ? ["were","is"] : ["was","are"];
+  if(base==="not be") return a==="wasn’t" ? ["weren’t","didn’t be"] : ["wasn’t","didn’t be"];
+  if(/^not /.test(base)){ const v = base.slice(4); return ["didn’t "+(PAST[v]||v+"ed"), "not "+v]; }
+  return [base, /ed$/.test(a) ? base+"s" : base+"ed"];
+}
+const altOf = s => { const a = []; if(/n’t/.test(s)) a.push(s.replace(/wasn’t/,"was not").replace(/weren’t/,"were not").replace(/didn’t/,"did not")); return a; };
+
+function exam(){
+  Q = []; N = 0; lastPos = []; let h = "";
+  const P = n => `<span class="small">${n} P.</span>`;
+  if(PARTS.has("lis")){
+    LTXT = LISTEN[Math.floor(Math.random()*LISTEN.length)];
+    const st = take(LTXT.s, 6);
+    h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(6)}</div>
+      <div class="listen"><button class="btn" type="button" data-a="play">▶ Listen</button><span class="small">Hör gut zu (Kopfhörer!). Du darfst den Dialog <b>zweimal</b> anhören. <span id="plays">0/2</span></span></div>
+      <div class="task">Right or wrong? <small>Richtig oder falsch?</small></div>`;
+    st.forEach(([s,r],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${mc("lis", s, r?"right":"wrong", [r?"wrong":"right"]).replace('class="mcrow"','class="mcrow"')}</div>`; });
+  }
+  if(PARTS.has("rea")){
+    const R = READ[Math.floor(Math.random()*READ.length)];
+    h += `<div class="part"><span>📖 Reading · ${esc(R.titel)}</span>${P(10)}</div><div class="text">${esc(R.text)}</div>
+      <div class="task">1 What is the story about? <small>Worum geht es in der Geschichte?</small></div><div class="it">${mc("rea", "gist", R.gist[0], R.gist[1])}</div>
+      <div class="task">2 Right or wrong? <small>Richtig oder falsch?</small></div>`;
+    take(R.s,5).forEach(([s,r],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${mc("rea", s, r?"right":"wrong", [r?"wrong":"right"])}</div>`; });
+    h += `<div class="task">3 Find the words in the text. <small>Finde die Wörter im Text und schreib sie auf.</small></div>`;
+    take(R.w,4).forEach(([de,en],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(de)} → ${typ("rea", en, [], "", de)}</div>`; });
+  }
+  if(PARTS.has("voc")){
+    h += `<div class="part"><span>🔤 Vocabulary</span>${P(14)}</div><div class="task">1 Complete the sentences. <small>Ergänze die Sätze.${NIV==="G"?" Wähle das richtige Wort.":" Die deutsche Hilfe steht in Klammern."}</small></div>`;
+    take(VGAP,6).forEach(([s,a,w,de],i)=>{ const f = NIV==="G" ? sel("voc", a, w, s) : typ("voc", a, [], "", s);
+      h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", f)}${NIV==="G"?"":` <span class="small">(${esc(de)})</span>`}</div>`; });
+    h += `<div class="task">2 How do you feel? <small>Wie fühlst du dich?</small></div>`;
+    take(FEEL,5).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${NIV==="E" ? " "+typ("voc", a, [], "", s) : mc("voc", s, a, w)}</div>`; });
+    h += `<div class="task">3 Which word doesn’t belong? <small>Welches Wort passt nicht dazu?</small></div>`;
+    take(ODD,3).forEach(([ws,a],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${mc("voc", ws.join(" · "), a, ws.filter(x=>x!==a))}</div>`; });
+  }
+  if(PARTS.has("gram")){
+    h += `<div class="part"><span>🧩 Grammar</span>${P(35)}</div><div class="task">1 Adjective or adverb? <small>Adjektiv oder Adverb? Wähle die richtige Form.</small></div>`;
+    take(ADV,6).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", sel("adv", a, [w], s))}</div>`; });
+    h += `<div class="task">2 mine, yours, his, hers, ours, theirs <small>Setze das richtige Pronomen ein.</small></div>`;
+    take(POS,5).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", NIV==="G" ? sel("pos", a, w, s) : typ("pos", a, [], "", s))}</div>`; });
+    const T = SPTEXT[Math.floor(Math.random()*SPTEXT.length)];
+    h += `<div class="task">3 ${esc(T.titel)}: put in the simple past. <small>Setze die Verben im simple past ein.${NIV==="G"?" Wähle die richtige Form.":""}</small></div><div class="text">`;
+    T.parts.forEach(p=>{ if(typeof p==="string") h += esc(p); else { const [a,base] = p;
+      if(NIV==="G") h += sel("sp", a, spWrong(a, base), base+" → "+a) + ` <span class="small">(${esc(base)})</span>`;
+      else h += typ("sp", a, altOf(a), /not /.test(base)?"w":"", base) + ` <span class="small">(${esc(base)})</span>`; } });
+    h += `</div><div class="task">4 Make questions. <small>Bilde Fragen: Fragewort + was / were / did.${NIV==="E"?" Schreib die fehlenden Wörter.":""}</small></div>`;
+    take(QW,6).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", NIV==="E" ? typ("spq", a, [], "w", s) : sel("spq", a, w, s))}</div>`; });
+    h += `<div class="task">5 Short answers <small>Beantworte die Fragen mit einer Kurzantwort.</small></div>`;
+    take(SHORT,6).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)} ${NIV==="G" ? mc("spq", s, a, w) : typ("spq", a, altOf(a).concat([a].concat(altOf(a)).map(x=>(/–\s*Yes/.test(s)?"yes ":"no ")+x)), "w", s)}</div>`; });
+  }
+  if(PARTS.has("wri")){
+    h += `<div class="part"><span>✉️ Writing · My summer holidays</span><span class="small">Selbstcheck</span></div>
+      <div class="task">Write an e-mail to your friend in England about your summer holidays. <small>Schreib eine E-Mail an deine Freundin / deinen Freund in England. ${NIV==="G"?"Mindestens 5 Sätze.":NIV==="M"?"Mindestens 7 Sätze.":"Mindestens 9 Sätze."}</small></div>
+      <p class="small">Tell your friend: where you were · who went with you · what the weather was like · what you did (2 things) · how you liked your holidays.</p>
+      <textarea id="mail" placeholder="Dear …,&#10;&#10;My holidays were …&#10;&#10;See you soon,&#10;…"></textarea>
+      <p class="small">Die E-Mail wird nicht automatisch bewertet. Nach dem Abgeben prüfst du sie selbst mit einer Checkliste.</p>`;
+  }
+  const maxPts = Q.length;
+  V.innerHTML = `<section class="panel"><div class="row" style="justify-content:space-between"><h2>📝 Mock exam · Niveau ${NIV}</h2><button class="chip" data-a="home">Abbrechen</button></div>
+    <p class="sub">${maxPts} Punkte${PARTS.has("wri")?" + Writing (Selbstcheck)":""} · ohne Buch und Heft · Gelb = fast richtig (ein Tippfehler) – gibt noch keinen Punkt.</p>${h}
+    <div class="row" style="margin-top:18px"><button class="btn gold" data-a="submit">Abgeben und auswerten</button></div></section>`;
+  let plays = 0;
+  V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
+    if(b.dataset.a==="play"){ if(plays>=2) return; plays++; $("#plays").textContent = plays+"/2"; if(plays>=2) b.disabled = true; speakDialog(LTXT.lines); return; }
+    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ try{ speechSynthesis.cancel(); }catch(e){} home(); } return; }
+    if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; result(maxPts); } };
+}
+
+/* Vorlesen: zwei Stimmen (wenn vorhanden) */
+function speakDialog(lines){
+  try{ speechSynthesis.cancel(); const vs = speechSynthesis.getVoices().filter(v=>/^en(-|_)GB/i.test(v.lang)), va = vs.length ? vs : speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    const who = [...new Set(lines.map(l=>l[0]))];
+    lines.forEach(([w,t])=>{ const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .88; const i = who.indexOf(w);
+      if(va.length) u.voice = va[i % va.length]; u.pitch = i ? 1.25 : .9; speechSynthesis.speak(u); });
+  }catch(e){ alert("Vorlesen geht auf diesem Gerät leider nicht."); }
+}
+
+const answerOf = x => x.kind==="mc" ? (document.querySelector(`input[name=q${x.n}]:checked`)||{}).value || "" : ($("#q"+x.n)||{}).value || "";
+
+/* ---------- Auswertung ---------- */
+function result(maxPts){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  let tot = 0; const per = {}, errs = [];
+  for(const x of Q){ const mine = answerOf(x).trim(); let g;
+    if(x.kind==="typ") g = grade(mine, x.ans); else g = norm(mine)===norm(x.sol) ? 2 : 0;
+    const got = g===2 ? 1 : 0; tot += got; const p = per[x.topic] || (per[x.topic] = {got:0, max:0}); p.got += got; p.max++;
+    if(x.kind==="mc"){ document.querySelectorAll(`input[name=q${x.n}]`).forEach(i=>{ i.disabled = true; const l = i.closest("label"); if(norm(i.value)===norm(x.sol)) l.classList.add("ok"); else if(i.checked) l.classList.add("bad"); }); }
+    else { const el = $("#q"+x.n); el.disabled = true; el.classList.add(g===2?"ok":g===1?"half":"bad"); if(g!==2) el.insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); }
+    if(g!==2) errs.push({x, mine, half:g===1});
+  }
+  const pct = Math.round(tot/maxPts*100), [, note, txt] = noteOf(pct), full = PARTS.size===5;
+  const tops = store.get("ka6u1-topics", {}); for(const k in per) tops[k] = Math.round(per[k].got/per[k].max*100); store.set("ka6u1-topics", tops);
+  if(full){ const old = store.get("ka6u1-best", null); if(!old || pct>old.pct) store.set("ka6u1-best", {pct, note, pts:tot});
+    try{ const key = "lw-"+ID+"-v1", r = store.get(key, {lv:{}, name:"", done:false, seen:{}}); const lv = r.lv.mock || (r.lv.mock = {best:0, runs:0, it:{}}); lv.runs = (lv.runs||0)+1; lv.best = Math.max(lv.best||0, tot); if(tot>=maxPts) lv.pf = true; store.set(key, r);
+      store.set("lw-meta-"+ID, {max:maxPts, titel:"Mock exam KA 2", ids:["mock"], maxima:[maxPts]}); }catch(e){} }
+  const TN = {lis:"Listening", rea:"Reading", voc:"Vocabulary", adv:"Adjectives & adverbs", pos:"Possessive pronouns", sp:"Simple past", spq:"Questions & short answers"};
+  const linkFor = k => { const t = TOPICS.find(t=>t.id===k); return t && t.links.length ? t.links.map(l=>`<a href="${L[l][1]}">${esc(L[l][0])}</a>`).join(" · ") : ""; };
+  const writing = PARTS.has("wri") ? `<section class="panel"><h2>✉️ Writing: check your e-mail</h2><p class="sub">Hake ab, was in deiner E-Mail steht. Fehlt etwas? Ergänze es!</p><div class="check">
+    ${["Dear … am Anfang und See you soon / Love, … + Name am Ende","Wo warst du?","Wer war dabei?","Wie war das Wetter?","Zwei Dinge, die du gemacht hast","Wie haben dir die Ferien gefallen?","Verben im simple past (went, was, played …)", NIV==="E"?"Ein Satz mit didn’t und ein Gefühl (excited, relaxed …)":"Großbuchstaben am Satzanfang und Punkt am Ende"].map(t=>`<label><input type="checkbox"> ${esc(t)}</label>`).join("")}</div>
+    <p class="small">In der Klassenarbeit gibt es für die E-Mail ${NIV==="G"?"ca. 10":"12"} Punkte – für Inhalt (alle Punkte) und Sprache.</p></section>` : "";
+  const resHtml = `<section class="panel res"><h2>${full?"📝 Mock exam":"🧪 Übungstest"} – dein Ergebnis</h2>
+    <div class="ring">${pct} %<small>${tot} / ${maxPts} P.</small></div><div class="note">Vorläufige Note: ${note} · ${txt}</div>
+    <div class="bk">${Object.keys(per).map(k=>{ const q = Math.round(per[k].got/per[k].max*100); return `<div><b>${esc(TN[k])}</b> · ${per[k].got}/${per[k].max}<div class="bar"><i style="width:${q}%"></i></div>${q<80&&linkFor(k)?`<span class="small">Üben:</span> ${linkFor(k)}`:q>=80?`<span class="small">👍 gut!</span>`:""}</div>`; }).join("")}</div>
+    <p class="small">Notenschlüssel: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · darunter 6. Die echte Note legt deine Lehrkraft fest.${full?"":" Nur einzelne Teile – zählt nicht für den Bestwert."}</p>
+    ${errs.length?`<h3>Das solltest du noch üben (${errs.length})</h3><table class="err"><tbody>${errs.map(e=>`<tr><td>${esc(TN[e.x.topic])}</td><td>${esc(String(e.x.q).replace(/___/,"…"))}</td><td>Du: ${esc(e.mine||"–")}${e.half?" 🟡":""}</td><td><b>${esc(e.x.sol)}</b></td></tr>`).join("")}</tbody></table>`:"<p>Fehlerfrei – 🌟 Wow!</p>"}
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" data-a="again">Neuer Mock exam</button><button class="btn alt" data-a="home">Übersicht</button></div></section>`;
+  const sec = V.querySelector("section"); sec.querySelector("[data-a=submit]").remove();
+  sec.insertAdjacentHTML("beforebegin", resHtml + writing); window.scrollTo(0,0);
+  V.onclick = e => { const a = e.target.closest("[data-a]"); if(!a) return; if(a.dataset.a==="again"){ exam(); window.scrollTo(0,0); } if(a.dataset.a==="home") home(); };
+}
+
+home();
+</script>
+</body>
+</html>

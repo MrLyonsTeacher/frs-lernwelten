@@ -381,6 +381,8 @@ export function build(A){
   for(let i=0;i<90;i++){ const x=-180+rand()*(W+360), z=-200+rand()*(D+260); if(edge(x,z)<1.1) continue; const t=fh(x,z); if(t>12) continue; const hh=6+rand()*18; for(let y=t;y<t+hh;y+=3) fset(x,y,z,"kelp"); }
 
   // ---------- Tiere ----------
+  // Exam Prep (Klassenarbeits-Vorbereitung): der Krakenfelsen
+  S.exam = {x:OCTO[0], z:OCTO[1], r:5, col:0xFFC24A, ort:"Octopus Rock · Exam Prep", top:[OCTO[0], G+15, OCTO[1]], base:G+5, lift:2, cam:{pos:[OCTO[0]-20,G+16,OCTO[1]-30], look:[OCTO[0],G+5,OCTO[1]]}};
   S.vocabulary = {x:STATUE[0], z:STATUE[1], r:9, col:0x7CFF9A, ort:"King's Statue", top:[STATUE[0]+2, G+44, STATUE[1]], base:G+20, cam:{pos:[STATUE[0]+30,G+32,STATUE[1]+50], look:[STATUE[0]+4,G+22,STATUE[1]]}};
   const creatures = [];
   { const COL = {statue:0xF6F2EA, goldG:0xF5C542}, sh = ARMP.shoulder, sm = u=>u<=0?0:u>=1?1:u*u*(3-2*u), P = 180, OFF = 95;
