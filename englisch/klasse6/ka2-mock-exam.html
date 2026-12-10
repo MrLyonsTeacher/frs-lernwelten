@@ -66,6 +66,12 @@ textarea{width:100%;min-height:220px;font:16px Lexend;padding:12px;border-radius
 .err{width:100%;border-collapse:collapse}.err td{padding:6px 8px;border-bottom:1px solid #E8C8C4;font-size:14px;text-align:left;vertical-align:top}
 .small{font-size:13px;color:var(--muted)}
 .legend span{display:inline-block;padding:2px 8px;border-radius:8px;margin-right:6px;font-size:13px}
+.lined{white-space:normal;padding-left:52px;position:relative}
+.lined .ln{display:inline-block;width:36px;margin-left:-44px;margin-right:8px;text-align:right;color:var(--muted);font-size:13px}
+.lined br{display:none}
+.pat{font-family:"Space Mono",monospace;letter-spacing:1px;font-weight:700;color:var(--muted)}
+.bank{padding:10px 14px;border:2px dashed var(--line);border-radius:12px;background:#fff;font-weight:600;line-height:1.8}
+.timer{font:600 15px Fredoka;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -74,8 +80,9 @@ textarea{width:100%;min-height:220px;font:16px Lexend;padding:12px;border-radius
 <script src="../../lernwelt/freigabe.js"></script>
 <script>
 /* Exam Prep Klasse 6 · KA 2 (Unit 1, Fr 18.12.2026): Checkliste mit Übungs-Links + Mock exam wie die echte KA
-   (Listening per Vorlesestimme, Reading, Vocabulary, Grammar, Writing-Selbstcheck). Aufgaben werden bei jedem Durchgang neu gemischt.
-   Nur Wortschatz aus Orange Line 1 + Orange Line 2 Unit 1. Niveaus G/M/E: G wählt aus, M tippt die Formen, E tippt fast alles. */
+   (Listening per Vorlesestimme, Reading, Vocabulary, Grammar, Writing mit Selbstbewertung). Aufgaben werden bei jedem Durchgang neu gemischt.
+   Länge, Aufgabentypen und Punkte je Niveau wie die echte KA 2 (G 83 · M 87 · E 115 P.), aber eigene Texte und Sätze.
+   Nur Wortschatz aus Orange Line 1 + Orange Line 2 Unit 1. */
 "use strict";
 const ID = "ka6u1", K = 6;
 const $ = s => document.querySelector(s), V = $("#v");
@@ -104,7 +111,7 @@ const L = {
   life:["🐚 Word Reef: Everyday Life","word-reef-life.html"], sp:["⏰ Time Travel Agency","simple-past.html"], spn:["🔎 Shipwreck Detectives","shipwreck-detectives.html"],
   adv:["🐠 Reef Describers","reef-describers.html"], pos:["🧳 Lost & Found Beach","lost-and-found.html"] };
 const TOPICS = [
-  {id:"lis", t:"Listening", can:"I can understand a dialogue about friends and holidays.", links:["o21"], buch:"Workbook Unit 1 · Mock exam Part 1"},
+  {id:"lis", t:"Listening", can:"I can understand a dialogue about friends and holidays.", links:["o21"], buch:"Workbook Unit 1 · Mock exam: Listening"},
   {id:"rea", t:"Reading", can:"I can understand a story about friends.", links:["o21"], buch:"Book p. 18–19"},
   {id:"voc", t:"Vocabulary", can:"I know the words of Unit 1: family, holiday activities, feelings.", links:["vt1","o21","life"]},
   {id:"adv", t:"Adjectives & adverbs", can:"I can say how someone does something: nice → nicely, good → well.", links:["adv"], buch:"GT p. 4–7"},
@@ -114,104 +121,116 @@ const TOPICS = [
   {id:"wri", t:"Writing: an e-mail", can:"I can write an e-mail about my holidays (where, who, weather, two activities, how I liked it).", links:[], buch:"Your e-mail from lesson 4 · GT p. 16"}
 ];
 
-/* ---------- Aufgabenpools ---------- */
+/* ---------- Aufgabenpools (eigene Aufgaben – Aufbau, Länge und Punkte wie KA 2) ----------
+   Punkte wie in der KA: G 83 · M 87 · E 115 (Summe der Teilpunkte; Deckblatt E sagt 111)
+   Listening G/M 8 · E 12 | Reading G/M 10 · E 16 | Vocabulary G/M 18 · E 32 | Adj/Adv 6 | Pronouns 5 | Simple past G 24 · M 28 · E 32 | Writing 12 */
 const LISTEN = [
-  { titel:"Holly’s weekend", lines:[["Tom","Hi Holly. How was your weekend?"],["Holly","Not bad. I went to a wedding with my parents. My cousin got married."],["Tom","Cool! Did you dance?"],["Holly","Yes, I did. But then I lost my bag."],["Tom","Oh no! Was your phone in it?"],["Holly","Yes, it was. I was really worried."],["Tom","Did you find it?"],["Holly","My grandfather found it under a table. He gave it back to me after the party."],["Tom","Lucky you!"]],
-    s:[["Holly went to a wedding with her parents.",1],["Holly’s sister got married.",0],["Holly didn’t dance at the wedding.",0],["Her phone was in her bag.",1],["Holly’s grandfather found the bag.",1],["The bag was in the garden.",0],["Holly was relaxed when she lost her bag.",0]] },
-  { titel:"Olivia’s summer", lines:[["Dave","Hi Olivia! Did you have a good summer?"],["Olivia","Yes, it was brilliant. We went to Wales."],["Dave","Did you stay in a hotel?"],["Olivia","No, we didn’t. We slept in a tent."],["Dave","Was the weather good?"],["Olivia","Yes, it was sunny every day. We climbed a mountain and I took a lot of photos."],["Dave","Did you buy a souvenir?"],["Olivia","Yes, I bought a T-shirt for my brother. But he didn’t like it!"]],
-    s:[["Olivia’s summer was brilliant.",1],["Olivia and her family stayed in a hotel.",0],["The weather was bad.",0],["They climbed a mountain.",1],["Olivia took a lot of photos.",1],["Olivia bought a T-shirt for her sister.",0],["Her brother didn’t like the souvenir.",1]] }
+  { titel:"Holly’s weekend", lines:[["Tom","Hi Holly. How was your weekend?"],["Holly","Not bad, thanks. On Saturday I went to a wedding with my parents. My cousin Emily got married."],["Tom","Cool! Was it a big wedding?"],["Holly","Yes, it was. There were about a hundred people. In the evening there was a party in a big tent, and I danced a lot."],["Tom","And then?"],["Holly","Then I lost my bag. My phone was in it! I looked and looked, but I didn’t find it. I was really worried."],["Tom","Oh no! What happened?"],["Holly","My grandfather found it under a table. He gave it back to me after the party."],["Tom","Lucky you! And on Sunday?"],["Holly","On Sunday I was very tired. I stayed in bed until twelve o’clock!"]],
+    pic:{q:"What did Holly lose?", c:"👜 a bag", w:["📱 a phone","🎁 a present"]},
+    s:[["Holly went to a wedding with her parents.",1],["Holly’s sister got married.",0],["The party was in a big tent.",1],["Holly didn’t dance at the party.",0],["Her phone was in her bag.",1],["Holly’s grandfather found the bag.",1],["On Sunday Holly got up very early.",0]],
+    fix:[["Holly went to the wedding with her friends.",[["parents"]]],["There were about fifty people at the wedding.",[["hundred","100"]]],["Holly’s grandfather found the bag in the garden.",[["table"]]],["On Sunday Holly stayed in bed until ten o’clock.",[["twelve","12"]]]] },
+  { titel:"Olivia’s summer", lines:[["Dave","Hi Olivia! Did you have a good summer?"],["Olivia","Yes, it was brilliant. We went to Wales for two weeks."],["Dave","Did you stay in a hotel?"],["Olivia","No, we didn’t. We slept in a tent. My little brother didn’t like it at first."],["Dave","Was the weather good?"],["Olivia","Yes, it was sunny every day. We climbed a mountain, and I took a lot of photos."],["Dave","Did you buy a souvenir?"],["Olivia","Yes, I bought a T-shirt for my brother. But he didn’t like it! It was too big."],["Dave","Oh! Maybe I can have it."]],
+    pic:{q:"Where did Olivia sleep in the holidays?", c:"⛺ in a tent", w:["🏨 in a hotel","🏠 at home"]},
+    s:[["Olivia’s summer was brilliant.",1],["Olivia and her family stayed in a hotel.",0],["Her little brother didn’t like the tent at first.",1],["The weather was bad.",0],["They climbed a mountain.",1],["Olivia bought a T-shirt for her sister.",0],["Dave would like to have the T-shirt.",1]],
+    fix:[["Olivia went to Scotland.",[["wales"]]],["They stayed there for one week.",[["two weeks","2 weeks"]]],["Olivia bought a cap for her brother.",[["t-shirt","tshirt","t shirt"]]],["The T-shirt was too small.",[["big"]]]] }
 ];
 const READ = [
-  { titel:"The new girl", text:`Last Monday a new girl came to Mia’s class. Her name was Lena and she was from Germany. She was very nervous because she didn’t know the other students.
-In the break Lena was alone in the playground. Mia felt sorry for her. She went to Lena and said, “Hi! Do you want to play basketball with us?”
-Lena was glad. “Yes, please! I played basketball at my old school.” They played together and Lena was really good.
-After school Mia and Lena walked home together. Lena said, “Thank you, Mia. I was so worried this morning. Now I’m glad.”
-On Friday Lena invited Mia to her house. They ate pizza and watched a film. “It’s good to have a new friend,” said Mia.`,
+  { titel:"The new girl",
+    lines:["Last Monday a new girl came to Mia’s class. Her name was","Lena and she was from Germany. She was very nervous","because she didn’t know the other students in the class.","In the break Lena was alone in the playground. She looked","at her phone, but she didn’t talk to the other students.","Mia felt sorry for her. She went to Lena and said, “Hi! I’m","Mia. Do you want to play basketball with us?”","“Yes, please!” said Lena. “I played basketball at my old","school.” They played together and Lena was really good.","After school Mia and Lena walked home together. Lena said,","“Thank you, Mia. I was so worried this morning. Now I’m glad.”","“No problem,” said Mia. “It isn’t easy when you’re new.”","On Friday Lena invited Mia to her house. Lena’s dad made","pizza, and after dinner the girls watched a film.","“It’s good to have a new friend,” said Mia."],
     gist:["How two girls made friends",["A basketball game at school","A trip to Germany"]],
-    s:[["Lena was from Germany.",1],["Lena was relaxed on her first day.",0],["Mia asked Lena to play basketball.",1],["Lena didn’t play well.",0],["Mia and Lena walked home together.",1],["On Friday Mia invited Lena to her house.",0],["They ate pizza on Friday.",1]],
-    w:[["nervös","nervous"],["froh","glad"],["einladen (simple past)","invited"],["allein","alone"]] },
-  { titel:"Where is Max?", text:`Last summer Ben stayed with his grandparents on a farm. One afternoon he went for a walk with their dog, Max.
-Suddenly Max wasn’t there. Ben shouted, “Max! Come back!” But the dog didn’t come. Ben looked and looked. He was really worried.
-After an hour Ben walked back to the farm. He felt awful. “Grandmother, I lost Max,” he said.
-His grandmother said, “Don’t worry. Look in the kitchen!” Max was under the table with a big piece of cake.
-Ben said, “You’re a bad dog, Max!” In the evening Ben phoned his friend Tom and told him the story. “That was a crazy day!” he said.`,
+    words:[["🏀","basketball"],["🍕","pizza"],["📱","phone"],["🎬","film"]],
+    fix:[["Lena was from <u>Spain</u>.","1–2",[["germany"]]],["Lena was <u>relaxed</u> on her first day.","2–3",[["nervous","worried"]]],["<u>Lena</u> asked Mia to play basketball.","6–7",[["mia asked","mia went","mia said"]]],["Lena <u>didn’t play</u> well.","9",[["played","was really good","was good"]]],["On Friday <u>Mia invited Lena</u> to her house.","13",[["lena invited mia","lena invited her"]]]],
+    q:[["Why was Lena nervous on her first day?",[["didn’t know","did not know","new"],["student","class","children","anyone"]]],["What did Lena do at her old school?",[["played","play"],["basketball"]]],["What did the girls do on Friday?",[["pizza","ate","dinner"],["film","watched"]]]] },
+  { titel:"Where is Max?",
+    lines:["Last summer Ben stayed with his grandparents on a farm.","One afternoon he went for a walk with their dog, Max.","Suddenly Max wasn’t there. Ben shouted, “Max! Come back!”","But the dog didn’t come. Ben looked and looked. He was","really worried. After an hour Ben walked back to the farm.","He felt awful. “Grandmother, I lost Max,” he said.","His grandmother said, “Don’t worry. Look in the kitchen!”","Max was under the table with a big piece of cake.","Ben said, “You’re a bad dog, Max! That was Grandad’s cake!”","His grandfather wasn’t angry. “Never mind,” he said.","“Max likes cake. And I like Max.”","In the evening Ben phoned his friend Tom and told him","the story. “That was a crazy day!” he said."],
     gist:["A dog that was lost",["A birthday party on a farm","A walk in the mountains"]],
-    s:[["Ben stayed with his grandparents.",1],["Max was Ben’s cat.",0],["Max came back when Ben shouted.",0],["Ben was worried.",1],["Max was in the kitchen.",1],["Ben’s grandmother was angry with Max.",0],["Ben phoned his friend in the evening.",1]],
-    w:[["plötzlich","suddenly"],["Küche","kitchen"],["besorgt","worried"],["furchtbar","awful"]] }
+    words:[["🐕","dog"],["🍰","cake"],["🚜","farm"],["🚶","walk"]],
+    fix:[["Ben stayed with his <u>cousins</u> on a farm.","1",[["grandparents"]]],["Ben went for a walk <u>in the morning</u>.","2",[["afternoon"]]],["Max came back when Ben <u>shouted</u>.","3–4",[["didn’t come","did not come","didn’t come back"]]],["Max was <u>in the garden</u>.","8",[["kitchen","under the table","table"]]],["Ben’s grandfather was <u>angry</u>.","10",[["wasn’t angry","was not angry","never mind"]]]],
+    q:[["Why was Ben worried?",[["lost","didn’t come","wasn’t there","did not come","was not there"],["max","dog"]]],["Where was Max in the end?",[["kitchen"],["table","cake"]]],["What did Ben do in the evening?",[["phoned","called","told"],["tom","friend"]]]] }
 ];
-/* Vokabeln: Lückensätze mit deutscher Hilfe */
-const VGAP = [
-  ["My mother’s mother is my ___.","grandmother",["grandfather","cousin"],"Großmutter"],
-  ["My cousin got ___ last weekend. After the wedding there was a big party.","married",["lost","worried"],"heiraten"],
-  ["Before a holiday you ___ your suitcase.","pack",["climb","lend"],"packen"],
-  ["Can I ___ your pen? – Sure, here you are.","borrow",["lose","happen"],"ausleihen"],
-  ["We ___ in a hotel near the beach.","stayed",["packed","climbed"],"übernachten"],
-    ["Don’t forget to say goodbye ___ you go.","before",["again","suddenly"],"bevor"],
-  ["Mum, what’s for ___? I’m hungry.","dinner",["pocket","queue"],"Abendessen"],
-  ["Be ___ on the stairs!","careful",["polite","silly"],"vorsichtig"],
-  ["We were in the ___ for the bus for twenty minutes.","queue",["hall","pocket"],"Warteschlange"],
-  ["The phone was in my ___.","pocket",["queue","tent"],"Hosentasche"],
-  ["My brother broke my bike on ___. That isn’t fair!","purpose",["holiday","time"],"absichtlich (on …)"]
+/* Kreuzworträtsel-Ersatz: Wörter mit Buchstabenzahl (G: einige Buchstaben vorgegeben) */
+const CROSS = [
+  ["My mother’s sister is my ___.","aunt"],["My uncle’s daughter is my ___.","cousin"],["Your father’s brother is your ___.","uncle"],
+  ["We didn’t stay in a hotel. We slept in a ___.","tent"],["Can I ___ (ausleihen) your ruler, please?","borrow"],["Dave ___ (lieh) me his comic yesterday.","lent"],
+  ["Mum packed the big ___ for our holiday.","suitcase"],["My aunt got ___ in May. The wedding was great!","married"],["It didn’t rain. It was ___ every day.","sunny"],
+  ["Gwen sent me a ___ (Postkarte) from Wales.","postcard"],["We went ___ (einkaufen) in town on Saturday.","shopping"],["At the end of an e-mail you can write: Best ___,","wishes"],
+  ["Please read the text ___ (langsam).","slowly"],["Luke was very ___ (aufgeregt) before the trip.","excited"]
 ];
-const FEEL = [
-  ["You find a present on your bed. You are …","surprised",["worried","tired"]],
-  ["Tomorrow you fly to London! You are …","excited",["unhappy","angry"]],
-  ["Your friend has got a new bike. You want one too. You are …","jealous",["glad","relaxed"]],
-  ["Your cat didn’t come home last night. You are …","worried",["excited","glad"]],
-  ["You lie in the sun with a good book. You feel …","relaxed",["nervous","angry"]],
-  ["You don’t understand the homework. You are …","confused",["glad","excited"]],
-  ["Your brother ate your cake on purpose. You are …","angry",["relaxed","surprised"]],
-  ["You have a test in ten minutes. You are …","nervous",["relaxed","glad"]],
-  ["Your friend helped you with your homework. You are …","glad",["angry","jealous"]]
+const ACT = [ /* E: Ferienaktivitäten zu Bildern */
+  ["⛰️","climb a mountain",[["climb"],["mountain"]]],["🧳","pack a suitcase",[["pack"],["suitcase"]]],["📸","take photos",[["take","make"],["photo"]]],
+  ["☀️🏖️","sunbathe on the beach",[["sunbathe","lie in the sun"]]],["🏊","go swimming",[["swim"]]],["🎁","buy a souvenir",[["buy"],["souvenir","present"]]],
+  ["🏨","stay in a hotel",[["stay","sleep"],["hotel"]]],["⛺","go camping",[["camping","tent"]]],["🎸","start a band",[["band"]]]
+];
+const FEEL_GM = [
+  ["Tomorrow you fly to London! You are …","excited",["unhappy","angry"]],["Your cat didn’t come home last night. You are …","worried",["excited","glad"]],
+  ["Your brother ate your cake on purpose. You are …","angry",["relaxed","surprised"]],["You have a test in ten minutes. You are …","nervous",["relaxed","glad"]],
+  ["You find a postcard from a friend in Wales. You are …","surprised",["tired","angry"]],["You didn’t sleep last night. You are …","tired",["excited","glad"]],
+  ["You lost your friend’s comic. You feel …","sorry",["excited","relaxed"]]
+];
+const FEEL_E = [
+  ["Your grandmother was in hospital for a week. Now she is at home again. You are …","glad",["confused","jealous"]],
+  ["Your friend has got a new bike. You want one too. You are …","jealous",["relaxed","afraid"]],
+  ["The question is very difficult. You don’t know what to do. You are …","confused",["glad","relaxed"]],
+  ["It’s dark and you hear a noise in the garden. You are …","afraid",["jealous","glad"]],
+  ["You lie in the sun with a good book. You feel …","relaxed",["nervous","confused"]],
+  ["Your friend didn’t phone you and you don’t know why. You are …","worried",["relaxed","jealous"]]
 ];
 const ODD = [
-  [["aunt","cousin","grandfather","wedding"],"wedding"],[["mine","yours","hers","when"],"when"],[["surprised","angry","nervous","suitcase"],"suitcase"],
-  [["went","took","ate","yesterday"],"yesterday"],[["beach","mountain","sea","dinner"],"dinner"],[["borrow","lend","give","worried"],"worried"],[["brilliant","awful","boring","pocket"],"pocket"]
+  [["uncle","aunt","cousin","suitcase"],"suitcase"],[["ours","yours","theirs","there"],"there"],[["excited","jealous","nervous","souvenir"],"souvenir"],
+  [["sunny","rainy","windy","worried"],"worried"],[["took","went","ate","take"],"take"],[["tent","hotel","farm","wedding"],"wedding"]
 ];
+const BANK = { lines:[["Jay","Hi Tom. You look ___. What’s ___?","unhappy","wrong"],["Tom","I had an ___ with Dave.","argument"],["Jay","Why? What ___?","happened"],
+  ["Tom","I ___ him my new football last week and he didn’t ___ it back.","lent","give"],["Jay","Do you think he lost it on ___?","purpose"],["Tom","I don’t ___. Maybe it was an accident.","know"],
+  ["Jay","Never ___. Look, I ___ this ball in the garden. Is it ___?","mind","found","yours"],["Tom","Yes, it is! Thank you, Jay."]],
+  extra:["borrowed","mine","worried","lost"] };
 const ADV = [
-  ["Holly sings very ___.","well","good"],["Gwen is a ___ friend.","good","well"],["Please write ___.","carefully","careful"],["That is a ___ photo.","beautiful","beautifully"],
-  ["The dog played ___ in the garden.","happily","happy"],["The weather was ___. It rained every day.","awful","awfully"],
-  ["He did his homework very ___.","easily","easy"],["Luke looked ___ in his pocket.","nervously","nervous"],["The film was really ___.","crazy","crazily"],["Be ___ with my phone!","careful","carefully"],["Mr Lyons answered ___.","politely","polite"]
+  ["Holly is a ___ singer.","good","well"],["Holly sings very ___.","well","good"],["Please close the door ___.","carefully","careful"],["Dave looked ___ at his test.","nervously","nervous"],
+  ["Luke answered the teacher ___.","politely","polite"],["It was a ___ day at the beach.","brilliant","brilliantly"],["The man shouted ___ at the dog.","angrily","angry"],
+  ["The Maths test was really ___.","easy","easily"],["I sang ___ at the party. My friends didn’t like it.","terribly","terrible"]
 ];
-const POS = [
-  ["This is my bag. It’s ___.","mine",["my","me"]],["Is this your phone, Tom? – Yes, it’s ___.","mine",["yours","his"]],["That’s Holly’s ball. It’s ___.","hers",["her","his"]],
-  ["Dave lent me his comic. It’s ___.","his",["hers","him"]],["Gwen, is this pen ___?","yours",["your","you"]],["We bought this tent. It’s ___.","ours",["our","theirs"]],
-  ["Tom and Holly found a cat. Now the cat is ___.","theirs",["their","ours"]],["I forgot my pen. Can I use ___, Olivia?","yours",["your","hers"]],["Jay’s grandfather had a ball and gave Jay ___.","his",["him","hers"]]
+const POS1 = [
+  ["I forgot my ruler. Can I use ___, Gwen?","yours","mine"],["Sam’s sister lent him her bike. It’s ___, not his.","hers","his"],["We found a ball in our garden. Now it’s ___.","ours","theirs"],
+  ["The Smiths have a big dog. The dog is ___.","theirs","ours"],["Is this Jay’s cap? – Yes, it’s ___.","his","hers"],["Tom’s parents gave him a bike. Now the bike is ___.","his","hers"]
 ];
-/* simple past: Lückentexte (Verb in Klammern) */
+const POS2 = [["Gwen: “Is that bag mine, Holly?” – Holly: “No, it isn’t ___. It’s ___. Look, my name is on it.”","yours","mine"],
+  ["Tom: “Is this my pen or ___, Olivia?” – Olivia: “It’s ___. Your pen is blue.”","yours","mine"]];
 const SPTEXT = [
-  { titel:"Ella’s birthday", parts:["Last Saturday Ella ",["invited","invite"]," her friends to her birthday party. All her friends ",["were","be"]," there. Only Sam ",["wasn’t","not be"]," at the party. He ",["didn’t come","not come"]," because he ",["went","go"]," to a wedding. In the evening the girls ",["danced","dance"]," a lot. Some boys ",["didn’t like","not like"]," the music. Then everyone ",["sang","sing"]," ‘Happy Birthday’ and Ella ",["opened","open"]," her presents. She ",["was","be"]," surprised when she ",["found","find"]," a T-shirt with photos of her friends. On the next day Ella ",["wasn’t","not be"]," tired at all!"] },
-  { titel:"A day at the beach", parts:["Last summer Ben and his family ",["went","go"]," to the beach. The weather ",["was","be"]," great. Ben ",["took","take"]," a lot of photos and his sister ",["sunbathed","sunbathe"]," all day. They ",["didn’t go","not go"]," into the sea because it ",["was","be"]," very cold. At lunchtime Dad ",["bought","buy"]," ice cream for everyone. In the afternoon Ben ",["lost","lose"]," his phone on the beach. He ",["was","be"]," really worried. But a girl ",["found","find"]," it and ",["gave","give"]," it back to him. Ben ",["didn’t forget","not forget"]," to say thank you."] }
+  { titel:"Grandmother’s birthday", parts:["Last Sunday Tom and his family ",["visited","visit","visits"]," his grandmother. It ",["was","be","were"]," her 70th birthday. Tom’s cousins ",["weren’t","not be","wasn’t"]," there because they ",["were","be","was"]," on holiday in Spain. His grandmother ",["made","make","maked"]," a big cake, and everyone ",["ate","eat","eated"]," it in the garden. Tom ",["gave","give","gived"]," her a photo of the family. At first she ",["didn’t say","not say","didn’t said"]," a word – she ",["was","be","were"]," very surprised! Later they ",["played","play","plays"]," cards. Tom ",["didn’t win","not win","didn’t won"],", but he ",["didn’t mind","not mind","doesn’t mind"],". It was a great day."] },
+  { titel:"A day at the beach", parts:["Last summer Ben and his family ",["went","go","goed"]," to the beach. The weather ",["was","be","were"]," great. Ben ",["took","take","taked"]," a lot of photos and his sister ",["sunbathed","sunbathe","sunbathes"]," all day. They ",["didn’t go","not go","didn’t went"]," into the sea because it ",["was","be","were"]," very cold. At lunchtime Dad ",["bought","buy","buyed"]," ice cream for everyone. In the afternoon Ben ",["lost","lose","losed"]," his phone on the beach. He ",["was","be","were"]," really worried. But a girl ",["found","find","finded"]," it and ",["gave","give","gives"]," it back to him. Ben ",["didn’t forget","not forget","didn’t forgot"]," to say thank you."] }
 ];
-const QW = [
-  ["___ you buy that sweatshirt? – In the new shopping centre.","Where did",["Where was","What did"]],
-  ["___ your holiday, Holly? – It was great.","How was",["How did","Where was"]],
-  ["___ you so angry, Jay? – Because I lost the game.","Why were",["Why did","When were"]],
-  ["___ the boys play yesterday? – They played cricket.","What did",["What were","Where did"]],
-  ["___ you go to London? – Last summer.","When did",["When were","What did"]],
-  ["___ the weather like? – It was wet and cold.","What was",["What did","How did"]],
-  ["___ you stay? – In a hotel near the beach.","Where did",["Where were","When did"]],
-  ["___ your parents at the wedding? – Yes, they were.","Were",["Did","Was"]],
-  ["___ Gwen find your phone? – Yes, she did.","Did",["Was","Were"]],
-  ["___ Tom go to the party? – Because his friend invited him.","Why did",["Why was","When did"]]
+const QG = [ /* G: did / was / were einsetzen */
+  ["Where ___ you go in the holidays? – To Spain.","did"],["How ___ the weather in Spain? – It was hot.","was"],["Why ___ Luke so unhappy? – He lost his phone.","was"],
+  ["What ___ you eat for dinner? – Pizza.","did"],["When ___ your cousins in London? – In May.","were"],["Who ___ you meet in town? – I met Gwen.","did"],["Where ___ your parents last night? – At the cinema.","were"]
+];
+const QW = [ /* M: Fragewort + was / were / did */
+  ["___ you go last weekend? – To the beach.","Where did"],["___ the film? – It was great.","How was"],["___ Holly late for school? – Because her bus was late.","Why was"],
+  ["___ you buy for your mum? – A cake.","What did"],["___ you visit your aunt? – Last Sunday.","When did"],["___ your parents yesterday? – At home.","Where were"],
+  ["___ you so nervous? – Because I had a test.","Why were"],["___ the concert? – It was brilliant.","How was"]
+];
+const QSTORY = { titel:"Gwen’s Saturday", items:[ /* M/E: Fragen zu Antworten */
+  ["to the park? – Gwen went to the park in the morning.",["When did Gwen go","When did she go"]],
+  ["there with? – She went there with her brother.",["Who did Gwen go","Who did she go"]],
+  ["in the park? – They played football in the park.",["What did they play","What did they do","What did Gwen and her brother play","What did Gwen and her brother do"]],
+  ["after that? – They ate ice cream after that.",["What did they eat","What did they do","What did Gwen and her brother eat","What did Gwen and her brother do"]] ] };
+const PRINT = [ /* E: Fragen nach unleserlichen Wörtern (2 P.) */
+  ["I went to !XYZYX! last summer.",["Where did you go last summer","Where did you go"]],
+  ["Tom bought a !XYZYX! for his sister.",["What did Tom buy for his sister","What did Tom buy","What did he buy for his sister"]],
+  ["Gwen was unhappy because !XYZYX! !XYZYX!.",["Why was Gwen unhappy","Why was she unhappy"]],
+  ["The concert was !XYZYX!.",["How was the concert"]],
+  ["Holly met !XYZYX! in town.",["Who did Holly meet in town","Who did Holly meet","Who did she meet in town"]],
+  ["We stayed in the hotel for !XYZYX!.",["How long did you stay in the hotel","How long did you stay there","How long did you stay"]]
 ];
 const SHORT = [
-  ["Did you and your friend go shopping on Saturday? – Yes, …","we did",["we were","we do"]],
-  ["Was your friend happy about the new timetable? – No, …","he wasn’t",["he didn’t","he weren’t"]],
-  ["Were your parents at home at the weekend? – Yes, …","they were",["they did","they was"]],
-  ["Were you late for school today? – No, …","I wasn’t",["I didn’t","I weren’t"]],
-  ["Did Luke listen to Gwen on the bus? – No, …","he didn’t",["he wasn’t","she didn’t"]],
-  ["Did Holly’s grandfather find the bag? – Yes, …","he did",["he was","she did"]],
-  ["Was the Maths lesson interesting? – Yes, …","it was",["it did","it were"]],
-  ["Did you help your friend with the homework? – Yes, …","I did",["I was","I helped"]],
-  ["Did your parents stay in a hotel? – No, …","they didn’t",["they weren’t","they don’t"]],
-  ["Was Lena nervous on her first day? – Yes, …","she was",["she did","she were"]]
+  ["Did your brother go to the beach with you? – Yes, …","he did"],["Was the film good? – No, …","it wasn’t"],["Were you tired after the trip? – Yes, …","I was"],
+  ["Did Holly and Gwen take photos? – No, …","they didn’t"],["Was your mum angry? – No, …","she wasn’t"],["Did you lose your ruler? – Yes, …","I did"],
+  ["Were the students excited? – Yes, …","they were"],["Did it rain on Saturday? – No, …","it didn’t"],["Did your dad buy a souvenir? – No, …","he didn’t"],["Were Tom and you at home? – Yes, …","we were"]
 ];
 
 /* ---------- Zustand ---------- */
 let NIV = store.get("ka6u1-niv", "M");
 let PARTS = new Set(["lis","rea","voc","gram","wri"]);
 const PNAME = {lis:"Listening", rea:"Reading", voc:"Vocabulary", gram:"Grammar", wri:"Writing"};
+const PTS = { G:{lis:8,rea:10,voc:18,gram:35,wri:12,all:83}, M:{lis:8,rea:10,voc:18,gram:39,wri:12,all:87}, E:{lis:12,rea:16,voc:32,gram:43,wri:12,all:115} };
 
 function home(){
   if(window.FREI && FREI.locked(K,"exam")){ V.innerHTML = `<section class="panel" style="text-align:center"><div style="font-size:56px">🔒</div><h2>Not open yet</h2><p class="sub">Your teacher will open <b>Exam Prep</b> soon.<br>Dieser Bereich ist noch gesperrt – deine Lehrkraft schaltet ihn bald frei.</p><a class="btn gold" href="../welt.html?k=6">← Water World</a></section>`; return; }
@@ -219,13 +238,13 @@ function home(){
   V.innerHTML = `
   <section class="panel hero"><h2>🏆 Class test 2 – get ready!</h2>
     <p class="sub">Friday, 18 December · Unit 1 „Friends“ · Listening · Reading · Vocabulary · Grammar · Writing<br>
-    1 · Look at the topics and practise with the games. &nbsp;2 · Then do the <b>mock exam</b> – it is like the real class test and new every time.</p></section>
+    1 · Look at the topics and practise with the games. &nbsp;2 · Then do the <b>mock exam</b> – it is as long and as difficult as the real class test and new every time.</p></section>
   <section class="panel"><h2>📝 Mock exam</h2>
-    <p class="sub">ca. 30 Minuten · ohne Buch und Heft · am Ende bekommst du Prozent, eine vorläufige Note und Tipps, was du noch üben solltest.${best?` · Dein Bestwert: <b>${best.pct} % (Note ${best.note})</b>`:""}</p>
+    <p class="sub">So lang wie die Klassenarbeit (G ${PTS.G.all} · M ${PTS.M.all} · E ${PTS.E.all} Punkte, ca. 60 Minuten) · ohne Buch und Heft · am Ende bekommst du Prozent, eine vorläufige Note und Tipps, was du noch üben solltest.${best?` · Dein Bestwert: <b>${best.pct} % (Note ${best.note}${best.niv?", "+best.niv:""})</b>`:""}</p>
     <div class="row"><b>Niveau:</b><div class="chips">${["G","M","E"].map(n=>`<button class="chip" data-niv="${n}" aria-pressed="${NIV===n}">${n}</button>`).join("")}</div>
-      <span class="small">G: du wählst aus · M: du schreibst die Formen · E: du schreibst fast alles selbst</span></div>
+      <span class="small">Nimm das Niveau, das du auch in der Klassenarbeit schreibst.</span></div>
     <div class="row"><b>Teile:</b><div class="chips">${Object.keys(PNAME).map(p=>`<button class="chip" data-part="${p}" aria-pressed="${PARTS.has(p)}">${PNAME[p]}</button>`).join("")}</div></div>
-    <p class="small">Mit allen Teilen zählt der Test für deinen Bestwert. Einzelne Teile sind ein Übungstest.</p>
+    <p class="small">Nur mit allen Teilen ist es ein echter Mock exam (zählt für den Bestwert). Einzelne Teile sind ein Übungstest.</p>
     <div class="row" style="margin-top:8px"><button class="btn gold" data-a="start">Start the mock exam ▸</button></div></section>
   <section class="panel"><h2>✅ Checklist – practise here</h2><p class="sub">Die Themen aus deiner Checkliste. Die Zahl zeigt dein Ergebnis im letzten Mock exam.</p>
     <div class="topics">${TOPICS.map(t=>`<div class="topic">${tops[t.id]!=null?`<span class="score">${tops[t.id]} %</span>`:""}<b>${esc(t.t)}</b><div class="can">${esc(t.can)}</div>
@@ -236,89 +255,125 @@ function home(){
     if(b.dataset.a==="start"){ exam(); window.scrollTo(0,0); } };
 }
 
-/* ---------- Mock exam bauen ---------- */
-let Q = [], N = 0, LTXT = null;
-function mc(topic, html, correct, wrong){ const opts = arrange([correct].concat(wrong), correct); const n = ++N;
-  Q.push({n, topic, kind:"mc", sol:correct, q:html==="gist"?"What is the story about?":html});
-  return `<div class="mcrow">${opts.map(o=>`<label><input type="radio" name="q${n}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</div>`; }
-function typ(topic, sol, alt, cls, q){ const n = ++N; Q.push({n, topic, kind:"typ", sol, ans:[sol].concat(alt||[]), q});
-  return `<input class="t ${cls||""}" id="q${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; }
-function sel(topic, sol, wrong, q){ const n = ++N; const opts = arrange([sol].concat(wrong), sol); Q.push({n, topic, kind:"sel", sol, q});
-  return `<select class="t" id="q${n}"><option value="">…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`; }
-const PAST = {come:"came", like:"liked", go:"went", forget:"forgot", be:"was"};
-function spWrong(a, base){
-  if(base==="be") return a==="was" ? ["were","is"] : ["was","are"];
-  if(base==="not be") return a==="wasn’t" ? ["weren’t","didn’t be"] : ["wasn’t","didn’t be"];
-  if(/^not /.test(base)){ const v = base.slice(4); return ["didn’t "+(PAST[v]||v+"ed"), "not "+v]; }
-  return [base, /ed$/.test(a) ? base+"s" : base+"ed"];
-}
-const altOf = s => { const a = []; if(/n’t/.test(s)) a.push(s.replace(/wasn’t/,"was not").replace(/weren’t/,"were not").replace(/didn’t/,"did not")); return a; };
+/* ---------- Bausteine ---------- */
+let Q = [], N = 0, LTXT = null, T0 = 0, TIMER = null;
+const MC = (topic, q, correct, wrong, pts) => { const opts = arrange([correct].concat(wrong), correct); const n = ++N;
+  Q.push({n, topic, kind:"mc", sol:correct, q, pts:pts||1});
+  return `<div class="mcrow">${opts.map(o=>`<label><input type="radio" name="q${n}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</div>`; };
+const SEL = (topic, q, sol, wrong) => { const n = ++N; const opts = arrange([sol].concat(wrong), sol); Q.push({n, topic, kind:"sel", sol, q, pts:1});
+  return `<select class="t" id="q${n}"><option value="">…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`; };
+const TYP = (topic, q, sol, alt, cls, pts) => { const n = ++N; Q.push({n, topic, kind:"typ", sol, ans:[sol].concat(alt||[]), q, pts:pts||1});
+  return `<input class="t ${cls||""}" id="q${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; };
+/* offene Antwort: 1 Punkt pro erfüllter Wortgruppe (oder 1 Punkt, wenn alle Gruppen erfüllt: all) */
+const OPEN = (topic, q, groups, sol, opt) => { const n = ++N; opt = opt||{}; Q.push({n, topic, kind:"open", groups, sol, q, pts: opt.all ? 1 : groups.length, all:!!opt.all});
+  return `<input class="t w" style="width:${opt.w||420}px" id="q${n}" autocomplete="off" autocapitalize="sentences" spellcheck="false">`; };
+/* Frage bilden: 2 P. (E) bzw. 1 P.; bei 2 P. gibt das richtige Fragewort + Hilfsverb schon 1 P. */
+const QUEST = (topic, q, answers, pts, cls) => { const n = ++N; Q.push({n, topic, kind:"quest", ans:answers, sol:answers[0]+(pts===2?"?":""), q, pts});
+  return `<input class="t ${cls||"w"}" id="q${n}" autocomplete="off" autocapitalize="sentences" spellcheck="false" ${pts===2?'style="width:420px"':""}>`; };
+const yn = s => /–\s*Yes/.test(s) ? "yes " : "no ";
+const altShort = (a, s) => { const l = [a]; if(/n’t/.test(a)) l.push(a.replace("wasn’t","was not").replace("weren’t","were not").replace("didn’t","did not")); return l.concat(l.map(x=>yn(s)+x)); };
+const pattern = (w, niv) => w.split("").map((c,i)=> niv==="G" && (i===0 || i%3===2) ? c.toUpperCase() : "_").join(" ");
+const P = n => `<span class="small">${n} P.</span>`;
+const task = (nr, en, de) => `<div class="task">${nr} ${en}<small>${de}</small></div>`;
+const it = (i, html) => `<div class="it"><span class="n">${i}.</span>${html}</div>`;
+const pick = a => a[Math.floor(Math.random()*a.length)];
 
 function exam(){
-  Q = []; N = 0; lastPos = []; let h = "";
-  const P = n => `<span class="small">${n} P.</span>`;
+  Q = []; N = 0; lastPos = []; let h = ""; const pt = PTS[NIV];
+  /* ===== Listening ===== */
   if(PARTS.has("lis")){
-    LTXT = LISTEN[Math.floor(Math.random()*LISTEN.length)];
-    const st = take(LTXT.s, 6);
-    h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(6)}</div>
-      <div class="listen"><button class="btn" type="button" data-a="play">▶ Listen</button><span class="small">Hör gut zu (Kopfhörer!). Du darfst den Dialog <b>zweimal</b> anhören. <span id="plays">0/2</span></span></div>
-      <p class="small" id="lishelp" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Stummschalter / Fokus-Modus am iPad ausschalten und noch einmal tippen. In Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen kann eine englische Stimme geladen werden.</p>
-      <div class="task">Right or wrong? <small>Richtig oder falsch?</small></div>`;
-    st.forEach(([s,r],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${mc("lis", s, r?"right":"wrong", [r?"wrong":"right"]).replace('class="mcrow"','class="mcrow"')}</div>`; });
+    LTXT = pick(LISTEN);
+    h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(pt.lis)}</div>
+      <div class="listen"><button class="btn" type="button" data-a="play">▶ Listen</button><span class="small">Hör gut zu (Kopfhörer!). Du darfst den Dialog <b>zweimal</b> anhören – wie in der Klassenarbeit. <span id="plays">0/2</span></span></div>
+      <p class="small" id="lishelp" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Stummschalter / Fokus-Modus am iPad ausschalten und noch einmal tippen. In Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen kann eine englische Stimme geladen werden.</p>`;
+    h += task(1, "Listen and choose the right picture.", "Hör zu und wähle das richtige Bild.") + it(1, esc(LTXT.pic.q) + MC("lis", LTXT.pic.q, LTXT.pic.c, LTXT.pic.w));
+    h += task(2, "Listen again. Right or wrong?", "Hör noch einmal zu. Richtig oder falsch?");
+    LTXT.s.forEach(([s,r],i)=>{ h += it(i+1, esc(s) + MC("lis", s, r?"right":"wrong", [r?"wrong":"right"])); });
+    if(NIV==="E"){ h += task(3, "These sentences are wrong. Correct them.", "Diese Sätze sind falsch. Verbessere sie (ganzer Satz).");
+      LTXT.fix.forEach(([s,g],i)=>{ h += it(i+1, esc(s) + "<br>" + OPEN("lis", s, g, "→ "+g[0][0], {all:true, w:460})); }); }
   }
+  /* ===== Reading ===== */
   if(PARTS.has("rea")){
-    const R = READ[Math.floor(Math.random()*READ.length)];
-    h += `<div class="part"><span>📖 Reading · ${esc(R.titel)}</span>${P(10)}</div><div class="text">${esc(R.text)}</div>
-      <div class="task">1 What is the story about? <small>Worum geht es in der Geschichte?</small></div><div class="it">${mc("rea", "gist", R.gist[0], R.gist[1])}</div>
-      <div class="task">2 Right or wrong? <small>Richtig oder falsch?</small></div>`;
-    take(R.s,5).forEach(([s,r],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${mc("rea", s, r?"right":"wrong", [r?"wrong":"right"])}</div>`; });
-    h += `<div class="task">3 Find the words in the text. <small>Finde die Wörter im Text und schreib sie auf.</small></div>`;
-    take(R.w,4).forEach(([de,en],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(de)} → ${typ("rea", en, [], "", de)}</div>`; });
+    const R = pick(READ);
+    h += `<div class="part"><span>📖 Reading · ${esc(R.titel)}</span>${P(pt.rea)}</div>
+      <div class="text lined">${R.lines.map((l,i)=>`<div><span class="ln">${(i+1)%5===0||i===0?i+1:""}</span>${esc(l)}</div>`).join("")}</div>`;
+    h += task(1, "What is the story about?", "Worum geht es in der Geschichte? Wähle die beste Antwort.") + it(1, MC("rea", "What is the story about?", R.gist[0], NIV==="G" ? [R.gist[1][0]] : R.gist[1]));
+    h += task(2, "What is it? Find the words in the text.", NIV==="G" ? "Was ist das? Ordne die Wörter aus dem Text zu." : "Was ist das? Finde die Wörter im Text und schreib sie auf.");
+    const all = R.words.map(w=>w[1]);
+    R.words.forEach(([em,w],i)=>{ h += it(i+1, `<span style="font-size:28px">${em}</span> → ` + (NIV==="G" ? SEL("rea", em, w, all.filter(x=>x!==w)) : TYP("rea", em, w, [], ""))); });
+    h += task(3, "These sentences are wrong. Correct them. Look at the lines in the text.", NIV==="G" ? "Diese Sätze sind falsch. Die Fehler sind unterstrichen. Schreib das Richtige auf." : "Diese Sätze sind falsch. Verbessere sie (ganzer Satz). Schau dir die Zeilen im Text an.");
+    R.fix.forEach(([s,lines,g],i)=>{ const shown = NIV==="G" ? s : s.replace(/<\/?u>/g,"");
+      h += it(i+1, shown + ` <span class="small">(→ line${lines.includes("–")?"s":""} ${lines})</span><br>` + OPEN("rea", s.replace(/<\/?u>/g,""), g, "→ "+g[0][0], {all:true, w:NIV==="G"?240:460})); });
+    if(NIV==="E"){ h += task(4, "Answer the questions. Write sentences.", "Beantworte die Fragen in ganzen Sätzen.");
+      R.q.forEach(([q,g],i)=>{ h += it(i+1, esc(q) + "<br>" + OPEN("rea", q, g, g.map(x=>x[0]).join(" … "), {w:520})); }); }
   }
+  /* ===== Vocabulary ===== */
   if(PARTS.has("voc")){
-    h += `<div class="part"><span>🔤 Vocabulary</span>${P(14)}</div><div class="task">1 Complete the sentences. <small>Ergänze die Sätze.${NIV==="G"?" Wähle das richtige Wort.":" Die deutsche Hilfe steht in Klammern."}</small></div>`;
-    take(VGAP,6).forEach(([s,a,w,de],i)=>{ const f = NIV==="G" ? sel("voc", a, w, s) : typ("voc", a, [], "", s);
-      h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", f)}${NIV==="G"?"":` <span class="small">(${esc(de)})</span>`}</div>`; });
-    h += `<div class="task">2 How do you feel? <small>Wie fühlst du dich?</small></div>`;
-    take(FEEL,5).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)}${NIV==="E" ? " "+typ("voc", a, [], "", s) : mc("voc", s, a, w)}</div>`; });
-    h += `<div class="task">3 Which word doesn’t belong? <small>Welches Wort passt nicht dazu?</small></div>`;
-    take(ODD,3).forEach(([ws,a],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${mc("voc", ws.join(" · "), a, ws.filter(x=>x!==a))}</div>`; });
+    h += `<div class="part"><span>🔤 Vocabulary</span>${P(pt.voc)}</div>`;
+    h += task(1, "Word puzzle: write the right words.", NIV==="G" ? "Schreib die richtigen Wörter. Einige Buchstaben sind schon da." : "Schreib die richtigen Wörter. Jeder Strich ist ein Buchstabe.");
+    take(CROSS,10).forEach(([s,w],i)=>{ h += it(i+1, esc(s).replace("___", `<span class="pat">${pattern(w,NIV)}</span>`) + " " + TYP("voc", s, w, [], "")); });
+    let nr = 2;
+    if(NIV==="E"){ h += task(nr++, "In the holidays Joe would like to … Write six activities.", "Schau dir die Bilder an und schreib sechs Aktivitäten auf.");
+      take(ACT,6).forEach(([em,a,g],i)=>{ h += it(i+1, `<span style="font-size:26px">${em}</span> → ` + OPEN("voc", em, g, a, {all:true, w:300})); }); }
+    h += task(nr++, "How do you feel in these situations?", "Wie fühlst du dich in diesen Situationen?");
+    take(NIV==="E" ? FEEL_E : FEEL_GM, 5).forEach(([s,a,w],i)=>{ h += it(i+1, esc(s) + MC("voc", s, a, NIV==="G" ? [w[0]] : w)); });
+    if(NIV!=="E"){ h += task(nr++, "Which word doesn’t belong?", "Welches Wort passt nicht in die Reihe?");
+      take(ODD,3).forEach(([ws,a],i)=>{ h += it(i+1, MC("voc", ws.join(" · "), a, ws.filter(x=>x!==a))); }); }
+    else { const bank = shuffle(BANK.lines.flatMap(l=>l.slice(2)).concat(BANK.extra));
+      h += task(nr++, "Put in the right words. You don’t need all of the words.", "Setze die richtigen Wörter ein. Du brauchst nicht alle Wörter.") + `<p class="bank">${bank.map(esc).join(" · ")}</p><div class="text">`;
+      BANK.lines.forEach(l=>{ let k = 2; h += `<b>${l[0]}:</b> ` + esc(l[1]).replace(/___/g, () => TYP("voc", l[1], l[k++], [], "")) + "\n"; });
+      h += `</div>`; }
   }
+  /* ===== Grammar ===== */
   if(PARTS.has("gram")){
-    h += `<div class="part"><span>🧩 Grammar</span>${P(35)}</div><div class="task">1 Adjective or adverb? <small>Adjektiv oder Adverb? Wähle die richtige Form.</small></div>`;
-    take(ADV,6).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", sel("adv", a, [w], s))}</div>`; });
-    h += `<div class="task">2 mine, yours, his, hers, ours, theirs <small>Setze das richtige Pronomen ein.</small></div>`;
-    take(POS,5).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", NIV==="G" ? sel("pos", a, w, s) : typ("pos", a, [], "", s))}</div>`; });
-    const T = SPTEXT[Math.floor(Math.random()*SPTEXT.length)];
-    h += `<div class="task">3 ${esc(T.titel)}: put in the simple past. <small>Setze die Verben im simple past ein.${NIV==="G"?" Wähle die richtige Form.":""}</small></div><div class="text">`;
-    T.parts.forEach(p=>{ if(typeof p==="string") h += esc(p); else { const [a,base] = p;
-      if(NIV==="G") h += sel("sp", a, spWrong(a, base), base+" → "+a) + ` <span class="small">(${esc(base)})</span>`;
-      else h += typ("sp", a, altOf(a), /not /.test(base)?"w":"", base) + ` <span class="small">(${esc(base)})</span>`; } });
-    h += `</div><div class="task">4 Make questions. <small>Bilde Fragen: Fragewort + was / were / did.${NIV==="E"?" Schreib die fehlenden Wörter.":""}</small></div>`;
-    take(QW,6).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s).replace("___", NIV==="E" ? typ("spq", a, [], "w", s) : sel("spq", a, w, s))}</div>`; });
-    h += `<div class="task">5 Short answers <small>Beantworte die Fragen mit einer Kurzantwort.</small></div>`;
-    take(SHORT,6).forEach(([s,a,w],i)=>{ h += `<div class="it"><span class="n">${i+1}.</span>${esc(s)} ${NIV==="G" ? mc("spq", s, a, w) : typ("spq", a, altOf(a).concat([a].concat(altOf(a)).map(x=>(/–\s*Yes/.test(s)?"yes ":"no ")+x)), "w", s)}</div>`; });
+    h += `<div class="part"><span>🧩 Grammar</span>${P(pt.gram)}</div>`;
+    h += task(1, "Adjective or adverb? Choose the right form.", "Adjektiv oder Adverb? Wähle die richtige Form.");
+    take(ADV,6).forEach(([s,a,w],i)=>{ h += it(i+1, esc(s).replace("___", SEL("adv", s, a, [w]))); });
+    h += task(2, "mine, yours, his, hers, ours, theirs", NIV==="G" ? "Wähle das richtige Pronomen." : "Setze das richtige Pronomen ein.");
+    take(POS1,3).forEach(([s,a,w],i)=>{ h += it(i+1, esc(s).replace("___", NIV==="G" ? SEL("pos", s, a, [w]) : TYP("pos", s, a, [], ""))); });
+    { const [s,a,b] = pick(POS2); let k = 0; h += it(4, esc(s).replace(/___/g, () => { const x = k++ ? b : a, y = x==="yours" ? "mine" : "yours"; return NIV==="G" ? SEL("pos", s, x, [y]) : TYP("pos", s, x, [], ""); })); }
+    const T = pick(SPTEXT);
+    h += task(3, `${esc(T.titel)}: ${NIV==="G" ? "choose the right form of the verb." : "put in the right forms of the verbs."}`, NIV==="G" ? "Wähle die richtige Verbform." : "Setze die richtigen Verbformen im simple past ein.") + `<div class="text">`;
+    T.parts.forEach(p=>{ if(typeof p==="string") h += esc(p); else { const [a,base,wrong] = p;
+      h += NIV==="G" ? SEL("sp", base+" → "+a, a, [wrong]) : TYP("sp", base+" → "+a, a, a.includes("n’t") ? [a.replace("wasn’t","was not").replace("weren’t","were not").replace("didn’t","did not")] : [], a.includes(" ")?"w":"") + ` <span class="small">(${esc(base)})</span>`; } });
+    h += `</div>`;
+    let nr = 4;
+    if(NIV==="G"){ h += task(nr++, "Make questions. Put in did, was or were.", "Bilde Fragen. Setze did, was oder were ein.");
+      take(QG,6).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", SEL("spq", s, a, ["did","was","were"].filter(x=>x!==a)))); }); }
+    else {
+      h += task(nr++, `Make questions about ${QSTORY.titel}.`, "Bilde Fragen. Die Antwort steht schon da.");
+      QSTORY.items.forEach(([s,a],i)=>{ const [tail, ans] = s.split(" – "); h += it(i+1, QUEST("spq", s, a, 1) + ` ${esc(tail)} – <i>${esc(ans)}</i>`); });
+      if(NIV==="M"){ h += task(nr++, "Make questions: What / How / When / Where / Why + was / were / did.", "Bilde Fragen mit Fragewort + was / were / did.");
+        take(QW,6).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", TYP("spq", s, a, [], "w"))); }); }
+    }
+    h += task(nr++, "Answer the questions. Make short answers.", "Beantworte die Fragen mit Kurzantworten.");
+    take(SHORT,6).forEach(([s,a],i)=>{ h += it(i+1, esc(s) + " " + TYP("spq", s, a, altShort(a,s), "w")); });
+    if(NIV==="E"){ h += task(nr++, "Tom’s printer is going crazy. Ask about the words you can’t read.", "Toms Drucker spinnt. Frag nach den Wörtern, die du nicht lesen kannst (2 P. pro Frage).") +
+      `<p class="small">Example: Sherlock was in the !XYZYX! yesterday. → <i>Where was Sherlock yesterday?</i></p>`;
+      take(PRINT,5).forEach(([s,a],i)=>{ h += it(i+1, esc(s) + "<br>" + QUEST("spq", s, a, 2)); }); }
   }
+  /* ===== Writing ===== */
   if(PARTS.has("wri")){
-    h += `<div class="part"><span>✉️ Writing · My summer holidays</span><span class="small">Selbstcheck</span></div>
-      <div class="task">Write an e-mail to your friend in England about your summer holidays. <small>Schreib eine E-Mail an deine Freundin / deinen Freund in England. ${NIV==="G"?"Mindestens 5 Sätze.":NIV==="M"?"Mindestens 7 Sätze.":"Mindestens 9 Sätze."}</small></div>
-      <p class="small">Tell your friend: where you were · who went with you · what the weather was like · what you did (2 things) · how you liked your holidays.</p>
-      <textarea id="mail" placeholder="Dear …,&#10;&#10;My holidays were …&#10;&#10;See you soon,&#10;…"></textarea>
-      <p class="small">Die E-Mail wird nicht automatisch bewertet. Nach dem Abgeben prüfst du sie selbst mit einer Checkliste.</p>`;
+    h += `<div class="part"><span>✉️ Writing · ${NIV==="E" ? "Ben’s holidays" : "My summer holidays"}</span>${P(12)}</div>`;
+    if(NIV==="E") h += `<div class="task">How were Ben’s holidays? Write <b>eight sentences</b>. Use at least <b>four different verbs</b> in the simple past.<small>Wie waren Bens Ferien? Schreib acht Sätze mit mindestens vier verschiedenen Verben.</small></div>
+      <p style="font-size:34px;letter-spacing:6px;margin:6px 0">✈️ 🏖️ ☀️ 📸 🍦 🏐 😃</p><textarea id="mail" placeholder="In the summer holidays Ben …"></textarea>`;
+    else h += `<div class="task">Write an e-mail to your friend in England about your summer holidays.<small>Schreib eine E-Mail an deine Freundin / deinen Freund in England über deine Sommerferien.</small></div>
+      <p class="small">Tell your friend: how you liked your holidays · where you were · who went with you · what the weather was like · what you did (2 things).</p>
+      <textarea id="mail">${NIV==="G" ? "Dear …,\n\nMy holidays were \nI was \nI went there with \nThe weather \nWe \nI also \n\nHow were your holidays?\nSee you soon,\n" : "Dear …,\n\nMy holidays were \n\n\nHow were your holidays?\nSee you soon,\n"}</textarea>`;
+    h += `<p class="small">Nach dem Abgeben bewertest du deinen Text selbst mit einer Checkliste – so wie die Lehrkraft in der Klassenarbeit.</p>`;
   }
-  const maxPts = Q.length;
-  V.innerHTML = `<section class="panel"><div class="row" style="justify-content:space-between"><h2>📝 Mock exam · Niveau ${NIV}</h2><button class="chip" data-a="home">Abbrechen</button></div>
-    <p class="sub">${maxPts} Punkte${PARTS.has("wri")?" + Writing (Selbstcheck)":""} · ohne Buch und Heft · Gelb = fast richtig (ein Tippfehler) – gibt noch keinen Punkt.</p>${h}
+  const maxAuto = Q.reduce((a,x)=>a+x.pts,0);
+  V.innerHTML = `<section class="panel"><div class="row" style="justify-content:space-between"><h2>📝 Mock exam · Niveau ${NIV}</h2><span class="timer" id="clock">⏱ 0 min</span><button class="chip" data-a="home">Abbrechen</button></div>
+    <p class="sub">${maxAuto + (PARTS.has("wri")?12:0)} Punkte · ohne Buch und Heft · nimm dir Zeit wie in der Klassenarbeit (ca. 60 Minuten) · Gelb = fast richtig (ein Tippfehler) – gibt noch keinen Punkt.</p>${h}
     <div class="row" style="margin-top:18px"><button class="btn gold" data-a="submit">Abgeben und auswerten</button></div></section>`;
+  T0 = Date.now(); clearInterval(TIMER); TIMER = setInterval(()=>{ const c = $("#clock"); if(!c) return clearInterval(TIMER); c.textContent = "⏱ " + Math.floor((Date.now()-T0)/60000) + " min"; }, 15000);
   let plays = 0;
   V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
-    if(b.dataset.a==="play"){ if(plays>=2 || SPEAKING) return; b.disabled = true; b.textContent = "🔊 …";
-      let counted = false;
+    if(b.dataset.a==="play"){ if(plays>=2 || SPEAKING) return; b.disabled = true; b.textContent = "🔊 …"; let counted = false;
       speakDialog(LTXT.lines, () => { counted = true; plays++; $("#plays").textContent = plays+"/2"; },
-        ok => { b.textContent = "▶ Listen"; b.disabled = plays>=2; if(!ok && !counted) $("#lishelp").hidden = false; });
-      return; }
-    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); home(); } return; }
-    if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; result(maxPts); } };
+        ok => { b.textContent = "▶ Listen"; b.disabled = plays>=2; if(!ok && !counted) $("#lishelp").hidden = false; }); return; }
+    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); clearInterval(TIMER); home(); } return; }
+    if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; clearInterval(TIMER); result(); } };
 }
 
 /* Vorlesen: Satz für Satz nacheinander (iPad/Safari verschluckt sonst Sätze in der Warteschlange), zwei Stimmen wenn vorhanden */
@@ -350,37 +405,58 @@ function speakDialog(lines, onStart, onDone){
 function stopSpeak(){ SPEAKING = false; try{ speechSynthesis.cancel(); }catch(e){} }
 
 const answerOf = x => x.kind==="mc" ? (document.querySelector(`input[name=q${x.n}]:checked`)||{}).value || "" : ($("#q"+x.n)||{}).value || "";
+const hasKw = (txt, alts) => { const t = " " + norm(txt) + " "; return alts.some(k => t.includes(" " + norm(k)) || t.includes(norm(k))); };
 
 /* ---------- Auswertung ---------- */
-function result(maxPts){
+function result(){
   stopSpeak();
-  let tot = 0; const per = {}, errs = [];
-  for(const x of Q){ const mine = answerOf(x).trim(); let g;
-    if(x.kind==="typ") g = grade(mine, x.ans); else g = norm(mine)===norm(x.sol) ? 2 : 0;
-    const got = g===2 ? 1 : 0; tot += got; const p = per[x.topic] || (per[x.topic] = {got:0, max:0}); p.got += got; p.max++;
+  let tot = 0, max = 0; const per = {}, errs = [];
+  for(const x of Q){ const mine = answerOf(x).trim(); let got = 0, half = false;
+    if(x.kind==="typ"){ const g = grade(mine, x.ans); got = g===2 ? x.pts : 0; half = g===1; }
+    else if(x.kind==="open"){ const hit = x.groups.filter(g=>hasKw(mine, g)).length; got = x.all ? (hit===x.groups.length ? 1 : 0) : hit; half = got>0 && got<x.pts; }
+    else if(x.kind==="quest"){ const m = norm(mine).replace(/^(yes|no) /,""); const ok = x.ans.some(a=>norm(a)===m);
+      if(ok) got = x.pts; else { const near = x.ans.some(a=>norm(a).length>=5 && lev(norm(a),m)<=1); const two = x.ans.some(a=>norm(a).split(" ").slice(0,2).join(" ")===m.split(" ").slice(0,2).join(" "));
+        if(x.pts===2 && two) { got = 1; half = true; } else half = near; } }
+    else got = norm(mine)===norm(x.sol) ? x.pts : 0;
+    tot += got; max += x.pts; const p = per[x.topic] || (per[x.topic] = {got:0, max:0}); p.got += got; p.max += x.pts;
     if(x.kind==="mc"){ document.querySelectorAll(`input[name=q${x.n}]`).forEach(i=>{ i.disabled = true; const l = i.closest("label"); if(norm(i.value)===norm(x.sol)) l.classList.add("ok"); else if(i.checked) l.classList.add("bad"); }); }
-    else { const el = $("#q"+x.n); el.disabled = true; el.classList.add(g===2?"ok":g===1?"half":"bad"); if(g!==2) el.insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); }
-    if(g!==2) errs.push({x, mine, half:g===1});
+    else { const el = $("#q"+x.n); el.disabled = true; el.classList.add(got===x.pts?"ok":(half||got>0)?"half":"bad"); if(got!==x.pts) el.insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); }
+    if(got!==x.pts) errs.push({x, mine, got, half});
   }
-  const pct = Math.round(tot/maxPts*100), [, note, txt] = noteOf(pct), full = PARTS.size===5;
-  const tops = store.get("ka6u1-topics", {}); for(const k in per) tops[k] = Math.round(per[k].got/per[k].max*100); store.set("ka6u1-topics", tops);
-  if(full){ const old = store.get("ka6u1-best", null); if(!old || pct>old.pct) store.set("ka6u1-best", {pct, note, pts:tot});
-    try{ const key = "lw-"+ID+"-v1", r = store.get(key, {lv:{}, name:"", done:false, seen:{}}); const lv = r.lv.mock || (r.lv.mock = {best:0, runs:0, it:{}}); lv.runs = (lv.runs||0)+1; lv.best = Math.max(lv.best||0, tot); if(tot>=maxPts) lv.pf = true; store.set(key, r);
-      store.set("lw-meta-"+ID, {max:maxPts, titel:"Mock exam KA 2", ids:["mock"], maxima:[maxPts]}); }catch(e){} }
-  const TN = {lis:"Listening", rea:"Reading", voc:"Vocabulary", adv:"Adjectives & adverbs", pos:"Possessive pronouns", sp:"Simple past", spq:"Questions & short answers"};
+  const full = PARTS.size===5, TN = {lis:"Listening", rea:"Reading", voc:"Vocabulary", adv:"Adjectives & adverbs", pos:"Possessive pronouns", sp:"Simple past", spq:"Questions & short answers", wri:"Writing"};
   const linkFor = k => { const t = TOPICS.find(t=>t.id===k); return t && t.links.length ? t.links.map(l=>`<a href="${L[l][1]}">${esc(L[l][0])}</a>`).join(" · ") : ""; };
-  const writing = PARTS.has("wri") ? `<section class="panel"><h2>✉️ Writing: check your e-mail</h2><p class="sub">Hake ab, was in deiner E-Mail steht. Fehlt etwas? Ergänze es!</p><div class="check">
-    ${["Dear … am Anfang und See you soon / Love, … + Name am Ende","Wo warst du?","Wer war dabei?","Wie war das Wetter?","Zwei Dinge, die du gemacht hast","Wie haben dir die Ferien gefallen?","Verben im simple past (went, was, played …)", NIV==="E"?"Ein Satz mit didn’t und ein Gefühl (excited, relaxed …)":"Großbuchstaben am Satzanfang und Punkt am Ende"].map(t=>`<label><input type="checkbox"> ${esc(t)}</label>`).join("")}</div>
-    <p class="small">In der Klassenarbeit gibt es für die E-Mail ${NIV==="G"?"ca. 10":"12"} Punkte – für Inhalt (alle Punkte) und Sprache.</p></section>` : "";
-  const resHtml = `<section class="panel res"><h2>${full?"📝 Mock exam":"🧪 Übungstest"} – dein Ergebnis</h2>
-    <div class="ring">${pct} %<small>${tot} / ${maxPts} P.</small></div><div class="note">Vorläufige Note: ${note} · ${txt}</div>
-    <div class="bk">${Object.keys(per).map(k=>{ const q = Math.round(per[k].got/per[k].max*100); return `<div><b>${esc(TN[k])}</b> · ${per[k].got}/${per[k].max}<div class="bar"><i style="width:${q}%"></i></div>${q<80&&linkFor(k)?`<span class="small">Üben:</span> ${linkFor(k)}`:q>=80?`<span class="small">👍 gut!</span>`:""}</div>`; }).join("")}</div>
-    <p class="small">Notenschlüssel: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · darunter 6. Die echte Note legt deine Lehrkraft fest.${full?"":" Nur einzelne Teile – zählt nicht für den Bestwert."}</p>
-    ${errs.length?`<h3>Das solltest du noch üben (${errs.length})</h3><table class="err"><tbody>${errs.map(e=>`<tr><td>${esc(TN[e.x.topic])}</td><td>${esc(String(e.x.q).replace(/___/,"…"))}</td><td>Du: ${esc(e.mine||"–")}${e.half?" 🟡":""}</td><td><b>${esc(e.x.sol)}</b></td></tr>`).join("")}</tbody></table>`:"<p>Fehlerfrei – 🌟 Wow!</p>"}
-    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" data-a="again">Neuer Mock exam</button><button class="btn alt" data-a="home">Übersicht</button></div></section>`;
+  const show = (wpts) => {
+    const all = tot + wpts, mx = max + (PARTS.has("wri") ? 12 : 0), pct = Math.round(all/mx*100), [, note, txt] = noteOf(pct);
+    const per2 = Object.assign({}, per); if(PARTS.has("wri")) per2.wri = {got:wpts, max:12};
+    const tops = store.get("ka6u1-topics", {}); for(const k in per2) tops[k] = Math.round(per2[k].got/per2[k].max*100); store.set("ka6u1-topics", tops);
+    if(full){ const old = store.get("ka6u1-best", null); if(!old || pct>old.pct) store.set("ka6u1-best", {pct, note, pts:all, niv:NIV});
+      try{ const key = "lw-"+ID+"-v1", r = store.get(key, {lv:{}, name:"", done:false, seen:{}}); const lv = r.lv.mock || (r.lv.mock = {best:0, runs:0, it:{}}); lv.runs = (lv.runs||0)+1; lv.best = Math.max(lv.best||0, all); if(all>=mx) lv.pf = true; store.set(key, r);
+        store.set("lw-meta-"+ID, {max:mx, titel:"Mock exam KA 2 ("+NIV+")", ids:["mock"], maxima:[mx]}); }catch(e){} }
+    const box = $("#resbox"); box.innerHTML = `<h2>${full?"📝 Mock exam":"🧪 Übungstest"} – dein Ergebnis (Niveau ${NIV})</h2>
+      <div class="ring">${pct} %<small>${all} / ${mx} P.</small></div><div class="note">Vorläufige Note: ${note} · ${txt}</div>
+      <div class="bk">${Object.keys(per2).map(k=>{ const q = Math.round(per2[k].got/per2[k].max*100); return `<div><b>${esc(TN[k])}</b> · ${per2[k].got}/${per2[k].max}<div class="bar"><i style="width:${q}%"></i></div>${q<80&&linkFor(k)?`<span class="small">Üben:</span> ${linkFor(k)}`:q>=80?`<span class="small">👍 gut!</span>`:""}</div>`; }).join("")}</div>
+      <p class="small">Notenschlüssel: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · darunter 6. Offene Antworten (Sätze verbessern, Fragen, Writing) bewertet der Computer nur ungefähr – die echte Note legt deine Lehrkraft fest. ${full?"":"Nur einzelne Teile – zählt nicht für den Bestwert."}</p>
+      ${errs.length?`<h3>Das solltest du noch üben (${errs.length})</h3><table class="err"><tbody>${errs.map(e=>`<tr><td>${esc(TN[e.x.topic])}</td><td>${String(e.x.q).replace(/!XYZYX!/g,"▓▓")}</td><td>Du: ${esc(e.mine||"–")}${e.half?" 🟡":""}${e.got?` (${e.got}/${e.x.pts} P.)`:""}</td><td><b>${esc(e.x.sol)}</b></td></tr>`).join("")}</tbody></table>`:"<p>Fehlerfrei – 🌟 Wow!</p>"}
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" data-a="again">Neuer Mock exam</button><button class="btn alt" data-a="home">Übersicht</button></div>`;
+    box.hidden = false; window.scrollTo(0,0);
+  };
   const sec = V.querySelector("section"); sec.querySelector("[data-a=submit]").remove();
-  sec.insertAdjacentHTML("beforebegin", resHtml + writing); window.scrollTo(0,0);
-  V.onclick = e => { const a = e.target.closest("[data-a]"); if(!a) return; if(a.dataset.a==="again"){ exam(); window.scrollTo(0,0); } if(a.dataset.a==="home") home(); };
+  sec.insertAdjacentHTML("beforebegin", `<section class="panel res" id="resbox" hidden></section>`);
+  if(PARTS.has("wri")){
+    const txt = ($("#mail")||{}).value || "", sentences = (txt.match(/[a-z][^.!?]*[.!?]/gi)||[]).length;
+    const content = NIV==="E" ? ["Acht Sätze (der Computer zählt: "+sentences+")","Mindestens vier verschiedene Verben im simple past","Passt zu den Bildern (Reise, Strand, Wetter, Fotos …)","Ein Satz mit didn’t oder wasn’t","Ein Gefühl (excited, relaxed, glad …)","Satzverbindungen: and, but, because, then …"]
+      : ["Wie dir die Ferien gefallen haben","Wo du warst","Wer mitgekommen ist","Wie das Wetter war","Erste Aktivität","Zweite Aktivität"];
+    const lang = [["Verben im simple past (went, was, played …)"],["Rechtschreibung"],["Ganze Sätze, Großschreibung, Punkt"]];
+    sec.insertAdjacentHTML("beforebegin", `<section class="panel" id="wri"><h2>✉️ Writing: rate your text</h2><p class="sub">Lies deinen Text noch einmal. Hake ehrlich ab – so wie die Lehrkraft in der Klassenarbeit. Danach: „Ergebnis anzeigen“.</p>
+      <div class="check"><b>Inhalt (je 1 P.)</b>${content.map((t,i)=>`<label><input type="checkbox" data-w="c${i}"> ${esc(t)}</label>`).join("")}</div>
+      <div class="check" style="margin-top:8px"><b>Sprache (je 0–2 P.)</b>${lang.map((t,i)=>`<label style="align-items:center">${esc(t[0])}: <select class="t" data-w="l${i}"><option value="2">fast keine Fehler</option><option value="1" selected>einige Fehler</option><option value="0">viele Fehler</option></select></label>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button class="btn gold" data-a="wdone">Ergebnis anzeigen</button></div></section>`);
+    window.scrollTo(0,0);
+  } else show(0);
+  V.onclick = e => { const a = e.target.closest("[data-a]"); if(!a) return;
+    if(a.dataset.a==="wdone"){ const w = document.querySelectorAll("#wri [data-w^=c]:checked").length + [...document.querySelectorAll("#wri select")].reduce((s,x)=>s+ +x.value,0);
+      $("#wri").querySelectorAll("input,select,button").forEach(x=>x.disabled = true); show(Math.min(12,w)); }
+    if(a.dataset.a==="again"){ exam(); window.scrollTo(0,0); } if(a.dataset.a==="home") home(); };
 }
 
 home();
