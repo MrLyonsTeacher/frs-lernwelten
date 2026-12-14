@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Christmas Quiz – Klasse 8</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--ink:#1B1F3B;--red:#E21B3C;--blue:#1368CE;--gold:#D89E00;--green:#26890C;--bg1:#46178F;--bg2:#2A0E5C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0%,#5B22B0,var(--bg1) 45%,var(--bg2)) fixed;min-height:100dvh;overflow-x:hidden}
+h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top a{font:600 16px Fredoka;text-decoration:none;color:var(--ink);background:#fff;padding:8px 14px;border-radius:12px}
+.top .info{margin-left:auto;font:600 18px Fredoka;background:rgba(0,0,0,.25);padding:8px 14px;border-radius:12px}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:10px 16px 30px}
+.card{background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.center{text-align:center}
+.big{font-size:64px;line-height:1}
+.btn{font:700 22px Fredoka;border:0;border-radius:16px;padding:16px 28px;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.btn.gold{background:#FFC24A;color:#2A1E06}
+input{font:600 22px Lexend;padding:14px 16px;border-radius:14px;border:3px solid var(--ink);width:min(420px,100%);text-align:center}
+.q{font:600 clamp(24px,4.2vw,40px)/1.2 Fredoka;text-align:center;background:#fff;color:var(--ink);border-radius:18px;padding:22px 18px;margin:4px 0 14px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.timer{width:86px;height:86px;border-radius:50%;background:#864CBF;display:grid;place-items:center;font:700 38px Fredoka;flex-shrink:0;border:4px solid #fff}
+.track{flex:1;height:14px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:#fff;width:100%}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a{display:flex;align-items:center;gap:14px;min-height:110px;border:0;border-radius:14px;padding:14px 18px;color:#fff;font:600 clamp(20px,2.8vw,28px)/1.2 Fredoka;text-align:left;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.a .s{font-size:34px;width:40px;text-align:center;flex-shrink:0}
+.a:active{transform:translateY(4px)}
+.a0{background:var(--red)}.a1{background:var(--blue)}.a2{background:var(--gold)}.a3{background:var(--green)}
+.a.dim{opacity:.28}.a.right{outline:6px solid #fff}
+.fb{border-radius:22px;padding:28px 20px;text-align:center;margin-top:14px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.fb.ok{background:#26890C}.fb.no{background:#C0183A}
+.fb h2{margin:0 0 6px;font-size:44px}
+.pill{display:inline-block;background:rgba(0,0,0,.25);border-radius:999px;padding:8px 18px;font:600 22px Fredoka;margin:6px}
+.ex{font-size:20px;margin:10px 0 18px;opacity:.95}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.rules div{background:#F3EEFB;border-radius:14px;padding:12px;font-size:16px}
+.rules b{display:block;font:700 24px Fredoka;margin-bottom:4px}
+.lock{background:#FFF3CC;color:#5A4300;border-radius:14px;padding:12px;margin:12px 0;font-size:16px}
+@media (max-width:640px){.ans{grid-template-columns:1fr}.a{min-height:72px}.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="top"><a href="../welt.html?k=8">← Lernwelt</a><span class="info" id="info"></span></div>
+<main id="v"></main>
+<script src="../../lernwelt/freigabe.js"></script>
+<script>
+/* Christmas Quiz Klasse 8 (U2_10, Mo 21.12.2026) – Kahoot-Stil zum Selbstspielen: Teams spielen auf einem iPad,
+   15 Fragen, 20 Sekunden pro Frage, Punkte für richtig + schnell (500–1000) und Serien-Bonus.
+   Erster Durchgang zählt (wird auf dem Gerät gespeichert), danach nur noch Übungsmodus. Bereich „lesson“ → nur per Freigabe-Code offen. */
+"use strict";
+const ID = "xmas8", K = 8, SEC = 20, $ = s => document.querySelector(s), V = $("#v");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const SHAPES = ["▲","◆","●","■"];
+/* c = richtige Antwort (wird gemischt, nie 3× hintereinander an derselben Stelle) */
+const QS = [
+  {q:"How many reindeer pull Santa’s sleigh (with Rudolph)?", c:"9", w:["7","12","5"], e:"Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen – and Rudolph!"},
+  {q:"What do children in the USA hang up for Santa?", c:"stockings", w:["shoes","hats","gloves"], e:"They hang stockings at the fireplace – Santa fills them with small presents."},
+  {q:"What is 26th December called in the UK?", c:"Boxing Day", w:["Gift Day","Family Day","Santa Day"], e:"Boxing Day – a holiday with sales, football and leftovers."},
+  {q:"Where does Santa live?", c:"at the North Pole", w:["at the South Pole","in London","in New York"], e:"His workshop is at the North Pole."},
+  {q:"What do British children leave out for Father Christmas?", c:"a mince pie", w:["a pizza","pancakes","popcorn"], e:"A mince pie (and a carrot for the reindeer)."},
+  {q:"Which city has a famous Christmas tree at the Rockefeller Center?", c:"New York", w:["Chicago","Boston","Los Angeles"], e:"The Rockefeller Center tree in New York has about 50,000 lights."},
+  {q:"What’s inside a Christmas cracker?", c:"a paper hat, a joke and a small toy", w:["chocolate","a candle","a letter from Santa"], e:"Two people pull it – BANG! – and out come a paper hat, a joke and a small toy."},
+  {q:"Which country sends London a big Christmas tree every year?", c:"Norway", w:["Germany","Canada","Sweden"], e:"Norway says thank you for Britain’s help in World War II – the tree stands in Trafalgar Square."},
+  {q:"When do most American children open their presents?", c:"on Christmas morning", w:["on 24th December in the evening","on 6th December","on New Year’s Day"], e:"On the morning of 25th December – in Germany it’s usually the evening of the 24th."},
+  {q:"Who gives a Christmas speech on British TV on 25th December?", c:"the King", w:["the Prime Minister","Santa","the Mayor of London"], e:"The King’s Christmas Message is on TV at 3 pm."},
+  {q:"What do people do under the mistletoe?", c:"kiss", w:["sing","eat","dance"], e:"Meet someone under the mistletoe? Tradition says: kiss!"},
+  {q:"Odd one out!", c:"pumpkin", w:["reindeer","sleigh","chimney"], e:"A pumpkin belongs to Halloween, not to Christmas."},
+  {q:"Lebkuchen = ?", c:"gingerbread", w:["candy cane","pudding","pancake"], e:"Lebkuchen = gingerbread. A gingerbread house is very popular in the USA."},
+  {q:"Plätzchen = ? (American English)", c:"cookies", w:["cakes","chips","muffins"], e:"Americans bake Christmas cookies – and leave some for Santa with a glass of milk."},
+  {q:"Unscramble: G – N – I – K – C – O – T – S", c:"STOCKING", w:["COOKING","STOKING","KNOCKS"], e:"S-T-O-C-K-I-N-G – the long sock for Santa’s presents."}
+];
+let S, run, timerId, t0;
+
+function arrangeAll(){ let last = []; return QS.map(x => { const opts = [x.c, ...x.w]; let o;
+  for(let t=0;t<40;t++){ o = shuffle(opts); const p = o.indexOf(x.c); if(!(last.length>=2 && last.slice(-2).every(v=>v===p))) break; }
+  last.push(o.indexOf(x.c)); return {...x, o}; }); }
+
+function info(){ $("#info").textContent = run ? `${run.team} · ${run.pts} pts` : "🎄 Christmas Quiz"; }
+
+function home(){
+  clearInterval(timerId); run = null; info();
+  if(window.FREI && (FREI.locked(K,"lesson") || FREI.lockedThema(K,ID))){
+    V.innerHTML = `<section class="card center"><div class="big">🔒</div><h2>Not open yet</h2><p>Your teacher will open the <b>Christmas Quiz</b> soon.<br><small>Dieser Bereich ist noch gesperrt – scanne den QR-Code an der Tafel.</small></p></section>`; return; }
+  const done = store.get(ID+"-result", null);
+  V.innerHTML = `<section class="card center">
+    <div class="big">🎅</div><h1 style="margin:.2em 0 0;font-size:44px">Christmas Quiz</h1>
+    <p style="font-size:18px;margin:.3em 0 0">15 questions · 20 seconds each · play as a team</p>
+    <div class="rules"><div><b>⚡ Be fast</b>Right + fast = up to 1000 points</div><div><b>🔥 Streak</b>3 right in a row = +100 bonus</div><div><b>🤝 Team</b>Talk quietly – other teams are listening!</div></div>
+    ${done ? `<div class="lock">Your team already played: <b>${esc(done.team)} – ${done.pts} points (${done.right}/15)</b>.<br>You can play again, but only for practice – the first game counts.</div>` : ""}
+    <p style="margin:14px 0 8px"><input id="team" maxlength="20" placeholder="Team name" value="${esc(done ? done.team : "")}" autocomplete="off"></p>
+    <button class="btn gold" id="go">${done ? "Practice again" : "Start the quiz!"}</button></section>`;
+  const go = () => { const t = $("#team").value.trim(); if(!t){ $("#team").focus(); $("#team").style.borderColor = "#E21B3C"; return; }
+    run = { team:t, qs:arrangeAll(), i:0, pts:0, right:0, streak:0, practice:!!done }; question(); };
+  $("#go").onclick = go; $("#team").onkeydown = e => { if(e.key==="Enter") go(); };
+}
+
+function question(){
+  info(); const x = run.qs[run.i];
+  V.innerHTML = `<div class="bar"><div class="timer" id="tm">${SEC}</div><div class="track"><i id="tr"></i></div><span class="pill">${run.i+1} / ${QS.length}</span></div>
+    <div class="q">${esc(x.q)}</div>
+    <div class="ans">${x.o.map((o,i)=>`<button class="a a${i}" data-i="${i}"><span class="s">${SHAPES[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  t0 = performance.now(); let answered = false;
+  const tick = () => { const left = Math.max(0, SEC - (performance.now()-t0)/1000);
+    $("#tm").textContent = Math.ceil(left); $("#tr").style.width = (left/SEC*100) + "%";
+    if(left <= 0 && !answered){ answered = true; finish(-1); } };
+  timerId = setInterval(tick, 100);
+  V.querySelectorAll(".a").forEach(b => b.onclick = () => { if(answered) return; answered = true; finish(+b.dataset.i); });
+}
+
+function finish(pick){
+  clearInterval(timerId); const x = run.qs[run.i], ci = x.o.indexOf(x.c), ok = pick === ci;
+  const used = Math.min(SEC, (performance.now()-t0)/1000);
+  let gain = 0, bonus = 0;
+  if(ok){ gain = Math.round(1000 * (1 - used/SEC/2)); run.streak++; run.right++; if(run.streak>=3) bonus = 100; }
+  else run.streak = 0;
+  run.pts += gain + bonus; info();
+  V.querySelectorAll(".a").forEach((b,i) => { b.disabled = true; if(i===ci) b.classList.add("right"); else b.classList.add("dim"); });
+  const fb = document.createElement("div"); fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = `<h2>${ok ? "Correct! ✓" : pick<0 ? "Time’s up! ⏰" : "Oh no! ✗"}</h2>
+    ${ok ? `<span class="pill">+${gain}</span>` : ""}${bonus ? `<span class="pill">🔥 Streak ${run.streak} · +${bonus}</span>` : ""}
+    ${ok ? "" : `<div class="ex" style="font-size:22px">Right answer: <b>${esc(x.c)}</b></div>`}
+    <div class="ex">${esc(x.e)}</div>
+    <button class="btn gold" id="nx">${run.i+1 < QS.length ? "Next question →" : "See your result 🏆"}</button>`;
+  V.appendChild(fb); fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+  $("#nx").onclick = () => { run.i++; run.i < QS.length ? question() : end(); };
+}
+
+function end(){
+  info(); const medal = run.right>=13 ? "🥇" : run.right>=10 ? "🥈" : run.right>=7 ? "🥉" : "🎄";
+  if(!run.practice){
+    store.set(ID+"-result", { team:run.team, pts:run.pts, right:run.right, at:Date.now() });
+    try{ const key = "lw-"+ID+"-v1", r = store.get(key, {lv:{}, name:"", done:false, seen:{}}); const lv = r.lv.quiz || (r.lv.quiz = {best:0, runs:0, it:{}});
+      lv.runs = (lv.runs||0)+1; lv.best = Math.max(lv.best||0, run.right); if(run.right>=QS.length) lv.pf = true; store.set(key, r);
+      store.set("lw-meta-"+ID, {max:QS.length, titel:"Christmas Quiz", ids:["quiz"], maxima:[QS.length]}); }catch(e){}
+  }
+  const d = new Date();
+  V.innerHTML = `<section class="card center"><div class="big">${medal}</div>
+    <h1 style="margin:.2em 0 0;font-size:40px">${esc(run.team)}</h1>
+    <p class="f" style="font-size:64px;margin:.15em 0;color:#46178F">${run.pts} <span style="font-size:28px">points</span></p>
+    <p style="font-size:22px;margin:0">${run.right} / ${QS.length} correct</p>
+    <p style="font-size:16px;margin:12px 0;color:#555">${run.practice ? "Practice game – your first game counts." : `🙋 Show your iPad to Mr Lyons! · ${d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}`}</p>
+    <button class="btn" id="hm">Back to start</button></section>`;
+  $("#hm").onclick = home; if(run.right>=10) burst();
+}
+
+/* Schnee + Konfetti */
+const cv = $("#snow"), cx = cv.getContext("2d"); let W, H, flakes = [], conf = [];
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; } addEventListener("resize", size); size();
+for(let i=0;i<70;i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*3, v:.3+Math.random()*.9, d:Math.random()*6});
+function burst(){ const cols = ["#E21B3C","#1368CE","#FFC24A","#26890C","#fff"]; for(let i=0;i<160;i++) conf.push({x:W/2, y:H/3, vx:(Math.random()-.5)*14, vy:-Math.random()*12-3, c:cols[i%5], s:5+Math.random()*6, a:Math.random()*6, life:180}); }
+(function loop(){ cx.clearRect(0,0,W,H); cx.fillStyle = "rgba(255,255,255,.8)";
+  for(const f of flakes){ f.y += f.v; f.d += .01; f.x += Math.sin(f.d)*.4; if(f.y > H) { f.y = -5; f.x = Math.random()*W; } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); }
+  conf = conf.filter(p => p.life-- > 0); for(const p of conf){ p.vy += .3; p.x += p.vx; p.y += p.vy; p.a += .2; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); }
+  requestAnimationFrame(loop); })();
+
+home();
+</script>
+</body>
+</html>
