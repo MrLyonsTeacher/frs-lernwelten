@@ -125,11 +125,11 @@ const TOPICS = [
    Punkte wie in der KA: G 83 · M 87 · E 115 (Summe der Teilpunkte; Deckblatt E sagt 111)
    Listening G/M 8 · E 12 | Reading G/M 10 · E 16 | Vocabulary G/M 18 · E 32 | Adj/Adv 6 | Pronouns 5 | Simple past G 24 · M 28 · E 32 | Writing 12 */
 const LISTEN = [
-  { titel:"Holly’s weekend", lines:[["Tom","Hi Holly. How was your weekend?"],["Holly","Not bad, thanks. On Saturday I went to a wedding with my parents. My cousin Emily got married."],["Tom","Cool! Was it a big wedding?"],["Holly","Yes, it was. There were about a hundred people. In the evening there was a party in a big tent, and I danced a lot."],["Tom","And then?"],["Holly","Then I lost my bag. My phone was in it! I looked and looked, but I didn’t find it. I was really worried."],["Tom","Oh no! What happened?"],["Holly","My grandfather found it under a table. He gave it back to me after the party."],["Tom","Lucky you! And on Sunday?"],["Holly","On Sunday I was very tired. I stayed in bed until twelve o’clock!"]],
+  { titel:"Holly’s weekend", audio:"audio/ka2-listening-holly.mp3", lines:[["Tom","Hi Holly. How was your weekend?"],["Holly","Not bad, thanks. On Saturday I went to a wedding with my parents. My cousin Emily got married."],["Tom","Cool! Was it a big wedding?"],["Holly","Yes, it was. There were about a hundred people. In the evening there was a party in a big tent, and I danced a lot."],["Tom","And then?"],["Holly","Then I lost my bag. My phone was in it! I looked and looked, but I didn’t find it. I was really worried."],["Tom","Oh no! What happened?"],["Holly","My grandfather found it under a table. He gave it back to me after the party."],["Tom","Lucky you! And on Sunday?"],["Holly","On Sunday I was very tired. I stayed in bed until twelve o’clock!"]],
     pic:{q:"What did Holly lose?", c:"👜 a bag", w:["📱 a phone","🎁 a present"]},
     s:[["Holly went to a wedding with her parents.",1],["Holly’s sister got married.",0],["The party was in a big tent.",1],["Holly didn’t dance at the party.",0],["Her phone was in her bag.",1],["Holly’s grandfather found the bag.",1],["On Sunday Holly got up very early.",0]],
     fix:[["Holly went to the wedding with her friends.",[["parents"]]],["There were about fifty people at the wedding.",[["hundred","100"]]],["Holly’s grandfather found the bag in the garden.",[["table"]]],["On Sunday Holly stayed in bed until ten o’clock.",[["twelve","12"]]]] },
-  { titel:"Olivia’s summer", lines:[["Dave","Hi Olivia! Did you have a good summer?"],["Olivia","Yes, it was brilliant. We went to Wales for two weeks."],["Dave","Did you stay in a hotel?"],["Olivia","No, we didn’t. We slept in a tent. My little brother didn’t like it at first."],["Dave","Was the weather good?"],["Olivia","Yes, it was sunny every day. We climbed a mountain, and I took a lot of photos."],["Dave","Did you buy a souvenir?"],["Olivia","Yes, I bought a T-shirt for my brother. But he didn’t like it! It was too big."],["Dave","Oh! Maybe I can have it."]],
+  { titel:"Olivia’s summer", audio:"audio/ka2-listening-olivia.mp3", lines:[["Dave","Hi Olivia! Did you have a good summer?"],["Olivia","Yes, it was brilliant. We went to Wales for two weeks."],["Dave","Did you stay in a hotel?"],["Olivia","No, we didn’t. We slept in a tent. My little brother didn’t like it at first."],["Dave","Was the weather good?"],["Olivia","Yes, it was sunny every day. We climbed a mountain, and I took a lot of photos."],["Dave","Did you buy a souvenir?"],["Olivia","Yes, I bought a T-shirt for my brother. But he didn’t like it! It was too big."],["Dave","Oh! Maybe I can have it."]],
     pic:{q:"Where did Olivia sleep in the holidays?", c:"⛺ in a tent", w:["🏨 in a hotel","🏠 at home"]},
     s:[["Olivia’s summer was brilliant.",1],["Olivia and her family stayed in a hotel.",0],["Her little brother didn’t like the tent at first.",1],["The weather was bad.",0],["They climbed a mountain.",1],["Olivia bought a T-shirt for her sister.",0],["Dave would like to have the T-shirt.",1]],
     fix:[["Olivia went to Scotland.",[["wales"]]],["They stayed there for one week.",[["two weeks","2 weeks"]]],["Olivia bought a cap for her brother.",[["t-shirt","tshirt","t shirt"]]],["The T-shirt was too small.",[["big"]]]] }
@@ -284,8 +284,9 @@ function exam(){
   if(PARTS.has("lis")){
     LTXT = pick(LISTEN);
     h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(pt.lis)}</div>
+      <audio id="lisaudio" preload="auto" src="${LTXT.audio}"></audio>
       <div class="listen"><button class="btn" type="button" data-a="play">▶ Listen</button><span class="small">Hör gut zu (Kopfhörer!). Du darfst den Dialog <b>zweimal</b> anhören – wie in der Klassenarbeit. <span id="plays">0/2</span></span></div>
-      <p class="small" id="lishelp" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Stummschalter / Fokus-Modus am iPad ausschalten und noch einmal tippen. In Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen kann eine englische Stimme geladen werden.</p>
+      <p class="small" id="lishelp" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Kopfhörer prüfen und noch einmal tippen.</p>
       <button class="chip" type="button" data-a="lisread" id="lisread" hidden>📄 Notlösung: Dialog 90 Sekunden lang lesen</button>
       <div class="text" id="listxt" hidden>${LTXT.lines.map(([w,t])=>`<b>${esc(w)}:</b> ${esc(t)}`).join("\n")}</div>`;
     h += task(1, "Listen and choose the right picture.", "Hör zu und wähle das richtige Bild.") + it(1, esc(LTXT.pic.q) + MC("lis", LTXT.pic.q, LTXT.pic.c, LTXT.pic.w));
@@ -371,12 +372,17 @@ function exam(){
   T0 = Date.now(); clearInterval(TIMER); TIMER = setInterval(()=>{ const c = $("#clock"); if(!c) return clearInterval(TIMER); c.textContent = "⏱ " + Math.floor((Date.now()-T0)/60000) + " min"; }, 15000);
   let plays = 0;
   V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
-    if(b.dataset.a==="play"){ if(plays>=2 || SPEAKING) return; b.disabled = true; b.textContent = "🔊 …"; let counted = false;
-      speakDialog(LTXT.lines, () => { counted = true; plays++; $("#plays").textContent = plays+"/2"; },
-        ok => { b.textContent = "▶ Listen"; b.disabled = plays>=2; if(!ok && !counted){ $("#lishelp").hidden = false; $("#lisread").hidden = false; } }); return; }
+    if(b.dataset.a==="play"){ const au = $("#lisaudio"); if(plays>=2 || !au || !au.paused) return;
+      b.disabled = true; b.textContent = "🔊 …"; au.currentTime = 0;
+      au.onended = () => { b.textContent = "▶ Listen"; b.disabled = plays>=2; };
+      au.onerror = () => { b.textContent = "▶ Listen"; b.disabled = false; $("#lishelp").hidden = false; $("#lisread").hidden = false; };
+      const pr = au.play(); let counted = false;
+      au.onplaying = () => { if(!counted){ counted = true; plays++; $("#plays").textContent = plays+"/2"; } };
+      if(pr && pr.catch) pr.catch(() => { b.textContent = "▶ Listen"; b.disabled = false; $("#lishelp").hidden = false; $("#lisread").hidden = false; });
+      return; }
     if(b.dataset.a==="lisread"){ if(!confirm("Notlösung: Den Dialog lesen statt hören? Das ist leichter als in der Klassenarbeit.")) return;
       $("#listxt").hidden = false; b.remove(); setTimeout(()=>{ const t = $("#listxt"); if(t) t.hidden = true; }, 90000); return; }
-    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); clearInterval(TIMER); home(); } return; }
+    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); const au = $("#lisaudio"); if(au) au.pause(); clearInterval(TIMER); home(); } return; }
     if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; clearInterval(TIMER); result(); } };
 }
 
@@ -417,7 +423,7 @@ const hasKw = (txt, alts) => { const t = " " + norm(txt) + " "; return alts.some
 
 /* ---------- Auswertung ---------- */
 function result(){
-  stopSpeak();
+  stopSpeak(); { const au = $("#lisaudio"); if(au) au.pause(); }
   let tot = 0, max = 0; const per = {}, errs = [];
   for(const x of Q){ const mine = answerOf(x).trim(); let got = 0, half = false;
     if(x.kind==="typ"){ const g = grade(mine, x.ans); got = g===2 ? x.pts : 0; half = g===1; }
