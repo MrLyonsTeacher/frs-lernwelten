@@ -111,7 +111,8 @@ export function build(A){
     grammar:   {x:60, z:52, col:0xB56CFF, ort:"Ember Palace"},
     vocabulary:{x:24, z:60, col:0xFF4A6A, ort:"Dome Library"},
     country:   {x:98, z:58, col:0xFFE14A, ort:"Ember Market Tower"},
-    lesson:    {x:60, z:-6, col:0xFF7A1A, ort:"Lava Trail · Volcano Cathedral"}   // Lernpfad: die Kathedrale vor dem Vulkan (nur sichtbar, wenn freigegeben)
+    lesson:    {x:60, z:-6, col:0xFF7A1A, ort:"Lava Trail · Volcano Cathedral"},   // Lernpfad: die Kathedrale vor dem Vulkan (nur sichtbar, wenn freigegeben)
+    exam:      {x:5, z:91, r:6, col:0xFFC24A, ort:"Ember Huts · Exam Prep", top:[5, 26, 91], base:12, lift:2, cam:{pos:[29,30,141], look:[7,14,91]}}   // Exam Prep (KA-Vorbereitung): die Holzhütten auf der Felskante
   };
 
   // ---------- Grammar: großer Kuppelpalast (Gold-Violett) ----------
@@ -188,6 +189,8 @@ export function build(A){
     const half=Math.ceil(d/2)+1; for(let k=0;k<half;k++) for(let x=x0-1;x<=x0+w;x++){ set(x,y+4+k,z0-1+k,"slate"); set(x,y+4+k,z0+d-k,"slate"); } set(x0+1,y,z0+d-1,"door"); set(x0+1,y+1,z0+d-1,"door"); };
   hut(-2,12,88,6,5); hut(6,12,94,5,4);
   lantern(9,12,90);
+  // Exam Prep: Fahnenmast mit goldenem Banner bei den Hütten
+  fill(12,12,91,12,22,91,"iron"); banner(12.75,22,91,6); banner(13.25,22,91,6);
 
   // ---------- Burg vor dem Vulkan (Kulisse) ----------
   { const x=60, z=-6, top=50; pillar(x,z,top,22,{taper:1, falls:[[Math.PI/2-.6,2],[Math.PI/2+.7,2]], fallDrop:2});

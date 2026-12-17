@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Class test 2 · Mock exam – Fire Island</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--ink:#3A1A0E;--card:#fff;--soft:#FFF1E6;--muted:#8A5A44;--accent:#E0592A;--gold:#FFC24A;--ok:#1F9D55;--okbg:#DDF5E6;--bad:#D6402F;--badbg:#FDE4E0;--half:#FFF3CC;--line:#3A1A0E;--track:#F6DCCB}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#FFD6B8,#FFEBDC 55%,#FFF8F2) fixed;min-height:100dvh;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2.5px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top .back{font-family:Fredoka;font-weight:600;text-decoration:none;background:var(--gold);color:#2A1E06;padding:8px 14px;border-radius:12px;border:2px solid var(--line)}
+.top h1{margin:0;font-size:20px;flex:1;min-width:160px}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px}
+.panel{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 0 rgba(58,26,14,.15)}
+.panel h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+.hero{background:linear-gradient(135deg,#5A1E0C,#C4421A);color:#fff}
+.hero h2{font-size:28px}.hero .sub{color:#FFE2D2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:600 15px Lexend;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{font:700 17px Fredoka;padding:12px 20px;border-radius:14px;border:2.5px solid var(--line);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--ink)}.btn.gold{background:var(--gold);color:#2A1E06}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.topic{border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--soft)}
+.topic b{font:700 18px Fredoka;display:block}
+.topic .can{font-size:14px;margin:4px 0 8px}
+.topic .links{display:flex;flex-wrap:wrap;gap:6px}
+.topic .links a{font:600 13px Lexend;padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+.topic .score{float:right;font:700 14px Fredoka;padding:2px 8px;border-radius:999px;background:var(--track)}
+.part{margin:22px 0 6px;padding:8px 14px;border-radius:12px;background:var(--ink);color:#fff;font:600 19px Fredoka;display:flex;justify-content:space-between}
+.task{margin:14px 0 4px;font:600 17px Fredoka}
+.task small{display:block;font:400 13px Lexend;color:var(--muted)}
+.it{padding:10px 0;border-bottom:1px dashed #E8C2AA;font-size:17px;line-height:1.6}
+.it .n{display:inline-block;min-width:28px;font-weight:700;color:var(--muted)}
+.mcrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mcrow label{display:flex;gap:8px;align-items:center;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:16px}
+.mcrow input{width:20px;height:20px}
+.mcrow label:has(input:checked){background:#FFE0CC}
+.mcrow label.ok{background:var(--okbg);border-color:var(--ok)}.mcrow label.bad{background:var(--badbg);border-color:var(--bad)}
+input.t{font:600 17px Lexend;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);width:150px;max-width:100%}
+input.t.w{width:220px}
+input.t.wq{width:420px}
+input.t.ok{background:var(--okbg);border-color:var(--ok)}input.t.bad{background:var(--badbg);border-color:var(--bad)}input.t.half{background:var(--half);border-color:#C79200}
+select.t{font:600 16px Lexend;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+select.t.ok{background:var(--okbg);border-color:var(--ok)}select.t.bad{background:var(--badbg);border-color:var(--bad)}
+.sol{display:inline-block;margin-left:6px;font-size:14px;font-weight:700;color:var(--ok)}
+.text{background:#FFFDF4;border:2px solid #E5D7A8;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.7;white-space:pre-line}
+.listen{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:12px 14px}
+textarea{width:100%;min-height:220px;font:16px Lexend;padding:12px;border-radius:14px;border:2px solid var(--line);color:var(--ink)}
+.check label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:16px}.check input{width:20px;height:20px;margin-top:2px}
+.res{text-align:center}
+.ring{width:180px;height:180px;border-radius:50%;margin:8px auto;display:grid;place-items:center;border:8px solid var(--line);background:#fff;font:700 50px Fredoka}
+.ring small{display:block;font:600 15px Fredoka;color:var(--muted)}
+.note{display:inline-block;font:700 26px Fredoka;padding:6px 18px;border-radius:16px;background:var(--gold);color:#2A1E06;border:2.5px solid var(--line)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;text-align:left}
+.bk div{padding:10px 12px;border-radius:14px;background:var(--soft);border:2px solid var(--line)}
+.bk .bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden;margin:6px 0}.bk .bar i{display:block;height:100%;background:var(--accent)}
+.bk a{font-size:13px}
+.err{width:100%;border-collapse:collapse}.err td{padding:6px 8px;border-bottom:1px solid #E8C8C4;font-size:14px;text-align:left;vertical-align:top}
+.small{font-size:13px;color:var(--muted)}
+.legend span{display:inline-block;padding:2px 8px;border-radius:8px;margin-right:6px;font-size:13px}
+.lined{white-space:normal;padding-left:52px;position:relative}
+.lined .ln{display:inline-block;width:36px;margin-left:-44px;margin-right:8px;text-align:right;color:var(--muted);font-size:13px}
+.lined br{display:none}
+.pat{font-family:"Space Mono",monospace;letter-spacing:1px;font-weight:700;color:var(--muted)}
+.bank{padding:10px 14px;border:2px dashed var(--line);border-radius:12px;background:#fff;font-weight:600;line-height:1.8}
+.timer{font:600 15px Fredoka;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../welt.html?k=5&a=exam">← Fire Island</a><h1>🏆 Class test 2 · Unit 1 „I’m from Greenwich“</h1></div>
+<main class="wrap" id="v"></main>
+<script src="../../lernwelt/freigabe.js"></script>
+<script>
+/* Exam Prep Klasse 5 · KA 2 (Unit 1, Mi 13.01.2027): Checkliste mit Übungs-Links + Mock exam
+   (Listening als MP3 – bis die Aufnahmen da sind, liest die Gerätestimme vor –, Reading, Vocabulary, Grammar, Writing mit Selbstbewertung).
+   Aufgaben werden bei jedem Durchgang neu gemischt. Aufbau und Punkte (G 75 · M 74 · E 86) sind eine eigene Annahme, nicht die echte KA.
+   Nur Wortschatz aus Orange Line 1 bis Unit 1 Station 2. */
+"use strict";
+const ID = "ka5u1", K = 5;
+const $ = s => document.querySelector(s), V = $("#v");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const take = (a,n) => shuffle(a).slice(0,n);
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const norm = s => String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”]/g,"").replace(/\s+/g," ").trim();
+const lev = (a,b) => { const m=a.length,n=b.length; if(Math.abs(m-n)>1) return 2; const d=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=n;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[n]; };
+/* 2 = richtig · 1 = fast richtig (ein Tippfehler, gelb, kein Punkt) · 0 = falsch */
+const grade = (inp, answers) => { const x = norm(inp); if(!x) return 0; let best = 0; for(const a of answers.map(norm)){ if(x===a) return 2; if(a.length>=5 && lev(x,a)<=1) best = 1; } return best; };
+const NOTEN = [[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
+const noteOf = p => NOTEN.find(n=>p>=n[0]);
+
+/* Antwortpositionen: die richtige Antwort steht nie 4-mal hintereinander an derselben Stelle */
+let lastPos = [];
+function arrange(opts, correct){
+  for(let t=0;t<40;t++){ const o = shuffle(opts), pos = o.indexOf(correct);
+    if(!(lastPos.length>=3 && lastPos.slice(-3).every(p=>p===pos))){ lastPos.push(pos); return o; } }
+  const o = shuffle(opts); lastPos.push(o.indexOf(correct)); return o;
+}
+
+/* ---------- Übungs-Links (Checkliste M3) ---------- */
+const L = {
+  vt1:["🏠 Vocab Trainer: Unit 1","vokabeltrainer.html?u=1"], vt0:["👋 Vocab Trainer: Welcome","vokabeltrainer.html?u=0"], vu1:["🏠 Unit 1 Words","words-unit1.html"],
+  be:["👋 Volcano Hello","to-be.html"], word:["⚒️ The Word Forge","word-workshop.html"], intro:["🌋 Intro Course Words","intro-words.html"] };
+const TOPICS = [
+  {id:"lis", t:"Listening", can:"I can understand a dialogue about a family or a room.", links:["vu1"], buch:"Mock exam: Listening"},
+  {id:"rea", t:"Reading", can:"I can understand an e-mail about a family and a room.", links:["vu1"], buch:"Book p. 14–21"},
+  {id:"voc", t:"Vocabulary", can:"I know the words of Unit 1: numbers, colours, family, my room.", links:["vt1","vu1","vt0"], buch:"Vocabulary Unit 1"},
+  {id:"s",   t:"’s", can:"I can say: Olivia’s sister, Luke’s dog.", links:["word"], buch:"G1 p. 160"},
+  {id:"be",  t:"am, is, are", can:"I can use am, is, are – and I’m, you’re, he’s …", links:["be"], buch:"G2 p. 161"},
+  {id:"there", t:"there is / there are", can:"I can say what is in my room.", links:["vu1"], buch:"G3 p. 162"},
+  {id:"prep", t:"on, in, under, next to", can:"I can say where something is.", links:["vu1"], buch:"Book p. 19"},
+  {id:"q",   t:"Questions: Is …? Are …? Who, what, where?", can:"I can ask questions with be and with who, what, where.", links:["be"], buch:"G4 p. 163 · p. 20–21"},
+  {id:"wri", t:"Writing: about me", can:"I can write about me, my family and my room.", links:[], buch:"Book p. 17 + p. 21 (Your turn)"}
+];
+
+/* ---------- Aufgabenpools (eigene Aufgaben, nur Wortschatz bis Orange Line 1 Unit 1 Station 2) ----------
+   Punkte: G 75 · M 74 · E 87 (eigene Annahme – an die echte KA anpassen, sobald sie vorliegt) */
+const LISTEN = [
+  { titel:"Mia’s new room", audio:"audio/ka2-listening-mia.mp3?v=1", lines:[["Ben","Hi Mia! Is that your new room?"],["Mia","Yes, it is."],["Ben","Cool, it’s nice. What colour is your carpet? Is it blue?"],["Mia","No, it’s green. And my wardrobe is white."],["Ben","There are three posters in your room!"],["Mia","Yes, I’m a football fan."],["Ben","Where’s your cat?"],["Mia","She’s under my bed. Her name is Lucky."],["Ben","And who is that in the photo?"],["Mia","That’s my cousin Sam. He’s twelve. He’s from Greenwich."],["Ben","Cool. Oh, what’s that next to your lamp?"],["Mia","That’s my alarm clock. It’s new!"]],
+    pic:{q:"Where is Mia’s cat?", c:"🛏️ under the bed", w:["📦 in a box","🪑 on the chair"]},
+    s:[["Mia’s carpet is blue.",0],["Mia’s wardrobe is white.",1],["There are three posters in Mia’s room.",1],["Sam is Mia’s brother.",0],["Sam is eleven.",0],["The alarm clock is next to the lamp.",1]],
+    fix:[["Mia’s cat is under the table.",[["bed"]]],["Mia’s cousin is from Germany.",[["greenwich"]]],["Mia’s alarm clock is old.",[["new"]]]] },
+  { titel:"Jack’s family photo", audio:"audio/ka2-listening-jack.mp3?v=1", lines:[["Olivia","Hi Jack! Is this a photo of your family?"],["Jack","Yes, it is. That’s my mum and that’s my dad."],["Olivia","And who is that in the red T-shirt?"],["Jack","That’s my sister Emma. She’s eight. And next to her is my sister Kate. She’s twelve."],["Olivia","Is that your dog?"],["Jack","No, that’s my aunt’s dog. His name is Rocky."],["Olivia","Where’s your aunt in the photo?"],["Jack","She’s next to my grandmother. And that’s my uncle Tom with his guinea pig."],["Olivia","A guinea pig! That’s cool!"],["Jack","The guinea pig’s name is Seven. That’s my uncle’s lucky number."]],
+    pic:{q:"Whose dog is Rocky?", c:"👩 Jack’s aunt’s dog", w:["👦 Jack’s dog","👴 Jack’s grandfather’s dog"]},
+    s:[["Jack’s mum and dad are in the photo.",1],["Emma and Kate are Jack’s sisters.",1],["Kate is eight.",0],["The dog’s name is Rocky.",1],["Jack’s aunt is next to his grandfather.",0],["Seven is the uncle’s lucky number.",1]],
+    fix:[["Emma is twelve.",[["eight","8"]]],["Jack’s aunt is next to his mum.",[["grandmother"]]],["Uncle Tom is with his cat.",[["guinea pig"]]]] }
+];
+const READ = [
+  { titel:"An e-mail from Lucy",
+    lines:["Hi Anna,","My name is Lucy and I’m eleven. I’m from Greenwich in England.","This is my family: my mum, my dad and my brother Tom. Tom is twelve.","I have a cat. Her name is Fluffy and she’s crazy!","My room is new and it’s nice. There’s a bed, a table and a chair.","There are two shelves with books. My favourite poster is next to the wardrobe.","But my room is a mess! My T-shirts are on the carpet","and my trainers are under the bed.","Where are you from? How old are you? What’s in your room?","Bye!","Lucy"],
+    gist:["Lucy, her family and her room",["Lucy’s birthday party","A football match in Greenwich"]],
+    words:[["🛏️","bed"],["📚","books"],["👟","trainers"],["🐱","cat"]],
+    s:[["Lucy is twelve.",0],["Tom is Lucy’s brother.",1],["The cat is crazy.",1],["There are three shelves in Lucy’s room.",0],["Lucy’s room is a mess.",1]],
+    q:[["Where is Lucy from?",[["greenwich","england"]]],["What is the cat’s name?",[["fluffy"]]],["Where are Lucy’s trainers?",[["under"],["bed"]]]] },
+  { titel:"Max and his room",
+    lines:["Hello! I’m Max. I’m eleven and I’m from Germany.","My parents are from England, but we’re in Germany now.","My friend is Paul. He’s eleven, too.","My room is big. There’s a big bed and a new lamp.","My bike is in my room, too – it’s red and black.","There are three posters and five books on my shelf.","My guinea pig, Speedy, is in a box under the table.","My favourite colour is blue. My carpet is blue, too.","Is my room a mess? No, it’s nice!"],
+    gist:["Max and his room",["Max and his school","A football match in England"]],
+    words:[["🚲","bike"],["💡","lamp"],["🖼️","poster"],["📦","box"]],
+    s:[["Max is from England.",0],["Paul is Max’s friend.",1],["Max’s bike is red and black.",1],["Speedy is a cat.",0],["Max’s carpet is blue.",1]],
+    q:[["Where are Max’s parents from?",[["england"]]],["Where is Speedy?",[["box"],["under","table"]]],["What colour is Max’s bike?",[["red"],["black"]]]] }
+];
+/* Wörter mit Strichen (G: einige Buchstaben vorgegeben) */
+const CROSS = [
+  ["My dad’s sister is my ___.","aunt"],["My mum’s brother is my ___.","uncle"],["My aunt’s son is my ___.","cousin"],["My mum’s mum is my ___.","grandmother"],
+  ["My dad and my mum are my ___.","parents"],["10 + 2 = ___","twelve"],["5 + 6 = ___","eleven"],["My ___ number is seven. (Glückszahl)","lucky"],
+  ["A dog, a cat or a guinea pig is a ___.","pet"],["My cat is in my wardrobe – she’s ___! (verrückt)","crazy"],["I can’t find my ___. (Handy)","mobile"],
+  ["My ___ ___ is on the shelf. (Wecker)","alarm clock"],["My room is a ___! (Unordnung)","mess"],["My T-shirts are in the ___. (Kleiderschrank)","wardrobe"],["Is that ___ bike? (dein)","your"]
+];
+const ROOM = [["🛏️","bed"],["🪑","chair"],["💡","lamp"],["📚","book"],["📱","mobile"],["⏰","alarm clock"],["👟","trainer"],["🧣","scarf"],["📦","box"],["👕","T-shirt"],["🖼️","poster"]];
+const ODD = [[["aunt","uncle","cousin","carpet"],"carpet"],[["red","blue","green","eleven"],"eleven"],[["bed","chair","table","sister"],"sister"],[["on","in","under","old"],"old"],[["cat","dog","pet","lamp"],"lamp"],[["his","her","our","new"],"new"]];
+const PHR = [["Woher kommst du?",["Where are you from"]],["Wie alt bist du?",["How old are you"]],["Ich komme aus Deutschland.",["I'm from Germany","I am from Germany"]],["Bist du fertig?",["Are you ready"]],["Ich kann mein Handy nicht finden.",["I can't find my mobile","I can't find my mobile phone","I cannot find my mobile"]],["Welche Farbe hat dein Fahrrad?",["What colour is your bike"]]];
+const SS = [["the dog of Luke","Luke’s dog",["Lukes dog","dog’s Luke"]],["the sister of Olivia","Olivia’s sister",["Olivias sister","sister’s Olivia"]],["the bike of Dave","Dave’s bike",["Daves bike","bike’s Dave"]],["the room of Holly","Holly’s room",["Hollys room","room’s Holly"]],["the cat of my aunt","my aunt’s cat",["my aunts cat","my cat’s aunt"]],["the mobile of Tom","Tom’s mobile",["Toms mobile","mobile’s Tom"]]];
+const BE = [["I ___ eleven.","am"],["My cat ___ crazy.","is"],["Tom and Mia ___ my friends.","are"],["You ___ my friend.","are"],["Olivia ___ from Greenwich.","is"],["We ___ in the garden.","are"],["The posters ___ on the wardrobe.","are"],["My bedroom ___ a mess.","is"],["I ___ a football fan.","am"]];
+const THERE = [["___ a bed in my room.","There’s"],["___ two chairs next to the table.","There are"],["___ three posters in Luke’s room.","There are"],["___ a lamp on the shelf.","There’s"],["___ books under the bed.","There are"],["___ a cat in the box.","There’s"],["___ two T-shirts on the carpet.","There are"]];
+const PREP = [["The cat isn’t on the bed. It’s ___ the bed. (unter)","under"],["My book is ___ the table. (auf)","on"],["The lamp is ___ the bed. (neben)","next to"],["My T-shirts are ___ the wardrobe. (in)","in"],["The trainers are ___ the chair. (unter)","under"],["The poster is ___ the shelf. (neben)","next to"]];
+const ISARE = [["___ Luke in his room?","Is"],["___ Lucy and Holly sisters?","Are"],["___ the cat under the bed?","Is"],["___ you eleven?","Are"],["___ your parents at home?","Are"],["___ it your bike?","Is"],["___ Sherlock Luke’s dog?","Is"]];
+const MAKEQ = [["Olivia is from Greenwich.",["Is Olivia from Greenwich"]],["They are friends.",["Are they friends"]],["The magazine is on the bed.",["Is the magazine on the bed"]],["You are ready.",["Are you ready"]],["Luke and Dave are at the football match.",["Are Luke and Dave at the football match"]],["Your room is a mess.",["Is your room a mess"]]];
+const WH = [["___ is Dave? – He’s Luke’s friend.","Who"],["___ is that? – It’s a magazine.","What"],["___ is Luke? – He’s in his room.","Where"],["___ are my trainers? – Under the bed.","Where"],["___ is Olivia’s sister? – Lucy.","Who"],["___ is in the box? – A book.","What"],["___ are you from? – I’m from Germany.","Where"]];
+const WHQ = [ /* E: Fragen zu Antworten (2 P.) */
+  ["Dave is Luke’s friend.","(who / Dave)",["Who is Dave"]],["The book is under the bed.","(where / the book)",["Where is the book","Where's the book"]],["That’s my new mobile.","(what / that)",["What is that","What's that"]],
+  ["My trainers are in the wardrobe.","(where / your trainers)",["Where are your trainers","Where are my trainers"]],["I’m from Greenwich.","(where / you / from)",["Where are you from"]],["I’m eleven.","(how old / you)",["How old are you"]]];
+
+/* ---------- Zustand ---------- */
+let NIV = store.get("ka5u1-niv", "M");
+let PARTS = new Set(["lis","rea","voc","gram","wri"]);
+const PNAME = {lis:"Listening", rea:"Reading", voc:"Vocabulary", gram:"Grammar", wri:"Writing"};
+const PTS = { G:{lis:7,rea:10,voc:17,gram:29,wri:12,all:75}, M:{lis:7,rea:10,voc:17,gram:28,wri:12,all:74}, E:{lis:10,rea:15,voc:18,gram:31,wri:12,all:86} };
+
+function home(){
+  if(window.FREI && FREI.locked(K,"exam")){ V.innerHTML = `<section class="panel" style="text-align:center"><div style="font-size:56px">🔒</div><h2>Not open yet</h2><p class="sub">Your teacher will open <b>Exam Prep</b> soon.<br>Dieser Bereich ist noch gesperrt – deine Lehrkraft schaltet ihn bald frei.</p><a class="btn gold" href="../welt.html?k=5">← Fire Island</a></section>`; return; }
+  const best = store.get("ka5u1-best", null), tops = store.get("ka5u1-topics", {});
+  V.innerHTML = `
+  <section class="panel hero"><h2>🏆 Class test 2 – get ready!</h2>
+    <p class="sub">Wednesday, 13 January · Unit 1 „I’m from Greenwich“ · Listening · Reading · Vocabulary · Grammar · Writing<br>
+    1 · Look at the topics and practise with the games. &nbsp;2 · Then do the <b>mock exam</b> – it is like a class test and new every time.</p></section>
+  <section class="panel"><h2>📝 Mock exam</h2>
+    <p class="sub">Wie eine Klassenarbeit (G ${PTS.G.all} · M ${PTS.M.all} · E ${PTS.E.all} Punkte, ca. 45 Minuten) · ohne Buch und Heft · am Ende bekommst du Prozent, eine vorläufige Note und Tipps, was du noch üben solltest.${best?` · Dein Bestwert: <b>${best.pct} % (Note ${best.note}${best.niv?", "+best.niv:""})</b>`:""}</p>
+    <div class="row"><b>Niveau:</b><div class="chips">${["G","M","E"].map(n=>`<button class="chip" data-niv="${n}" aria-pressed="${NIV===n}">${n}</button>`).join("")}</div>
+      <span class="small">Nimm das Niveau, das du auch in der Klassenarbeit schreibst.</span></div>
+    <div class="row"><b>Teile:</b><div class="chips">${Object.keys(PNAME).map(p=>`<button class="chip" data-part="${p}" aria-pressed="${PARTS.has(p)}">${PNAME[p]}</button>`).join("")}</div></div>
+    <p class="small">Nur mit allen Teilen ist es ein echter Mock exam (zählt für den Bestwert). Einzelne Teile sind ein Übungstest.</p>
+    <div class="row" style="margin-top:8px"><button class="btn gold" data-a="start">Start the mock exam ▸</button></div></section>
+  <section class="panel"><h2>✅ Checklist – practise here</h2><p class="sub">Die Themen aus deiner Checkliste. Die Zahl zeigt dein Ergebnis im letzten Mock exam.</p>
+    <div class="topics">${TOPICS.map(t=>`<div class="topic">${tops[t.id]!=null?`<span class="score">${tops[t.id]} %</span>`:""}<b>${esc(t.t)}</b><div class="can">${esc(t.can)}</div>
+      <div class="links">${t.links.map(k=>`<a href="${L[k][1]}">${esc(L[k][0])}</a>`).join("")}</div>${t.buch?`<div class="small" style="margin-top:6px">📖 ${esc(t.buch)}</div>`:""}</div>`).join("")}</div></section>`;
+  V.onclick = e => { const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.niv){ NIV = b.dataset.niv; store.set("ka5u1-niv", NIV); return home(); }
+    if(b.dataset.part){ const p = b.dataset.part; if(PARTS.has(p)){ if(PARTS.size>1) PARTS.delete(p); } else PARTS.add(p); return home(); }
+    if(b.dataset.a==="start"){ exam(); window.scrollTo(0,0); } };
+}
+
+/* ---------- Bausteine ---------- */
+let Q = [], N = 0, LTXT = null, T0 = 0, TIMER = null;
+const MC = (topic, q, correct, wrong, pts) => { const opts = arrange([correct].concat(wrong), correct); const n = ++N;
+  Q.push({n, topic, kind:"mc", sol:correct, q, pts:pts||1});
+  return `<div class="mcrow">${opts.map(o=>`<label><input type="radio" name="q${n}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</div>`; };
+const SEL = (topic, q, sol, wrong) => { const n = ++N; const opts = arrange([sol].concat(wrong), sol); Q.push({n, topic, kind:"sel", sol, q, pts:1});
+  return `<select class="t" id="q${n}"><option value="">…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`; };
+const TYP = (topic, q, sol, alt, cls, pts) => { const n = ++N; Q.push({n, topic, kind:"typ", sol, ans:[sol].concat(alt||[]), q, pts:pts||1});
+  return `<input class="t ${cls||""}" id="q${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; };
+/* offene Antwort: 1 Punkt pro erfüllter Wortgruppe (oder 1 Punkt, wenn alle Gruppen erfüllt: all) */
+const OPEN = (topic, q, groups, sol, opt) => { const n = ++N; opt = opt||{}; Q.push({n, topic, kind:"open", groups, sol, q, pts: opt.all ? 1 : groups.length, all:!!opt.all});
+  return `<input class="t w" style="width:${opt.w||420}px" id="q${n}" autocomplete="off" autocapitalize="sentences" spellcheck="false">`; };
+/* Frage bilden: 2 P. (E) bzw. 1 P.; bei 2 P. gibt das richtige Fragewort + Hilfsverb schon 1 P. */
+const QUEST = (topic, q, answers, pts, cls) => { const n = ++N; Q.push({n, topic, kind:"quest", ans:answers, sol:answers[0]+(pts===2?"?":""), q, pts});
+  return `<input class="t ${cls||"w"}" id="q${n}" autocomplete="off" autocapitalize="sentences" spellcheck="false" ${pts===2?'style="width:420px"':""}>`; };
+const yn = s => /–\s*Yes/.test(s) ? "yes " : "no ";
+const altShort = (a, s) => { const l = [a]; if(/n’t/.test(a)) l.push(a.replace("wasn’t","was not").replace("weren’t","were not").replace("didn’t","did not")); return l.concat(l.map(x=>yn(s)+x)); };
+const pattern = (w, niv) => w.split("").map((c,i)=> niv==="G" && (i===0 || i%3===2) ? c.toUpperCase() : "_").join(" ");
+const P = n => `<span class="small">${n} P.</span>`;
+const task = (nr, en, de) => `<div class="task">${nr} ${en}<small>${de}</small></div>`;
+const it = (i, html) => `<div class="it"><span class="n">${i}.</span>${html}</div>`;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+function exam(){
+  Q = []; N = 0; lastPos = []; let h = ""; const pt = PTS[NIV];
+  /* ===== Listening ===== */
+  if(PARTS.has("lis")){
+    LTXT = pick(LISTEN);
+    h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(pt.lis)}</div>
+      <audio id="lisaudio" preload="auto" src="${LTXT.audio}"></audio>
+      <div class="listen"><button class="btn" type="button" data-a="play">▶ Listen</button><span class="small">Hör gut zu (Kopfhörer!). Du darfst den Dialog <b>zweimal</b> anhören – wie in der Klassenarbeit. <span id="plays">0/2</span></span></div>
+      <p class="small" id="lishelp" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Kopfhörer prüfen und noch einmal tippen.</p>
+      <button class="chip" type="button" data-a="lisread" id="lisread" hidden>📄 Notlösung: Dialog 90 Sekunden lang lesen</button>
+      <div class="text" id="listxt" hidden>${LTXT.lines.map(([w,t])=>`<b>${esc(w)}:</b> ${esc(t)}`).join("\n")}</div>`;
+    h += task(1, "Listen and choose the right picture.", "Hör zu und wähle das richtige Bild.") + it(1, esc(LTXT.pic.q) + MC("lis", LTXT.pic.q, LTXT.pic.c, LTXT.pic.w));
+    h += task(2, "Listen again. Right or wrong?", "Hör noch einmal zu. Richtig oder falsch?");
+    LTXT.s.forEach(([s,r],i)=>{ h += it(i+1, esc(s) + MC("lis", s, r?"right":"wrong", [r?"wrong":"right"])); });
+    if(NIV==="E"){ h += task(3, "These sentences are wrong. Correct them.", "Diese Sätze sind falsch. Verbessere sie (ganzer Satz).");
+      LTXT.fix.forEach(([s,g],i)=>{ h += it(i+1, esc(s) + "<br>" + OPEN("lis", s, g, "→ "+g[0][0], {all:true, w:460})); }); }
+  }
+  /* ===== Reading ===== */
+  if(PARTS.has("rea")){
+    const R = pick(READ);
+    h += `<div class="part"><span>📖 Reading · ${esc(R.titel)}</span>${P(pt.rea)}</div>
+      <div class="text lined">${R.lines.map((l,i)=>`<div><span class="ln">${(i+1)%5===0||i===0?i+1:""}</span>${esc(l)}</div>`).join("")}</div>`;
+    h += task(1, "What is the text about?", "Worum geht es im Text? Wähle die beste Antwort.") + it(1, MC("rea", "What is the text about?", R.gist[0], NIV==="G" ? [R.gist[1][0]] : R.gist[1]));
+    h += task(2, "What is it? Find the words in the text.", NIV==="G" ? "Was ist das? Ordne die Wörter aus dem Text zu." : "Was ist das? Finde die Wörter im Text und schreib sie auf.");
+    const all = R.words.map(w=>w[1]);
+    R.words.forEach(([em,w],i)=>{ h += it(i+1, `<span style="font-size:28px">${em}</span> → ` + (NIV==="G" ? SEL("rea", em, w, all.filter(x=>x!==w)) : TYP("rea", em, w, [w.replace(/s$/,"")], ""))); });
+    h += task(3, "Right or wrong?", "Richtig oder falsch?");
+    R.s.forEach(([s,r],i)=>{ h += it(i+1, esc(s) + MC("rea", s, r?"right":"wrong", [r?"wrong":"right"])); });
+    if(NIV==="E"){ h += task(4, "Answer the questions. Write sentences.", "Beantworte die Fragen in ganzen Sätzen.");
+      R.q.forEach(([q,g],i)=>{ h += it(i+1, esc(q) + "<br>" + OPEN("rea", q, g, g.map(x=>x[0]).join(" … "), {w:520})); }); }
+  }
+  /* ===== Vocabulary ===== */
+  if(PARTS.has("voc")){
+    h += `<div class="part"><span>🔤 Vocabulary</span>${P(pt.voc)}</div>`;
+    h += task(1, "Write the right words.", NIV==="G" ? "Schreib die richtigen Wörter. Einige Buchstaben sind schon da." : "Schreib die richtigen Wörter. Jeder Strich ist ein Buchstabe.");
+    take(CROSS,8).forEach(([s,w],i)=>{ const pat = w.split(" ").map(x=>pattern(x,NIV)).join(" &nbsp; ");
+      h += it(i+1, esc(s).replace(/___ ___|___/, `<span class="pat">${pat}</span>`) + " " + TYP("voc", s, w, [], w.includes(" ")?"w":"")); });
+    h += task(2, "My room: What is it?", NIV==="G" ? "Was ist das? Wähle das richtige Wort." : "Was ist das? Schreib das englische Wort.");
+    const rw = take(ROOM,6), rnames = rw.map(x=>x[1]);
+    rw.forEach(([em,w],i)=>{ h += it(i+1, `<span style="font-size:30px">${em}</span> → ` + (NIV==="G" ? SEL("voc", em, w, rnames.filter(x=>x!==w)) : TYP("voc", em, w, [w+"s"], w.includes(" ")?"w":""))); });
+    if(NIV==="E"){ h += task(3, "Write in English.", "Schreib auf Englisch (ganzer Satz bzw. ganze Frage).");
+      take(PHR,4).forEach(([de,a],i)=>{ h += it(i+1, esc(de) + "<br>" + TYP("voc", de, a[0]+(de.endsWith("?")?"?":"."), a, "w")); }); }
+    else { h += task(3, "Which word doesn’t belong?", "Welches Wort passt nicht in die Reihe?");
+      take(ODD,3).forEach(([ws,a],i)=>{ h += it(i+1, MC("voc", ws.join(" · "), a, ws.filter(x=>x!==a))); }); }
+  }
+  /* ===== Grammar ===== */
+  if(PARTS.has("gram")){
+    h += `<div class="part"><span>🧩 Grammar</span>${P(pt.gram)}</div>`;
+    let nr = 1;
+    h += task(nr++, "Write with ’s.", NIV==="G" ? "Wähle die richtige Form mit ’s." : "Schreib mit ’s: the dog of Luke → Luke’s dog");
+    take(SS,4).forEach(([a,sol,w],i)=>{ h += it(i+1, esc(a) + " → " + (NIV==="G" ? SEL("s", a, sol, w) : TYP("s", a, sol, [sol.replace(/’/g,"'")], "w"))); });
+    h += task(nr++, "am, is or are?", NIV==="G" ? "Wähle am, is oder are." : "Setze am, is oder are ein.");
+    take(BE,6).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", NIV==="G" ? SEL("be", s, a, ["am","is","are"].filter(x=>x!==a)) : TYP("be", s, a, [], ""))); });
+    h += task(nr++, "There’s or There are?", NIV==="E" ? "Schreib There’s oder There are." : "Wähle There’s oder There are.");
+    take(THERE,5).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", NIV==="E" ? TYP("there", s, a, a==="There’s"?["There is","There's"]:[], "w") : SEL("there", s, a, [a==="There’s"?"There are":"There’s"]))); });
+    h += task(nr++, "on, in, under or next to?", "Wo ist es? Wähle die richtige Präposition.");
+    take(PREP,4).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", SEL("prep", s, a, ["on","in","under","next to"].filter(x=>x!==a)))); });
+    if(NIV==="G"){ h += task(nr++, "Is or Are?", "Wähle Is oder Are.");
+      take(ISARE,5).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", SEL("q", s, a, [a==="Is"?"Are":"Is"]))); }); }
+    else { h += task(nr++, "Make questions.", "Bilde Fragen mit Is oder Are.");
+      take(MAKEQ,4).forEach(([s,a],i)=>{ h += it(i+1, esc(s) + " → " + QUEST("q", s, a, 1, "wq")); }); }
+    if(NIV==="E"){ h += task(nr++, "Here are the answers. Write the questions.", "Hier sind die Antworten. Schreib die Fragen (2 P. pro Frage).");
+      take(WHQ,4).forEach(([ans,hint,a],i)=>{ h += it(i+1, QUEST("q", ans+" "+hint, a, 2) + ` <span class="small">${esc(hint)}</span> – <i>${esc(ans)}</i>`); }); }
+    else { h += task(nr++, "Who, What or Where?", NIV==="G" ? "Wähle das richtige Fragewort." : "Setze das richtige Fragewort ein.");
+      take(WH,5).forEach(([s,a],i)=>{ h += it(i+1, esc(s).replace("___", NIV==="G" ? SEL("q", s, a, ["Who","What","Where"].filter(x=>x!==a)) : TYP("q", s, a, [], ""))); }); }
+  }
+  /* ===== Writing ===== */
+  if(PARTS.has("wri")){
+    h += `<div class="part"><span>✉️ Writing · About me</span>${P(12)}</div>`;
+    if(NIV==="E") h += `<div class="task">Write an e-mail to a new friend in England. Write <b>eight sentences</b> about you, your family and your room.<small>Schreib eine E-Mail an eine neue Freundin / einen neuen Freund in England: acht Sätze über dich, deine Familie und dein Zimmer. Benutze there is / there are und on, in, under, next to. Stell am Ende eine Frage.</small></div><textarea id="mail" placeholder="Hi …,">Hi …,\n\n\n\nBye!\n</textarea>`;
+    else h += `<div class="task">Write an e-mail to a new friend in England about you, your family and your room.<small>Schreib eine E-Mail an eine neue Freundin / einen neuen Freund in England.</small></div>
+      <p class="small">Tell your friend: your name and age · where you are from · two people in your family · a pet or a friend · what is in your room · where one thing is (on, in, under, next to).</p>
+      <textarea id="mail">${NIV==="G" ? "Hi …,\n\nMy name is \nI’m \nI’m from \nMy family: \nMy friend / My pet \nIn my room there’s \nMy … is next to \n\nBye!\n" : "Hi …,\n\nMy name is \n\n\nBye!\n"}</textarea>`;
+    h += `<p class="small">Nach dem Abgeben bewertest du deinen Text selbst mit einer Checkliste – so wie die Lehrkraft in der Klassenarbeit.</p>`;
+  }
+  const maxAuto = Q.reduce((a,x)=>a+x.pts,0);
+  V.innerHTML = `<section class="panel"><div class="row" style="justify-content:space-between"><h2>📝 Mock exam · Niveau ${NIV}</h2><span class="timer" id="clock">⏱ 0 min</span><button class="chip" data-a="home">Abbrechen</button></div>
+    <p class="sub">${maxAuto + (PARTS.has("wri")?12:0)} Punkte · ohne Buch und Heft · nimm dir Zeit wie in der Klassenarbeit (ca. 45 Minuten) · Gelb = fast richtig (ein Tippfehler) – gibt noch keinen Punkt.</p>${h}
+    <div class="row" style="margin-top:18px"><button class="btn gold" data-a="submit">Abgeben und auswerten</button></div></section>`;
+  T0 = Date.now(); clearInterval(TIMER); TIMER = setInterval(()=>{ const c = $("#clock"); if(!c) return clearInterval(TIMER); c.textContent = "⏱ " + Math.floor((Date.now()-T0)/60000) + " min"; }, 15000);
+  let plays = 0;
+  const done = b => { b.textContent = "▶ Listen"; b.disabled = plays>=2; };
+  const fail = b => { b.textContent = "▶ Listen"; b.disabled = false; $("#lishelp").hidden = false; $("#lisread").hidden = false; };
+  /* Ohne MP3 (noch nicht aufgenommen) liest die Vorlesestimme des Geräts den Dialog vor */
+  const tts = b => speakDialog(LTXT.lines, () => { plays++; $("#plays").textContent = plays+"/2"; }, ok => ok ? done(b) : fail(b));
+  V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
+    if(b.dataset.a==="play"){ const au = $("#lisaudio"); if(plays>=2 || SPEAKING || (au && !au.paused)) return;
+      b.disabled = true; b.textContent = "🔊 …";
+      if(!au || au.error || au.networkState===3){ tts(b); return; }
+      au.currentTime = 0; au.onended = () => done(b);
+      let counted = false; au.onplaying = () => { if(!counted){ counted = true; plays++; $("#plays").textContent = plays+"/2"; } };
+      au.onerror = () => { if(!counted) tts(b); };
+      const pr = au.play(); if(pr && pr.catch) pr.catch(() => { if(!counted) tts(b); });
+      return; }
+    if(b.dataset.a==="lisread"){ if(!confirm("Notlösung: Den Dialog lesen statt hören? Das ist leichter als in der Klassenarbeit.")) return;
+      $("#listxt").hidden = false; b.remove(); setTimeout(()=>{ const t = $("#listxt"); if(t) t.hidden = true; }, 90000); return; }
+    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); const au = $("#lisaudio"); if(au) au.pause(); clearInterval(TIMER); home(); } return; }
+    if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; clearInterval(TIMER); result(); } };
+}
+
+
+/* Vorlesen: Satz für Satz nacheinander (iPad/Safari verschluckt sonst Sätze in der Warteschlange), zwei Stimmen wenn vorhanden */
+const TTS = "speechSynthesis" in window && window.SpeechSynthesisUtterance;
+let VOICES = [];
+function loadVoices(){ try{ const all = speechSynthesis.getVoices().filter(v=>v.lang && /^en/i.test(v.lang.replace("_","-")));
+  const sc = v => (/en[-_]GB/i.test(v.lang)?50:0) + (/premium|enhanced|natural|neural/i.test(v.name)?100:0) + (/daniel|serena|kate|arthur|martha|google|samantha|karen|moira|tessa/i.test(v.name)?20:0)
+    - (/compact|eloquence|novelty|whisper|bad news|bells|boing|jester|organ|zarvox|trinoids|albert|fred|junior|ralph|grandma|grandpa|rocko|shelley|flo|reed|sandy|eddy|superstar|cellos|bubbles|wobble|good news|hysterical|pipe/i.test(v.name)?200:0);
+  VOICES = all.sort((x,y)=>sc(y)-sc(x)).filter((v,i,arr)=>sc(v)>-100 || arr.length<3); }catch(e){ VOICES = []; } }
+if(TTS){ loadVoices(); try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){} }
+let SPEAKING = false;
+window.__utt = [];   // Referenzen halten – sonst räumt Safari/Chrome die Sätze weg und onend kommt nie
+/* WICHTIG fürs iPad: der erste Satz muss direkt im Antipp-Ereignis gesprochen werden (kein setTimeout davor),
+   sonst blockiert iOS die Sprachausgabe komplett. */
+function speakDialog(lines, onStart, onDone){
+  if(!TTS){ onDone && onDone(false); return; }
+  loadVoices();
+  try{ if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); }catch(e){}
+  const who = [...new Set(lines.map(l=>l[0]))]; let i = 0, started = false; SPEAKING = true; window.__utt = [];
+  const watchdog = setTimeout(() => { if(!started){ SPEAKING = false; try{ speechSynthesis.cancel(); }catch(e){} onDone && onDone(false); } }, 4000);
+  const next = () => { if(!SPEAKING) return; if(i>=lines.length){ SPEAKING = false; clearTimeout(watchdog); onDone && onDone(started); return; }
+    const [w,t] = lines[i++], k = who.indexOf(w), u = new SpeechSynthesisUtterance(t); window.__utt.push(u);
+    const v = VOICES.length ? VOICES[Math.min(k, VOICES.length-1)] : null;
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+    u.rate = .88; u.pitch = (VOICES.length>1) ? 1 : (k ? 1.3 : .85);
+    let done = false; const go = () => { if(done) return; done = true; clearTimeout(guard); setTimeout(next, 400); };
+    u.onstart = () => { if(!started){ started = true; clearTimeout(watchdog); onStart && onStart(); } };
+    u.onend = go; u.onerror = go;
+    const guard = setTimeout(go, 2500 + t.length*120);   // falls onend nie kommt
+    speechSynthesis.speak(u); try{ speechSynthesis.resume(); }catch(e){} };
+  next();   // erster Satz sofort (im Tipp-Ereignis)
+}
+function stopSpeak(){ SPEAKING = false; try{ speechSynthesis.cancel(); }catch(e){} }
+
+const answerOf = x => x.kind==="mc" ? (document.querySelector(`input[name=q${x.n}]:checked`)||{}).value || "" : ($("#q"+x.n)||{}).value || "";
+const hasKw = (txt, alts) => { const t = " " + norm(txt) + " "; return alts.some(k => t.includes(" " + norm(k)) || t.includes(norm(k))); };
+
+/* ---------- Auswertung ---------- */
+function result(){
+  stopSpeak(); { const au = $("#lisaudio"); if(au) au.pause(); }
+  let tot = 0, max = 0; const per = {}, errs = [];
+  for(const x of Q){ const mine = answerOf(x).trim(); let got = 0, half = false;
+    if(x.kind==="typ"){ const g = grade(mine, x.ans); got = g===2 ? x.pts : 0; half = g===1; }
+    else if(x.kind==="open"){ const hit = x.groups.filter(g=>hasKw(mine, g)).length; got = x.all ? (hit===x.groups.length ? 1 : 0) : hit; half = got>0 && got<x.pts; }
+    else if(x.kind==="quest"){ const m = norm(mine).replace(/^(yes|no) /,""); const ok = x.ans.some(a=>norm(a)===m);
+      if(ok) got = x.pts; else { const near = x.ans.some(a=>norm(a).length>=5 && lev(norm(a),m)<=1); const two = x.ans.some(a=>norm(a).split(" ").slice(0,2).join(" ")===m.split(" ").slice(0,2).join(" "));
+        if(x.pts===2 && two) { got = 1; half = true; } else half = near; } }
+    else got = norm(mine)===norm(x.sol) ? x.pts : 0;
+    tot += got; max += x.pts; const p = per[x.topic] || (per[x.topic] = {got:0, max:0}); p.got += got; p.max += x.pts;
+    if(x.kind==="mc"){ document.querySelectorAll(`input[name=q${x.n}]`).forEach(i=>{ i.disabled = true; const l = i.closest("label"); if(norm(i.value)===norm(x.sol)) l.classList.add("ok"); else if(i.checked) l.classList.add("bad"); }); }
+    else { const el = $("#q"+x.n); el.disabled = true; el.classList.add(got===x.pts?"ok":(half||got>0)?"half":"bad"); if(got!==x.pts) el.insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); }
+    if(got!==x.pts) errs.push({x, mine, got, half});
+  }
+  const full = PARTS.size===5, TN = {lis:"Listening", rea:"Reading", voc:"Vocabulary", s:"’s", be:"am, is, are", there:"there is / there are", prep:"on, in, under, next to", q:"Questions", wri:"Writing"};
+  const linkFor = k => { const t = TOPICS.find(t=>t.id===k); return t && t.links.length ? t.links.map(l=>`<a href="${L[l][1]}">${esc(L[l][0])}</a>`).join(" · ") : ""; };
+  const show = (wpts) => {
+    const all = tot + wpts, mx = max + (PARTS.has("wri") ? 12 : 0), pct = Math.round(all/mx*100), [, note, txt] = noteOf(pct);
+    const per2 = Object.assign({}, per); if(PARTS.has("wri")) per2.wri = {got:wpts, max:12};
+    const tops = store.get("ka5u1-topics", {}); for(const k in per2) tops[k] = Math.round(per2[k].got/per2[k].max*100); store.set("ka5u1-topics", tops);
+    if(full){ const old = store.get("ka5u1-best", null); if(!old || pct>old.pct) store.set("ka5u1-best", {pct, note, pts:all, niv:NIV});
+      try{ const key = "lw-"+ID+"-v1", r = store.get(key, {lv:{}, name:"", done:false, seen:{}}); const lv = r.lv.mock || (r.lv.mock = {best:0, runs:0, it:{}}); lv.runs = (lv.runs||0)+1; lv.best = Math.max(lv.best||0, all); if(all>=mx) lv.pf = true; store.set(key, r);
+        store.set("lw-meta-"+ID, {max:mx, titel:"Mock exam KA 2 ("+NIV+")", ids:["mock"], maxima:[mx]}); }catch(e){} }
+    const box = $("#resbox"); box.innerHTML = `<h2>${full?"📝 Mock exam":"🧪 Übungstest"} – dein Ergebnis (Niveau ${NIV})</h2>
+      <div class="ring">${pct} %<small>${all} / ${mx} P.</small></div><div class="note">Vorläufige Note: ${note} · ${txt}</div>
+      <div class="bk">${Object.keys(per2).map(k=>{ const q = Math.round(per2[k].got/per2[k].max*100); return `<div><b>${esc(TN[k])}</b> · ${per2[k].got}/${per2[k].max}<div class="bar"><i style="width:${q}%"></i></div>${q<80&&linkFor(k)?`<span class="small">Üben:</span> ${linkFor(k)}`:q>=80?`<span class="small">👍 gut!</span>`:""}</div>`; }).join("")}</div>
+      <p class="small">Notenschlüssel: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · darunter 6. Offene Antworten (Sätze verbessern, Fragen, Writing) bewertet der Computer nur ungefähr – die echte Note legt deine Lehrkraft fest. ${full?"":"Nur einzelne Teile – zählt nicht für den Bestwert."}</p>
+      ${errs.length?`<h3>Das solltest du noch üben (${errs.length})</h3><table class="err"><tbody>${errs.map(e=>`<tr><td>${esc(TN[e.x.topic])}</td><td>${String(e.x.q).replace(/!XYZYX!/g,"▓▓")}</td><td>Du: ${esc(e.mine||"–")}${e.half?" 🟡":""}${e.got?` (${e.got}/${e.x.pts} P.)`:""}</td><td><b>${esc(e.x.sol)}</b></td></tr>`).join("")}</tbody></table>`:"<p>Fehlerfrei – 🌟 Wow!</p>"}
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" data-a="again">Neuer Mock exam</button><button class="btn alt" data-a="home">Übersicht</button></div>`;
+    box.hidden = false; window.scrollTo(0,0);
+  };
+  const sec = V.querySelector("section"); sec.querySelector("[data-a=submit]").remove();
+  sec.insertAdjacentHTML("beforebegin", `<section class="panel res" id="resbox" hidden></section>`);
+  if(PARTS.has("wri")){
+    const txt = ($("#mail")||{}).value || "", sentences = (txt.match(/[a-z][^.!?]*[.!?]/gi)||[]).length;
+    const content = NIV==="E" ? ["Acht Sätze (der Computer zählt: "+sentences+")","Name, Alter und woher du kommst","Mindestens zwei Personen aus deiner Familie","Zimmer mit there is / there are","Wo etwas ist (on, in, under, next to)","Eine Frage am Ende (Where are you from? …)"]
+      : ["Name und Alter","Woher du kommst","Zwei Personen aus deiner Familie","Ein Haustier oder eine Freundin / ein Freund","Was in deinem Zimmer ist (there is / there are)","Wo etwas ist (on, in, under, next to)"];
+    const lang = [["am, is, are und ’s richtig"],["Rechtschreibung"],["Ganze Sätze, Großschreibung, Punkt"]];
+    sec.insertAdjacentHTML("beforebegin", `<section class="panel" id="wri"><h2>✉️ Writing: rate your text</h2><p class="sub">Lies deinen Text noch einmal. Hake ehrlich ab – so wie die Lehrkraft in der Klassenarbeit. Danach: „Ergebnis anzeigen“.</p>
+      <div class="check"><b>Inhalt (je 1 P.)</b>${content.map((t,i)=>`<label><input type="checkbox" data-w="c${i}"> ${esc(t)}</label>`).join("")}</div>
+      <div class="check" style="margin-top:8px"><b>Sprache (je 0–2 P.)</b>${lang.map((t,i)=>`<label style="align-items:center">${esc(t[0])}: <select class="t" data-w="l${i}"><option value="2">fast keine Fehler</option><option value="1" selected>einige Fehler</option><option value="0">viele Fehler</option></select></label>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button class="btn gold" data-a="wdone">Ergebnis anzeigen</button></div></section>`);
+    window.scrollTo(0,0);
+  } else show(0);
+  V.onclick = e => { const a = e.target.closest("[data-a]"); if(!a) return;
+    if(a.dataset.a==="wdone"){ const w = document.querySelectorAll("#wri [data-w^=c]:checked").length + [...document.querySelectorAll("#wri select")].reduce((s,x)=>s+ +x.value,0);
+      $("#wri").querySelectorAll("input,select,button").forEach(x=>x.disabled = true); show(Math.min(12,w)); }
+    if(a.dataset.a==="again"){ exam(); window.scrollTo(0,0); } if(a.dataset.a==="home") home(); };
+}
+
+home();
+</script>
+</body>
+</html>
