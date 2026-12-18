@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Class test 2 · Mock exam – Sky Empire</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+:root{--ink:#16305A;--card:#fff;--soft:#EEF5FF;--muted:#4A6A98;--accent:#3A78E0;--gold:#FFC24A;--ok:#1F9D55;--okbg:#DDF5E6;--bad:#D6402F;--badbg:#FDE4E0;--half:#FFF3CC;--line:#16305A;--track:#D2E2F6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#CFE4FF,#EAF4FF 55%,#F6FAFF) fixed;min-height:100dvh;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2.5px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top .back{font-family:Fredoka;font-weight:600;text-decoration:none;background:var(--gold);color:#2A1E06;padding:8px 14px;border-radius:12px;border:2px solid var(--line)}
+.top h1{margin:0;font-size:20px;flex:1;min-width:160px}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px}
+.panel{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 4px 0 rgba(22,48,90,.15)}
+.panel h2{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+.hero{background:linear-gradient(135deg,#16305A,#2B5FA8);color:#fff}
+.hero h2{font-size:28px}.hero .sub{color:#D8E6FF}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:600 15px Lexend;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{font:700 17px Fredoka;padding:12px 20px;border-radius:14px;border:2.5px solid var(--line);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--ink)}.btn.gold{background:var(--gold);color:#2A1E06}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.topic{border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--soft)}
+.topic b{font:700 18px Fredoka;display:block}
+.topic .can{font-size:14px;margin:4px 0 8px}
+.topic .links{display:flex;flex-wrap:wrap;gap:6px}
+.topic .links a{font:600 13px Lexend;padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+.topic .score{float:right;font:700 14px Fredoka;padding:2px 8px;border-radius:999px;background:var(--track)}
+.part{margin:22px 0 6px;padding:8px 14px;border-radius:12px;background:var(--ink);color:#fff;font:600 19px Fredoka;display:flex;justify-content:space-between}
+.task{margin:14px 0 4px;font:600 17px Fredoka}
+.task small{display:block;font:400 13px Lexend;color:var(--muted)}
+.it{padding:10px 0;border-bottom:1px dashed #B8CCE8;font-size:17px;line-height:1.6}
+.it .n{display:inline-block;min-width:28px;font-weight:700;color:var(--muted)}
+.mcrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mcrow label{display:flex;gap:8px;align-items:center;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:16px}
+.mcrow input{width:20px;height:20px}
+.mcrow label:has(input:checked){background:#D9E8FF}
+.mcrow label.ok{background:var(--okbg);border-color:var(--ok)}.mcrow label.bad{background:var(--badbg);border-color:var(--bad)}
+input.t{font:600 17px Lexend;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);width:150px;max-width:100%}
+input.t.w{width:220px}
+input.t.ok{background:var(--okbg);border-color:var(--ok)}input.t.bad{background:var(--badbg);border-color:var(--bad)}input.t.half{background:var(--half);border-color:#C79200}
+select.t{font:600 16px Lexend;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+select.t.ok{background:var(--okbg);border-color:var(--ok)}select.t.bad{background:var(--badbg);border-color:var(--bad)}
+.sol{display:inline-block;margin-left:6px;font-size:14px;font-weight:700;color:var(--ok)}
+.text{background:#FFFDF4;border:2px solid #E5D7A8;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.7;white-space:pre-line}
+.listen{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:12px 14px}
+textarea{width:100%;min-height:220px;font:16px Lexend;padding:12px;border-radius:14px;border:2px solid var(--line);color:var(--ink)}
+.check label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:16px}.check input{width:20px;height:20px;margin-top:2px}
+.res{text-align:center}
+.ring{width:180px;height:180px;border-radius:50%;margin:8px auto;display:grid;place-items:center;border:8px solid var(--line);background:#fff;font:700 50px Fredoka}
+.ring small{display:block;font:600 15px Fredoka;color:var(--muted)}
+.note{display:inline-block;font:700 26px Fredoka;padding:6px 18px;border-radius:16px;background:var(--gold);color:#2A1E06;border:2.5px solid var(--line)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;text-align:left}
+.bk div{padding:10px 12px;border-radius:14px;background:var(--soft);border:2px solid var(--line)}
+.bk .bar{height:10px;border-radius:6px;background:var(--track);overflow:hidden;margin:6px 0}.bk .bar i{display:block;height:100%;background:var(--accent)}
+.bk a{font-size:13px}
+.err{width:100%;border-collapse:collapse}.err td{padding:6px 8px;border-bottom:1px solid #E8C8C4;font-size:14px;text-align:left;vertical-align:top}
+.small{font-size:13px;color:var(--muted)}
+.legend span{display:inline-block;padding:2px 8px;border-radius:8px;margin-right:6px;font-size:13px}
+.lined{white-space:normal;padding-left:52px;position:relative}
+.lined .ln{display:inline-block;width:36px;margin-left:-44px;margin-right:8px;text-align:right;color:var(--muted);font-size:13px}
+.lined br{display:none}
+.pat{font-family:"Space Mono",monospace;letter-spacing:1px;font-weight:700;color:var(--muted)}
+.bank{padding:10px 14px;border:2px dashed var(--line);border-radius:12px;background:#fff;font-weight:600;line-height:1.8}
+.timer{font:600 15px Fredoka;color:var(--muted)}
+.tw{overflow-x:auto}
+.vtab{border-collapse:collapse;width:100%;min-width:560px;margin:6px 0}
+.vtab th{font:600 14px Fredoka;text-align:left;padding:6px;border-bottom:2px solid var(--line)}
+.vtab td{padding:5px 6px;border-bottom:1px dashed #B8CCE8;font-size:16px;vertical-align:top}
+.vtab td.given{font-weight:700}
+.vtab input.t{width:100%;min-width:110px}
+.vtab .sol{display:block;margin:2px 0 0}
+.pair{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0}
+.pair .n{min-width:24px;font-weight:700;color:var(--muted)}
+.notes{border-collapse:collapse;margin:8px 0 12px;width:100%}
+.notes th{text-align:left;font:600 15px Fredoka;padding:6px 10px;background:var(--soft);border:2px solid var(--line);white-space:nowrap;vertical-align:top}
+.notes td{padding:6px 10px;border:2px solid var(--line);font-size:16px}
+input.t.s{width:80px}
+.text u{text-decoration-thickness:2px}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../welt.html?k=8&a=exam">← Sky Empire</a><h1>🏆 Class test 2 · Unit 2 „Teens in the Midwest“</h1></div>
+<main class="wrap" id="v"></main>
+<script src="../../lernwelt/freigabe.js"></script>
+<script>
+/* Exam Prep Klasse 8 · KA 2 (Unit 2 „Teens in the Midwest“, Mo 18.01.2027): Checkliste mit Übungs-Links + Mock exam wie die echte KA 2
+   (Listening als MP3 – Notlösung Vorlesestimme, Reading, Vocabulary = irregular verbs, Grammar, Writing mit Selbstbewertung).
+   Aufbau, Aufgabentypen und Punkte wie die echte KA 2 (G 86–89 · M 91–92 P.), eigene Texte und Sätze; E = M + Leseverstehen-Fragen + Verben nur aus dem Deutschen.
+   Wortschatz: Orange Line 4 bis Unit 2. */
+"use strict";
+const ID = "ka8u2", K = 8;
+const $ = s => document.querySelector(s), V = $("#v");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const take = (a,n) => shuffle(a).slice(0,n);
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const norm = s => String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”()]/g,"").replace(/\s+/g," ").trim();
+const lev = (a,b) => { const m=a.length,n=b.length; if(Math.abs(m-n)>1) return 2; const d=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=n;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[n]; };
+/* Kurzformen ↔ Langformen gleich behandeln */
+const expand = s => norm(s).replace(/\bwon't\b/g,"will not").replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not").replace(/\bdidn't\b/g,"did not").replace(/\bwasn't\b/g,"was not").replace(/\bweren't\b/g,"were not").replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not").replace(/\bi'll\b/g,"i will").replace(/\bhe'll\b/g,"he will").replace(/\bshe'll\b/g,"she will").replace(/\bwe'll\b/g,"we will").replace(/\bthey'll\b/g,"they will").replace(/\byou'll\b/g,"you will");
+/* 2 = richtig · 1 = fast richtig (ein Tippfehler, gelb, kein Punkt) · 0 = falsch */
+const grade = (inp, answers) => { const x = expand(inp); if(!x) return 0; let best = 0; for(const a of answers.map(expand)){ if(x===a) return 2; if(a.length>=5 && lev(x,a)<=1) best = 1; } return best; };
+const NOTEN = [[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
+const noteOf = p => NOTEN.find(n=>p>=n[0]);
+let lastPos = [];
+function arrange(opts, correct){
+  for(let t=0;t<40;t++){ const o = shuffle(opts), pos = o.indexOf(correct);
+    if(!(lastPos.length>=3 && lastPos.slice(-3).every(p=>p===pos))){ lastPos.push(pos); return o; } }
+  const o = shuffle(opts); lastPos.push(o.indexOf(correct)); return o;
+}
+
+/* ---------- Übungs-Links (Checkliste KA 2) ---------- */
+const L = {
+  vt2:["📚 Vocab Trainer: Unit 2","vokabeltrainer.html?u=2"], irr:["🔀 Irregular Verbs","vokabeltrainer.html?u=irr"], sch:["🏫 Words: School, Jobs & Weather","words-school-jobs.html"],
+  if:["🚗 Road Trip: What If …?","what-if.html"], mall:["🛍️ Mall of America","mall-of-america.html"], mod:["📏 High School Rules","high-school-rules.html"],
+  sp:["🗽 Yesterday in New York","simple-past8.html"], nyc:["🌉 Gateway NYC","gateway-nyc.html"], mid:["🌪️ Teens in the Midwest","teens-midwest.html"] };
+const TOPICS = [
+  {id:"lis", t:"Listening", can:"I can understand an interview about part-time jobs: right or wrong? I can correct mistakes in a text.", links:["sch"], buch:"Book Unit 2, Station 2 (student jobs)"},
+  {id:"rea", t:"Reading", can:"I can read a text about a city or a state in the USA: true or false?", links:["mid","nyc"]},
+  {id:"voc", t:"Irregular verbs", can:"I know the irregular verbs: infinitive – simple past – past participle – German.", links:["irr","vt2"], buch:"Book p. 226 ff."},
+  {id:"if", t:"If-clauses type 1", can:"If + simple present, … will / won’t + verb. Never will in the if-clause!", links:["if"], buch:"G4 p. 163 · GT p. 23–24"},
+  {id:"one", t:"one / ones", can:"I can use one / ones instead of a noun: the red one, the blue ones.", links:["mall"], buch:"G5 p. 164"},
+  {id:"mod", t:"Modals & substitutes", can:"had to / didn’t have to, was / were able to, was / were allowed to – and questions: Did you have to …? Were you allowed to …?", links:["mod"], buch:"G3 p. 162"},
+  {id:"wri", t:"Writing: an article", can:"I can write an article about a student of the month with the help of notes – in the simple past, with linking words.", links:["sp"], buch:"Writing workshop (U2_10 / U2_11)"}
+];
+
+/* ---------- Listening: zwei Radio-Interviews, je Teil 1 (right/wrong) + Teil 2 (7 Fehler im Text) ----------
+   Audios: audio/ka2-<id>-1.mp3 und -2.mp3 (ElevenLabs, von Seán). Fehlt eine Datei, liest das Gerät vor (Notlösung). */
+const LISTEN = [
+  { id:"jake", titel:"Jake, the dog walker", voices:{"Tyler":0,"Jake":1},
+    p1:[["Tyler","Hello and welcome to Student Radio Des Moines. I’m Tyler Brooks. Today we’re talking about part-time jobs. Lots of high school students here in the Midwest work after school or on weekends. My guest today is Jake Miller. He’s sixteen and he’s a dog walker. Hi, Jake!"],
+        ["Jake","Hi, Tyler. Thanks for having me."],
+        ["Tyler","So, Jake, how did you start?"],
+        ["Jake","Well, two years ago my neighbor broke her leg. She wasn’t able to walk her dog, so I took care of him. Then other people in my street asked me too."],
+        ["Tyler","How many dogs do you walk now?"],
+        ["Jake","Five dogs, every day after school. And on Saturdays I take them to the park for two hours."],
+        ["Tyler","Do you have a dog yourself?"],
+        ["Jake","No, I don’t. We live in a small apartment, so we aren’t allowed to have one."]],
+    s:[["The radio show is about part-time jobs.",1],["Only a few students in the Midwest have jobs.",0],["Jake is fifteen years old.",0],["Jake started because his neighbor broke her leg.",1],["Jake walks the dogs on Saturdays too.",1],["Jake has got a dog at home.",0]],
+    p2:[["Tyler","Jake, what do you like most about your job?"],["Jake","I love being outside. I could never work in a store all day."],["Tyler","And how much do you earn?"],["Jake","I get ten dollars per dog. That’s more than the minimum wage!"],["Tyler","Wow. What do you do with the money?"],["Jake","I’m saving for a car. I want to get my driver’s license next year."],["Tyler","Is the job ever tricky?"],["Jake","Sometimes. Last winter it was really cold and one dog ran away. Luckily, a girl from my school found him."],["Tyler","What a story! Thank you, Jake."]],
+    /* Druckfassung Teil 2: [falsches Wort, richtiges Wort (+ Alternativen)] in der Reihenfolge des Textes */
+    err:[["inside",["outside"]],["restaurant",["store"]],["five",["ten","10"]],["bike",["car"]],["month",["year"]],["hot",["cold"]],["teacher",["girl"]]] },
+  { id:"kayla", titel:"Kayla, the sales associate", voices:{"Megan":0,"Kayla":1},
+    p1:[["Megan","Good afternoon, this is Student Radio Kansas City and I’m Megan Lee. In today’s show we’re talking about student jobs. With me in the studio is Kayla Johnson. Kayla is seventeen and she works as a sales associate. Hi, Kayla."],
+        ["Kayla","Hi, Megan."],
+        ["Megan","Where do you work?"],
+        ["Kayla","At a clothes store in the mall. I work there three afternoons a week and on Sundays."],
+        ["Megan","How did you get the job?"],
+        ["Kayla","I saw an ad in the store window, so I applied for it. The interview was really tricky, but the manager liked me."],
+        ["Megan","And what do you have to do?"],
+        ["Kayla","I help people find the right clothes, I fold T-shirts and pants, and I sort the new things."]],
+    s:[["Megan and Kayla are in a radio studio.",1],["Kayla works in a supermarket.",0],["Kayla works on Sundays too.",1],["A friend told Kayla about the job.",0],["The job interview was easy for Kayla.",0],["Kayla folds T-shirts and pants.",1]],
+    p2:[["Megan","What do you like about your job?"],["Kayla","My co-workers are awesome and we have a lot of fun. And I get a bonus for every hundred dollars that I sell."],["Megan","Is there anything you don’t like?"],["Kayla","Some people are really rude. Last week a man threw a jacket at me because it was too small."],["Megan","Oh no! How did you react?"],["Kayla","I was polite and helped him find a bigger one."],["Megan","What do you do with your money?"],["Kayla","I’m saving for a trip to Chicago with my best friend."],["Megan","Have fun! Thank you, Kayla."]],
+    err:[["boring",["awesome"]],["thousand",["hundred","100"]],["friendly",["rude"]],["shoe",["jacket"]],["big",["small"]],["New York",["Chicago"]],["sister",["best friend","friend"]]] }
+];
+
+/* ---------- Reading: Sachtext USA, 10 × true/false (+ E: 3 Fragen) ---------- */
+const READ = [
+  { titel:"Chicago",
+    text:["Chicago is the largest city in the state of Illinois and the third largest city in the USA. About 2.7 million people live there. Chicago is not the capital of Illinois – the capital is the much smaller city of Springfield.",
+      "The city lies on Lake Michigan, one of the five Great Lakes. Because there is often a strong wind from the lake, people call Chicago the “Windy City”.",
+      "In 1871 a terrible fire destroyed large parts of the city. About 100,000 people lost their homes. But the people of Chicago built their city again – bigger and better than before. In 1885 the world’s first skyscraper was built in Chicago. Later, the Willis Tower was built there. For many years it was the tallest building in the world.",
+      "In the 19th century, lots of immigrants came to Chicago. Most of them came from Germany, Ireland and Poland. They found work in factories and on the railroad.",
+      "Today Chicago is famous for its blues music, its museums and its deep-dish pizza. Every year on St. Patrick’s Day, the city colors the Chicago River green."],
+    words:"Great Lakes = die Großen Seen; destroy = zerstören; skyscraper = Wolkenkratzer; railroad (AE) = Eisenbahn; deep-dish pizza = Pizza mit hohem Rand",
+    tf:[["Chicago is the largest city in the USA.",0],["Chicago is in the state of Illinois.",1],["Chicago is the capital of Illinois.",0],["Chicago lies on Lake Michigan.",1],["People call Chicago the “Windy City”.",1],["In 1871 a fire destroyed large parts of Chicago.",1],["The world’s first skyscraper was built in New York.",0],["For many years the Willis Tower was the tallest building in the world.",1],["Most immigrants came to Chicago from Asia.",0],["On St. Patrick’s Day the Chicago River is green.",1]],
+    q:[["Why do people call Chicago the “Windy City”?",[["wind"],["lake","michigan"]],"Because there is often a strong wind from the lake."],["What happened in 1871?",[["fire"],["destroy","homes","burn"]],"A terrible fire destroyed large parts of the city."],["Where did most immigrants come from?",[["germany"],["ireland"],["poland"]],"From Germany, Ireland and Poland."]] },
+  { titel:"South Dakota",
+    text:["South Dakota is a state in the Midwest of the USA. It is almost three times as big as Bavaria, but only about 900,000 people live there. The capital is Pierre, a small city on the Missouri River. The largest city is Sioux Falls.",
+      "South Dakota is famous for Mount Rushmore in the Black Hills. Artists cut the faces of four presidents into the rock: George Washington, Thomas Jefferson, Theodore Roosevelt and Abraham Lincoln. Each face is about 18 meters high. The work was finished in 1941.",
+      "Long before the European settlers came, the Lakota lived in the Black Hills. Later the government forced many Native Americans to live on reservations. Not far from Mount Rushmore, people are building the Crazy Horse Memorial for a famous Lakota leader. They started in 1948, and it is still not finished.",
+      "A lot of South Dakota is flat farmland. There are more cows than people in the state! The weather can be extreme: the winters are very cold and the summers are hot. In spring and summer there are sometimes tornadoes."],
+    words:"Bavaria = Bayern; artist = Künstler; rock = Fels; leader = Anführer; memorial = Denkmal; cow = Kuh; extreme = extrem",
+    tf:[["South Dakota is in the Midwest.",1],["More than two million people live in South Dakota.",0],["The capital of South Dakota is Sioux Falls.",0],["Mount Rushmore shows the faces of four presidents.",1],["Each face on Mount Rushmore is 80 meters high.",0],["The Lakota lived in the Black Hills before the European settlers came.",1],["The government forced many Native Americans to live on reservations.",1],["The Crazy Horse Memorial was finished in 1948.",0],["There are more cows than people in South Dakota.",1],["The summers in South Dakota are cold.",0]],
+    q:[["Which presidents can you see on Mount Rushmore? Name two.",[["washington","jefferson","roosevelt","lincoln"]],"George Washington, Thomas Jefferson, Theodore Roosevelt, Abraham Lincoln (two of them)"],["Who lived in the Black Hills before the European settlers?",[["lakota"]],"The Lakota lived there."],["What is the weather like in South Dakota?",[["cold","winter"],["hot","summer"]],"The winters are very cold and the summers are hot (sometimes tornadoes)."]] }
+];
+
+/* ---------- Vocabulary: irregular verbs (Buch S. 226 ff., wie in der KA bis „ring“) ---------- */
+const IRR = [
+  ["be",["was/were","was","were","was, were"],["been"],["sein"]],["beat",["beat"],["beaten"],["schlagen","besiegen"]],["become",["became"],["become"],["werden"]],["begin",["began"],["begun"],["beginnen","anfangen"]],
+  ["bleed",["bled"],["bled"],["bluten"]],["break",["broke"],["broken"],["brechen","zerbrechen","kaputt machen"]],["bring",["brought"],["brought"],["bringen","mitbringen"]],["build",["built"],["built"],["bauen"]],
+  ["burn",["burned/burnt","burnt","burned","burned, burnt","burnt/burned"],["burned/burnt","burnt","burned","burned, burnt","burnt/burned"],["brennen","verbrennen"]],["buy",["bought"],["bought"],["kaufen"]],
+  ["choose",["chose"],["chosen"],["auswählen","wählen"]],["come",["came"],["come"],["kommen"]],["cost",["cost"],["cost"],["kosten"]],["cut",["cut"],["cut"],["schneiden","sich schneiden"]],
+  ["deal",["dealt"],["dealt"],["sich befassen mit","umgehen mit","sich befassen","umgehen"]],["dig",["dug"],["dug"],["graben"]],["draw",["drew"],["drawn"],["zeichnen"]],["drink",["drank"],["drunk"],["trinken"]],
+  ["drive",["drove"],["driven"],["fahren"]],["eat",["ate"],["eaten"],["essen"]],["fall",["fell"],["fallen"],["fallen","hinfallen"]],["feed",["fed"],["fed"],["füttern"]],["feel",["felt"],["felt"],["fühlen","sich fühlen"]],
+  ["fight",["fought"],["fought"],["kämpfen"]],["find",["found"],["found"],["finden"]],["fly",["flew"],["flown"],["fliegen"]],["forget",["forgot"],["forgotten"],["vergessen"]],["freeze",["froze"],["frozen"],["frieren","gefrieren","einfrieren"]],
+  ["give",["gave"],["given"],["geben"]],["grow",["grew"],["grown"],["wachsen","anbauen"]],["hang",["hung"],["hung"],["hängen","aufhängen"]],["hear",["heard"],["heard"],["hören"]],["hide",["hid"],["hidden"],["verstecken","sich verstecken"]],
+  ["hold",["held"],["held"],["halten"]],["hurt",["hurt"],["hurt"],["verletzen","wehtun"]],["keep",["kept"],["kept"],["behalten","aufbewahren"]],["know",["knew"],["known"],["wissen","kennen"]],["leave",["left"],["left"],["verlassen","gehen","weggehen","abfahren"]],
+  ["lend",["lent"],["lent"],["leihen","verleihen"]],["lose",["lost"],["lost"],["verlieren"]],["meet",["met"],["met"],["treffen","kennenlernen"]],["pay",["paid"],["paid"],["bezahlen","zahlen"]],["ride",["rode"],["ridden"],["reiten","fahren"]],["ring",["rang"],["rung"],["klingeln","läuten","klingen"]]
+];
+
+/* ---------- Grammar ---------- */
+/* if-clauses I: {A} = if-Teil (simple present), {B} = Hauptsatz (will/won’t). [Satz, [richtig, falsch (G), Grundform], [richtig, falsch (G), Grundform]] */
+const IFS = [
+  ["If it {A} on Saturday, we {B} to the football game.",["rains","will rain","rain"],["won’t go","don’t go","not go"]],
+  ["If Jake {A} enough money, he {B} a car next year.",["saves","will save","save"],["will buy","buys","buy"]],
+  ["Kayla {B} a bonus if she {A} a lot of clothes.",["sells","will sell","sell"],["will get","gets","get"]],
+  ["If you {A} your homework, you {B} to go to detention.",["don’t do","won’t do","not do"],["will have","have","have"]],
+  ["If the manager {A} you, she {B} you the job.",["likes","will like","like"],["will give","gives","give"]],
+  ["We {B} the school bus if we {A}.",["don’t hurry","won’t hurry","not hurry"],["will miss","miss","miss"]],
+  ["If there {A} a tornado warning, the students {B} inside.",["is","will be","be"],["will stay","stay","stay"]],
+  ["If Mia {A} a good grade, her parents {B} happy.",["gets","will get","get"],["will be","are","be"]],
+  ["If my friends {A} to the dance, I {B} either.",["don’t come","won’t come","not come"],["won’t go","don’t go","not go"]],
+  ["Tom {B} tired tomorrow if he {A} late tonight.",["stays up","will stay up","stay up"],["will be","is","be"]]
+];
+/* one / ones: zwei Dialoge mit je 5 Lücken */
+const ONES = [
+  { titel:"At the mall", lines:[["Jake","I need a new hoodie for the game on Friday."],["Kayla","What about this red {one}?"],["Jake","Hmm, I don’t really like red {ones}. I’d like a blue {one}."],["Kayla","There are some blue {ones} over there."],["Jake","Great! I’ll take the big {one}."]] },
+  { titel:"Lockers", lines:[["Mia","Which locker is yours?"],["Ben","The green {one} next to the door."],["Mia","And whose are those old books?"],["Ben","The old {ones} are Tom’s. My new {ones} are in my bag."],["Mia","Do you need a pen? I’ve got a black {one} and two blue {ones}."]] }
+];
+/* Ersatzformen im simple past: [Satz, G-Hinweis (Ersatzform), M/E-Hinweis (Modalverb), Lösungen] */
+const SUBST = [
+  ["Last year Tom ___ get up at six every day.","have to","must",["had to"]],
+  ["The students ___ leave the campus at lunch.","not be allowed to","not can",["weren’t allowed to","were not allowed to"],["weren’t able to","were not able to"]],
+  ["After her exchange year Mia ___ speak English very well.","be able to","can",["was able to"]],
+  ["We ___ wear a school uniform at our high school.","not have to","not must",["didn’t have to","did not have to"]],
+  ["The exchange students ___ join the marching band.","be allowed to","can",["were allowed to"],["were able to"]],
+  ["I ___ go to detention because I was late three times.","have to","must",["had to"]],
+  ["On his first day Jake ___ find his locker.","not be able to","not can",["wasn’t able to","was not able to"]],
+  ["You ___ use your phone in the halls.","not be allowed to","not can",["weren’t allowed to","were not allowed to"]],
+  ["Kayla ___ work every Sunday at the store.","have to","must",["had to"]],
+  ["My parents ___ pay for my driver’s license. I paid for it myself.","not have to","not must",["didn’t have to","did not have to"]],
+  ["The cheerleaders ___ practice in the gym after school.","be able to","can",["were able to"],["were allowed to"]],
+  ["Ben ___ stay up late on Homecoming night.","be allowed to","can",["was allowed to"],["was able to"]]
+];
+/* Interview mit Ersatzformen: {Hinweis|Lösung|falsche Form (G)} */
+const INTERVIEW = [
+  { titel:"Josh interviews his grandpa about his school days", intro:"Josh wants to interview his grandpa for the school magazine. The article is about high school in the 1970s.",
+    lines:[["Josh","When you were at high school, {you / have to|did you have to|had you to} wear a uniform?"],
+      ["Grandpa","No, {I / not have to|I didn’t have to|I don’t must} wear a uniform. But {we / not be allowed to|we weren’t allowed to|we wasn’t allowed to} wear jeans."],
+      ["Josh","{you / be allowed to|Were you allowed to|Did you allowed to} use a calculator in Math?"],
+      ["Grandpa","No! {we / have to|We had to|We must} do everything in our heads."],
+      ["Josh","Wow. {you / be able to|Were you able to|Was you able to} do that well?"],
+      ["Grandpa","Yes, {I / be able to|I was able to|I were able to} do it quite well."],
+      ["Josh","{you / have to|Did you have to|Had you to} do homework every day?"],
+      ["Grandpa","Yes, and if not, {we / have to|we had to|we haved to} go to detention."],
+      ["Josh","What about phones?"],
+      ["Grandpa","There weren’t any mobile phones. So {we / not be able to|we weren’t able to|we didn’t able to} text our friends."],
+      ["Josh","{you / be allowed to|Were you allowed to|Did you be allowed to} go to Homecoming dances?"],
+      ["Grandpa","Yes – and that’s where {I / be able to|I was able to|I could able to} talk to your grandma for the first time!"]] },
+  { titel:"Emma interviews her aunt about her first job", intro:"Emma wants to write an article about student jobs. She interviews her aunt Lisa.",
+    lines:[["Emma","How old were you when {you / be allowed to|you were allowed to|you was allowed to} get your first job?"],
+      ["Lisa","I was fifteen. {I / have to|I had to|I must} ask my parents first."],
+      ["Emma","What {you / have to|did you have to|had you to} do?"],
+      ["Lisa","I worked in an ice cream store. {I / have to|I had to|I haved to} serve ice cream and clear the tables."],
+      ["Emma","{you / be allowed to|Were you allowed to|Did you allowed to} eat the ice cream?"],
+      ["Lisa","No, {we / not be allowed to|we weren’t allowed to|we didn’t allowed to} eat it at work."],
+      ["Emma","How much {you / be able to|were you able to|did you able to} earn?"],
+      ["Lisa","Not much. But {I / be able to|I was able to|I were able to} buy my first bike."],
+      ["Emma","{you / have to|Did you have to|Had you to} work on weekends?"],
+      ["Lisa","Yes, but {I / not have to|I didn’t have to|I hadn’t to} work on Sundays. Our manager was very strict: {we / not be allowed to|we weren’t allowed to|we wasn’t allowed to} sit down!"],
+      ["Emma","That sounds hard."],
+      ["Lisa","It was. But {I / be able to|I was able to|I could able to} make a lot of friends there."]] }
+];
+
+/* ---------- Writing: Artikel „Student of the month“ nach Stichpunkten ---------- */
+const WRITE = [
+  { name:"Daniel Kim", he:"He", notes:[["born","2011 in Seoul, South Korea"],["2019","moved to Omaha, Nebraska, with his family"],["at first","hard: didn’t speak English · no friends"],["after a few weeks","met Lucas at the soccer club → best friends"],["his parents","opened a Korean restaurant → Daniel helps on weekends (clears tables)"],["at Westside High School","started a cooking club · won the school science competition"],["today","plays in the marching band · wants to become a cook"]],
+    frame:["Our student of the month is Daniel Kim. He plays in our marching band.","Daniel was born","It was hard for","However, after a few weeks","Daniel’s parents opened","When Daniel started at Westside High School,","Today Daniel","Congratulations!"] },
+  { name:"Sofia Martinez", he:"She", notes:[["born","2010 in Monterrey, Mexico"],["2017","family moved to Kansas City"],["first year","very shy · stayed at home a lot"],["after a few months","joined the cheerleading squad → lots of new friends"],["her mom","started a small bakery → Sofia helps on Saturdays"],["at Lincoln High School","collected money for families after a tornado"],["today","helps younger students with their homework · wants to become a teacher"]],
+    frame:["Our student of the month is Sofia Martinez. She is on our cheerleading squad.","Sofia was born","Her first year","However, after a few months","Sofia’s mom started","At Lincoln High School","Today Sofia","Congratulations!"] }
+];
+
+/* ---------- Zustand ---------- */
+let NIV = store.get(ID+"-niv", "M");
+let PARTS = new Set(["lis","rea","voc","gram","wri"]);
+const PNAME = {lis:"Listening", rea:"Reading", voc:"Vocabulary", gram:"Grammar", wri:"Writing"};
+const PTS = { G:{lis:13,rea:10,voc:13,gram:37,wri:16}, M:{lis:13,rea:10,voc:15,gram:37,wri:16}, E:{lis:13,rea:16,voc:15,gram:37,wri:16} };
+for(const n in PTS) PTS[n].all = PTS[n].lis+PTS[n].rea+PTS[n].voc+PTS[n].gram+PTS[n].wri;
+
+function home(){
+  if(window.FREI && FREI.locked(K,"exam")){ V.innerHTML = `<section class="panel" style="text-align:center"><div style="font-size:56px">🔒</div><h2>Not open yet</h2><p class="sub">Your teacher will open <b>Exam Prep</b> soon.<br>Dieser Bereich ist noch gesperrt – scanne den QR-Code auf deiner Checkliste.</p><a class="btn gold" href="../welt.html?k=8">← Sky Empire</a></section>`; return; }
+  const best = store.get(ID+"-best", null), tops = store.get(ID+"-topics", {});
+  V.innerHTML = `
+  <section class="panel hero"><h2>🏆 Class test 2 – get ready!</h2>
+    <p class="sub">Monday, 18 January · Unit 2 „Teens in the Midwest“ · Listening · Reading · Vocabulary · Grammar · Writing<br>
+    1 · Look at the topics and practise with the games. &nbsp;2 · Then do the <b>mock exam</b> – it is as long and as difficult as the real class test and new every time.</p></section>
+  <section class="panel"><h2>📝 Mock exam</h2>
+    <p class="sub">So lang wie die Klassenarbeit (G ${PTS.G.all} · M ${PTS.M.all} · E ${PTS.E.all} Punkte, ca. 75 Minuten) · ohne Buch und Heft · Kopfhörer für das Listening · am Ende bekommst du Prozent, eine vorläufige Note und Tipps, was du noch üben solltest.${best?` · Dein Bestwert: <b>${best.pct} % (Note ${best.note}${best.niv?", "+best.niv:""})</b>`:""}</p>
+    <div class="row"><b>Niveau:</b><div class="chips">${["G","M","E"].map(n=>`<button class="chip" data-niv="${n}" aria-pressed="${NIV===n}">${n}</button>`).join("")}</div>
+      <span class="small">Nimm das Niveau, das du auch in der Klassenarbeit schreibst.</span></div>
+    <div class="row"><b>Teile:</b><div class="chips">${Object.keys(PNAME).map(p=>`<button class="chip" data-part="${p}" aria-pressed="${PARTS.has(p)}">${PNAME[p]}</button>`).join("")}</div></div>
+    <p class="small">Nur mit allen Teilen ist es ein echter Mock exam (zählt für den Bestwert). Einzelne Teile sind ein Übungstest.</p>
+    <div class="row" style="margin-top:8px"><button class="btn gold" data-a="start">Start the mock exam ▸</button></div></section>
+  <section class="panel"><h2>✅ Checklist – practise here</h2><p class="sub">Die Themen aus deiner Checkliste. Die Zahl zeigt dein Ergebnis im letzten Mock exam.</p>
+    <div class="topics">${TOPICS.map(t=>`<div class="topic">${tops[t.id]!=null?`<span class="score">${tops[t.id]} %</span>`:""}<b>${esc(t.t)}</b><div class="can">${esc(t.can)}</div>
+      <div class="links">${t.links.map(k=>`<a href="${L[k][1]}">${esc(L[k][0])}</a>`).join("")}</div>${t.buch?`<div class="small" style="margin-top:6px">📖 ${esc(t.buch)}</div>`:""}</div>`).join("")}</div></section>`;
+  V.onclick = e => { const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.niv){ NIV = b.dataset.niv; store.set(ID+"-niv", NIV); return home(); }
+    if(b.dataset.part){ const p = b.dataset.part; if(PARTS.has(p)){ if(PARTS.size>1) PARTS.delete(p); } else PARTS.add(p); return home(); }
+    if(b.dataset.a==="start"){ exam(); window.scrollTo(0,0); } };
+}
+
+/* ---------- Bausteine ---------- */
+let Q = [], N = 0, LTXT = null, T0 = 0, TIMER = null, AUDIO_OK = {};
+const MC = (topic, q, correct, wrong, pts) => { const opts = arrange([correct].concat(wrong), correct); const n = ++N;
+  Q.push({n, topic, kind:"mc", sol:correct, q, pts:pts||1});
+  return `<div class="mcrow">${opts.map(o=>`<label><input type="radio" name="q${n}" value="${esc(o)}"> ${esc(o)}</label>`).join("")}</div>`; };
+const SEL = (topic, q, sol, wrong) => { const n = ++N; const opts = arrange([sol].concat(wrong), sol); Q.push({n, topic, kind:"sel", sol, q, pts:1});
+  return `<select class="t" id="q${n}"><option value="">…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`; };
+const TYP = (topic, q, sol, alt, cls, pts) => { const n = ++N; Q.push({n, topic, kind:"typ", sol, ans:[sol].concat(alt||[]), q, pts:pts||1});
+  return `<input class="t ${cls||""}" id="q${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`; };
+const OPEN = (topic, q, groups, sol, opt) => { const n = ++N; opt = opt||{}; Q.push({n, topic, kind:"open", groups, sol, q, pts: opt.pts || (opt.all ? 1 : groups.length), all:!!opt.all});
+  return `<input class="t w" style="width:${opt.w||420}px" id="q${n}" autocomplete="off" autocapitalize="sentences" spellcheck="false">`; };
+/* Verbtabelle: eine Zeile = 1 Punkt, wenn alle leeren Felder stimmen */
+const ROW = (topic, q, fields, sol) => { const n = ++N; Q.push({n, topic, kind:"row", fields, sol, q, pts:1});
+  return fields.map((f,i)=> f.given!=null ? `<td class="given">${esc(f.given)}</td>` : `<td><input class="t vt" id="q${n}_${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>`).join(""); };
+/* Fehlertext (M/E): 7 Paare falsch → richtig, Reihenfolge egal */
+const PAIRS = (topic, q, err) => { const n = ++N; Q.push({n, topic, kind:"pairs", err, sol: err.map(e=>e[0]+" → "+e[1][0]).join(" · "), q, pts:err.length});
+  return err.map((e,i)=>`<div class="pair"><span class="n">${i+1}.</span><input class="t" id="q${n}_w${i}" placeholder="wrong word" autocomplete="off" autocapitalize="off" spellcheck="false"> → <input class="t" id="q${n}_r${i}" placeholder="right word" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join(""); };
+const P = n => `<span class="small">${n} P.</span>`;
+const task = (nr, en, de) => `<div class="task">${nr} ${en}<small>${de}</small></div>`;
+const it = (i, html) => `<div class="it"><span class="n">${i}.</span>${html}</div>`;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const apos = s => s.replace(/'/g,"’");
+
+function exam(){
+  Q = []; N = 0; lastPos = []; let h = ""; const pt = PTS[NIV];
+  /* ===== Listening ===== */
+  if(PARTS.has("lis")){
+    LTXT = pick(LISTEN);
+    h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(pt.lis)}</div>`;
+    const player = (k) => `<audio id="au${k}" preload="auto" src="audio/ka2-${LTXT.id}-${k}.mp3"></audio>
+      <div class="listen"><button class="btn" type="button" data-a="play" data-k="${k}">▶ Listen${k===2?" to part two":""}</button><span class="small">Kopfhörer! Du darfst ${k===1?"das Interview":"Teil 2"} <b>zweimal</b> anhören – wie in der Klassenarbeit. <span id="plays${k}">0/2</span></span></div>
+      <p class="small" id="lishelp${k}" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Kopfhörer prüfen und noch einmal tippen.</p>`;
+    h += player(1) + task(1, "Listen to the interview. Right or wrong?", "Hör dir das Interview an. Richtig oder falsch?");
+    LTXT.s.forEach(([s,r],i)=>{ h += it(i+1, esc(s) + MC("lis", s, r?"right":"wrong", [r?"wrong":"right"])); });
+    /* Teil 2: Druckfassung mit Fehlern */
+    let k = 0; const errs = LTXT.err;
+    const printed = LTXT.p2.map(([w,t])=>{ let line = t; return [w,line]; });
+    /* Fehler der Reihe nach einsetzen: richtiges Wort (erste Alternative) im Text durch falsches ersetzen */
+    const marks = []; let txt = printed.map(([w,t])=>`<b>${esc(w)}:</b> ${esc(t)}`).join("\n");
+    errs.forEach((e,i)=>{ const right = e[1][0], re = new RegExp("\\b"+right.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b");
+      txt = txt.replace(re, `@@${i}@@`); marks.push(e); });
+    h += player(2);
+    if(NIV==="G"){
+      h += task(2, "Listen to part two. There are seven mistakes in the text. The wrong words are underlined. Write the right words.", "Hör dir Teil 2 an. Im Text sind sieben Fehler – sie sind unterstrichen. Schreib die richtigen Wörter in die Kästchen.");
+      txt = txt.replace(/@@(\d+)@@/g, (m,i)=>{ const e = marks[+i]; return `<u>${esc(e[0])}</u> ` + TYP("lis", "Part two: “"+e[0]+"” → ?", e[1][0], e[1].slice(1), ""); });
+      h += `<div class="text">${txt}</div>`;
+    } else {
+      h += task(2, "Listen to part two. There are seven mistakes in the text. Find the mistakes and correct them.", "Hör dir Teil 2 an. Im Text sind sieben Fehler. Schreib das falsche Wort und das richtige Wort auf.");
+      txt = txt.replace(/@@(\d+)@@/g, (m,i)=> esc(marks[+i][0]));
+      h += `<div class="text">${txt}</div>` + PAIRS("lis", "Part two: seven mistakes", marks);
+    }
+    h += `<button class="chip" type="button" data-a="lisread" id="lisread" hidden>📄 Notlösung: Interview 90 Sekunden lang lesen</button><div class="text" id="listxt" hidden>${LTXT.p1.concat(LTXT.p2).map(([w,t])=>`<b>${esc(w)}:</b> ${esc(t)}`).join("\n")}</div>`;
+  }
+  /* ===== Reading ===== */
+  if(PARTS.has("rea")){
+    const R = pick(READ);
+    h += `<div class="part"><span>📖 Reading · ${esc(R.titel)}</span>${P(pt.rea)}</div>
+      <div class="text">${R.text.map(esc).join("\n\n")}</div><p class="small"><b>Words:</b> ${esc(R.words)}</p>`;
+    h += task(1, "True or false? Tick the right box.", "Richtig oder falsch? Kreuze an.");
+    R.tf.forEach(([s,r],i)=>{ h += it(i+1, esc(s) + MC("rea", s, r?"true":"false", [r?"false":"true"])); });
+    if(NIV==="E"){ h += task(2, "Answer the questions. Write sentences.", "Beantworte die Fragen in ganzen Sätzen (je 2 P.).");
+      R.q.forEach(([q,g,sol],i)=>{ h += it(i+1, esc(q) + "<br>" + OPEN("rea", q, g, sol, {w:520, pts:2})); }); }
+  }
+  /* ===== Vocabulary: irregular verbs ===== */
+  if(PARTS.has("voc")){
+    const n = NIV==="G" ? 13 : 15;
+    h += `<div class="part"><span>🔤 Vocabulary · irregular verbs</span>${P(pt.voc)}</div>`;
+    h += task(1, NIV==="E" ? "Write the English verb forms." : "Complete the table.", NIV==="G" ? "Ergänze die Tabelle: simple past, past participle und – wo es fehlt – Deutsch." : NIV==="M" ? "Ergänze die Tabelle. Manchmal fehlt die Grundform, manchmal das deutsche Wort." : "Schreib alle drei englischen Formen. Nur das deutsche Wort ist gegeben.") +
+      `<p class="small">1 P. pro Zeile – nur wenn alles in der Zeile stimmt.</p><div class="tw"><table class="vtab"><thead><tr><th>infinitive</th><th>simple past</th><th>past participle</th><th>German</th></tr></thead><tbody>`;
+    take(IRR, n).forEach(([inf,sp,pp,de],i)=>{ let f;
+      if(NIV==="G") f = [{given:inf},{ans:sp},{ans:pp}, i%2===0 ? {given:de.join("; ")} : {ans:de, de:true}];
+      else if(NIV==="M") f = i%2===0 ? [{ans:[inf]},{ans:sp},{ans:pp},{given:de.join("; ")}] : [{given:inf},{ans:sp},{ans:pp},{ans:de, de:true}];
+      else f = [{ans:[inf]},{ans:sp},{ans:pp},{given:de.join("; ")}];
+      h += `<tr>${ROW("voc", inf+" – "+sp[0]+" – "+pp[0]+" – "+de[0], f, inf+" – "+sp[0]+" – "+pp[0]+" – "+de[0])}</tr>`; });
+    h += `</tbody></table></div>`;
+  }
+  /* ===== Grammar ===== */
+  if(PARTS.has("gram")){
+    h += `<div class="part"><span>🧩 Grammar</span>${P(pt.gram)}</div>`;
+    /* 1 if-clauses */
+    h += task(1, NIV==="G" ? "If-clauses type 1: choose the right verb forms." : "If-clauses type 1: complete the sentences.", NIV==="G" ? "Wähle die richtigen Verbformen." : "Setze die Verben in der richtigen Form ein (simple present oder will-future).") +
+      `<p class="small">Example: If Susan <b>falls</b> (fall) in love, she <b>will tell</b> (tell) her friend about it.</p>`;
+    take(IFS,6).forEach(([s,a,b],i)=>{
+      const slot = (x) => NIV==="G" ? SEL("if", s, x[0], [x[1]]) : TYP("if", s+" ("+x[2]+")", x[0], [apos(x[0]).replace("’","'")], "") + ` <span class="small">(${esc(x[2])})</span>`;
+      h += it(i+1, esc(s).replace("{A}", slot(a)).replace("{B}", slot(b))); });
+    /* 2 one / ones */
+    const D = pick(ONES);
+    h += task(2, "Complete the dialogue. Put in one or ones.", "Setze one oder ones ein.") + `<div class="text">`;
+    D.lines.forEach(([w,t])=>{ h += `<b>${esc(w)}:</b> ` + esc(t).replace(/\{(ones?)\}/g, (m,x)=> NIV==="G" ? SEL("one", t, x, [x==="one"?"ones":"one"]) : TYP("one", t, x, [], "s")) + "\n"; });
+    h += `</div>`;
+    /* 3 Ersatzformen */
+    h += task(3, NIV==="G" ? "Put the substitute forms in the simple past." : "Put in the right substitute forms. Use the simple past.", NIV==="G" ? "Setze die Ersatzformen in die Vergangenheit (simple past)." : "Ersetze das Modalverb durch die passende Ersatzform im simple past.") +
+      `<p class="small">Example: Last year Luise <b>was able to</b> (${NIV==="G"?"be able to":"can"}) do an exchange year in South Dakota.</p>`;
+    take(SUBST,8).forEach(([s,g,m,sol,alt],i)=>{ const hint = NIV==="G" ? g : m; const ans = sol.concat(NIV==="G" ? [] : (alt||[]));
+      h += it(i+1, esc(s).replace("___", TYP("mod", s+" ("+hint+")", sol[0], ans.slice(1), "w") + ` <span class="small">(${esc(hint)})</span>`)); });
+    /* 4 Interview */
+    const I = pick(INTERVIEW);
+    h += task(4, `${esc(I.titel)}. ${NIV==="G" ? "Choose the right form." : "Complete the interview."}`, NIV==="G" ? "Wähle die richtige Form." : "Vervollständige das Interview mit Ersatzformen (simple past) – auch in Fragen!") + `<p class="small">${esc(I.intro)}</p><div class="text">`;
+    I.lines.forEach(([w,t])=>{ h += `<b>${esc(w)}:</b> ` + esc(t).replace(/\{([^|}]+)\|([^|}]+)\|([^}]+)\}/g, (m,hint,sol,wrong)=> {
+      const alts = [sol, expand(sol)]; if(/^(Did|Were|Was)/.test(sol)) alts.push(sol.toLowerCase());
+      return NIV==="G" ? SEL("mod", t.replace(/\{([^|}]+)\|([^|}]+)\|[^}]+\}/g,"($1)"), sol, [wrong]) : TYP("mod", t.replace(/\{([^|}]+)\|([^|}]+)\|[^}]+\}/g,"($1)"), sol, alts, "w") + ` <span class="small">(${esc(hint)})</span>`; }) + "\n"; });
+    h += `</div>`;
+  }
+  /* ===== Writing ===== */
+  let W = null;
+  if(PARTS.has("wri")){
+    W = pick(WRITE);
+    const words = NIV==="G" ? 130 : NIV==="M" ? 150 : 170;
+    h += `<div class="part"><span>✍️ Writing · An article for the school magazine</span>${P(16)}</div>
+      <div class="task">Use the information to write an article about the student of the month: ${esc(W.name)}. Write about ${words} words.<small>Schreib mit den Stichpunkten einen Artikel über ${esc(W.name)} (ca. ${words} Wörter) – im simple past, mit Verbindungswörtern (first, then, after a few weeks, however, when, today …).${NIV==="E"?" Erfinde auch ein Zitat: “…,” ${W.he.toLowerCase()} said.":""}</small></div>
+      <table class="notes"><tbody>${W.notes.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table>
+      <textarea id="mail" style="min-height:320px">Our student of the month: ${esc(W.name)}\n\n${NIV==="G" ? W.frame.map(esc).join("\n\n") : esc(W.frame[0])+"\n\n"}</textarea>
+      <p class="small" id="wc">0 Wörter</p>`;
+  }
+  const maxAuto = Q.reduce((a,x)=>a+x.pts,0);
+  V.innerHTML = `<section class="panel"><div class="row" style="justify-content:space-between"><h2>📝 Mock exam · Niveau ${NIV}</h2><span class="timer" id="clock">⏱ 0 min</span><button class="chip" data-a="home">Abbrechen</button></div>
+    <p class="sub">${maxAuto + (W?16:0)} Punkte · ohne Buch und Heft · nimm dir Zeit wie in der Klassenarbeit · Gelb = fast richtig (ein Tippfehler) – gibt noch keinen Punkt.</p>${h}
+    <div class="row" style="margin-top:18px"><button class="btn gold" data-a="submit">Abgeben und auswerten</button></div></section>`;
+  if(W){ const ta = $("#mail"), wc = $("#wc"); const cnt = () => { const n = (ta.value.match(/[A-Za-z’']+/g)||[]).length; wc.textContent = n + " Wörter"; }; ta.oninput = cnt; cnt(); }
+  T0 = Date.now(); clearInterval(TIMER); TIMER = setInterval(()=>{ const c = $("#clock"); if(!c) return clearInterval(TIMER); c.textContent = "⏱ " + Math.floor((Date.now()-T0)/60000) + " min"; }, 15000);
+  /* Gibt es die MP3? Sonst Vorlesestimme */
+  if(LTXT) for(const k of [1,2]){ const src = `audio/ka2-${LTXT.id}-${k}.mp3`; if(AUDIO_OK[src]===undefined) fetch(src, {method:"HEAD"}).then(r=>{ AUDIO_OK[src] = r.ok; }).catch(()=>{ AUDIO_OK[src] = false; }); }
+  const plays = {1:0, 2:0};
+  V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
+    if(b.dataset.a==="play"){ const k = +b.dataset.k, au = $("#au"+k), src = `audio/ka2-${LTXT.id}-${k}.mp3`; if(plays[k]>=2 || SPEAKING || (au && !au.paused)) return;
+      const count = () => { plays[k]++; $("#plays"+k).textContent = plays[k]+"/2"; };
+      const done = () => { b.textContent = k===2 ? "▶ Listen to part two" : "▶ Listen"; b.disabled = plays[k]>=2; };
+      const fail = () => { done(); b.disabled = false; $("#lishelp"+k).hidden = false; $("#lisread").hidden = false; };
+      b.disabled = true; b.textContent = "🔊 …";
+      if(AUDIO_OK[src]===false){ speakDialog(k===1 ? LTXT.p1 : LTXT.p2, count, ok => { if(ok) done(); else fail(); }); return; }
+      au.currentTime = 0; au.onended = done; au.onerror = () => { AUDIO_OK[src] = false; speakDialog(k===1 ? LTXT.p1 : LTXT.p2, count, ok => { if(ok) done(); else fail(); }); };
+      let counted = false; au.onplaying = () => { if(!counted){ counted = true; count(); } };
+      const pr = au.play(); if(pr && pr.catch) pr.catch(() => { if(AUDIO_OK[src]!==false) fail(); });
+      return; }
+    if(b.dataset.a==="lisread"){ if(!confirm("Notlösung: Das Interview lesen statt hören? Das ist leichter als in der Klassenarbeit.")) return;
+      $("#listxt").hidden = false; b.remove(); setTimeout(()=>{ const t = $("#listxt"); if(t) t.hidden = true; }, 90000); return; }
+    if(b.dataset.a==="home"){ if(confirm("Mock exam wirklich abbrechen?")){ stopSpeak(); document.querySelectorAll("audio").forEach(a=>a.pause()); clearInterval(TIMER); home(); } return; }
+    if(b.dataset.a==="submit"){ const empty = Q.filter(x=>!answerOf(x)).length; if(empty && !confirm(`${empty} Aufgabe(n) sind noch leer. Trotzdem abgeben?`)) return; clearInterval(TIMER); result(W); } };
+}
+
+/* Vorlesen (Notlösung, solange keine MP3 da ist): Satz für Satz, zwei Stimmen wenn vorhanden */
+const TTS = "speechSynthesis" in window && window.SpeechSynthesisUtterance;
+let VOICES = [];
+function loadVoices(){ try{ const all = speechSynthesis.getVoices().filter(v=>v.lang && /^en/i.test(v.lang.replace("_","-")));
+  const sc = v => (/en[-_]US/i.test(v.lang)?50:0) + (/premium|enhanced|natural|neural/i.test(v.name)?100:0) + (/samantha|alex|aaron|nicky|ava|evan|google|allison|tom|susan/i.test(v.name)?20:0)
+    - (/compact|eloquence|novelty|whisper|bad news|bells|boing|jester|organ|zarvox|trinoids|albert|fred|junior|ralph|grandma|grandpa|rocko|shelley|flo|reed|sandy|eddy|superstar|cellos|bubbles|wobble|good news|hysterical|pipe/i.test(v.name)?200:0);
+  VOICES = all.sort((x,y)=>sc(y)-sc(x)).filter((v,i,arr)=>sc(v)>-100 || arr.length<3); }catch(e){ VOICES = []; } }
+if(TTS){ loadVoices(); try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){} }
+let SPEAKING = false;
+window.__utt = [];
+function speakDialog(lines, onStart, onDone){
+  if(!TTS){ onDone && onDone(false); return; }
+  loadVoices();
+  try{ if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); }catch(e){}
+  const who = [...new Set(lines.map(l=>l[0]))]; let i = 0, started = false; SPEAKING = true; window.__utt = [];
+  const watchdog = setTimeout(() => { if(!started){ SPEAKING = false; try{ speechSynthesis.cancel(); }catch(e){} onDone && onDone(false); } }, 4000);
+  const next = () => { if(!SPEAKING) return; if(i>=lines.length){ SPEAKING = false; clearTimeout(watchdog); onDone && onDone(started); return; }
+    const [w,t] = lines[i++], k = who.indexOf(w), u = new SpeechSynthesisUtterance(t); window.__utt.push(u);
+    const v = VOICES.length ? VOICES[Math.min(k, VOICES.length-1)] : null;
+    if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+    u.rate = .9; u.pitch = (VOICES.length>1) ? 1 : (k ? 1.3 : .85);
+    let done = false; const go = () => { if(done) return; done = true; clearTimeout(guard); setTimeout(next, 400); };
+    u.onstart = () => { if(!started){ started = true; clearTimeout(watchdog); onStart && onStart(); } };
+    u.onend = go; u.onerror = go;
+    const guard = setTimeout(go, 2500 + t.length*120);
+    speechSynthesis.speak(u); try{ speechSynthesis.resume(); }catch(e){} };
+  next();
+}
+function stopSpeak(){ SPEAKING = false; try{ speechSynthesis.cancel(); }catch(e){} }
+
+const val = id => ($("#"+id)||{}).value || "";
+const answerOf = x => x.kind==="mc" ? (document.querySelector(`input[name=q${x.n}]:checked`)||{}).value || ""
+  : x.kind==="row" ? x.fields.map((f,i)=> f.given!=null ? "" : val(`q${x.n}_${i}`)).join("").trim()
+  : x.kind==="pairs" ? x.err.map((e,i)=>val(`q${x.n}_w${i}`)+val(`q${x.n}_r${i}`)).join("").trim()
+  : val("q"+x.n);
+const hasKw = (txt, alts) => { const t = " " + norm(txt) + " "; return alts.some(k => t.includes(" " + norm(k)) || t.includes(norm(k))); };
+/* deutsches Wort: passt, wenn es einer der Bedeutungen entspricht (ohne „sich“, Klammern) */
+const gradeDe = (inp, list) => { const clean = s => norm(s).replace(/^sich /,"").replace(/^(etw|jmdn) /,""); const x = clean(inp); if(!x) return 0;
+  const parts = list.flatMap(d=>d.split(/[;,/]| oder /)).map(clean).filter(Boolean); if(parts.includes(x)) return 2; if(parts.some(p=>p.length>=5 && lev(p,x)<=1)) return 1;
+  return x.split(/[,;/]| und /).map(s=>s.trim()).some(y=>parts.includes(y)) ? 2 : 0; };
+
+/* ---------- Auswertung ---------- */
+function result(W){
+  stopSpeak(); document.querySelectorAll("audio").forEach(a=>a.pause());
+  let tot = 0, max = 0; const per = {}, errs = [];
+  const mark = (el, cls) => { if(!el) return; el.disabled = true; el.classList.add(cls); };
+  for(const x of Q){ const mine = answerOf(x).trim(); let got = 0, half = false;
+    if(x.kind==="typ"){ const g = grade(mine, x.ans); got = g===2 ? x.pts : 0; half = g===1; mark($("#q"+x.n), got?"ok":half?"half":"bad"); if(!got) $("#q"+x.n).insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); }
+    else if(x.kind==="open"){ const hit = x.groups.filter(g=>hasKw(mine, g)).length; got = x.all ? (hit===x.groups.length ? x.pts : 0) : Math.min(x.pts, Math.round(hit/x.groups.length*x.pts)); half = got>0 && got<x.pts;
+      mark($("#q"+x.n), got===x.pts?"ok":got?"half":"bad"); if(got!==x.pts) $("#q"+x.n).insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); }
+    else if(x.kind==="row"){ let all = true, near = false;
+      x.fields.forEach((f,i)=>{ if(f.given!=null) return; const el = $(`#q${x.n}_${i}`), v = el.value; const g = f.de ? gradeDe(v, f.ans) : grade(v, f.ans);
+        if(g!==2) all = false; if(g===1) near = true; mark(el, g===2?"ok":g===1?"half":"bad"); if(g!==2) el.insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(f.ans[0])}</span>`); });
+      got = all ? 1 : 0; half = !all && near; }
+    else if(x.kind==="pairs"){ const used = new Set();
+      x.err.forEach((e,i)=>{ const w = $(`#q${x.n}_w${i}`), r = $(`#q${x.n}_r${i}`); if(!w.value.trim() && !r.value.trim()){ mark(w,"bad"); mark(r,"bad"); return; }
+        const j = x.err.findIndex((f,k)=> !used.has(k) && grade(w.value, [f[0]])===2);
+        if(j>=0){ used.add(j); const ok = grade(r.value, x.err[j][1])===2; if(ok) got++; mark(w,"ok"); mark(r, ok?"ok":"bad"); if(!ok) r.insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.err[j][1][0])}</span>`); }
+        else { mark(w,"bad"); mark(r,"bad"); } });
+      half = got>0 && got<x.pts; const miss = x.err.filter((e,k)=>!used.has(k)); if(miss.length) $(`#q${x.n}_r${x.err.length-1}`).closest(".pair").insertAdjacentHTML("afterend", `<p class="sol">Nicht gefunden: ${miss.map(e=>esc(e[0]+" → "+e[1][0])).join(" · ")}</p>`); }
+    else { got = norm(mine)===norm(x.sol) ? x.pts : 0;
+      if(x.kind==="mc") document.querySelectorAll(`input[name=q${x.n}]`).forEach(i=>{ i.disabled = true; const l = i.closest("label"); if(norm(i.value)===norm(x.sol)) l.classList.add("ok"); else if(i.checked) l.classList.add("bad"); });
+      else { mark($("#q"+x.n), got?"ok":"bad"); if(!got) $("#q"+x.n).insertAdjacentHTML("afterend", `<span class="sol">✓ ${esc(x.sol)}</span>`); } }
+    tot += got; max += x.pts; const p = per[x.topic] || (per[x.topic] = {got:0, max:0}); p.got += got; p.max += x.pts;
+    if(got!==x.pts) errs.push({x, mine, got, half});
+  }
+  const full = PARTS.size===5, TN = {lis:"Listening", rea:"Reading", voc:"Irregular verbs", if:"If-clauses type 1", one:"one / ones", mod:"Modals & substitutes", wri:"Writing"};
+  const linkFor = k => { const t = TOPICS.find(t=>t.id===k); return t && t.links.length ? t.links.map(l=>`<a href="${L[l][1]}">${esc(L[l][0])}</a>`).join(" · ") : ""; };
+  const show = (wpts) => {
+    const all = tot + wpts, mx = max + (W ? 16 : 0), pct = Math.round(all/mx*100), [, note, txt] = noteOf(pct);
+    const per2 = Object.assign({}, per); if(W) per2.wri = {got:wpts, max:16};
+    const tops = store.get(ID+"-topics", {}); for(const k in per2) tops[k] = Math.round(per2[k].got/per2[k].max*100); store.set(ID+"-topics", tops);
+    if(full){ const old = store.get(ID+"-best", null); if(!old || pct>old.pct) store.set(ID+"-best", {pct, note, pts:all, niv:NIV});
+      try{ const key = "lw-"+ID+"-v1", r = store.get(key, {lv:{}, name:"", done:false, seen:{}}); const lv = r.lv.mock || (r.lv.mock = {best:0, runs:0, it:{}}); lv.runs = (lv.runs||0)+1; lv.best = Math.max(lv.best||0, all); if(all>=mx) lv.pf = true; store.set(key, r);
+        store.set("lw-meta-"+ID, {max:mx, titel:"Mock exam KA 2 ("+NIV+")", ids:["mock"], maxima:[mx]}); }catch(e){} }
+    const box = $("#resbox"); box.innerHTML = `<h2>${full?"📝 Mock exam":"🧪 Übungstest"} – dein Ergebnis (Niveau ${NIV})</h2>
+      <div class="ring">${pct} %<small>${all} / ${mx} P.</small></div><div class="note">Vorläufige Note: ${note} · ${txt}</div>
+      <div class="bk">${Object.keys(per2).map(k=>{ const q = Math.round(per2[k].got/per2[k].max*100); return `<div><b>${esc(TN[k])}</b> · ${per2[k].got}/${per2[k].max}<div class="bar"><i style="width:${q}%"></i></div>${q<80&&linkFor(k)?`<span class="small">Üben:</span> ${linkFor(k)}`:q>=80?`<span class="small">👍 gut!</span>`:""}</div>`; }).join("")}</div>
+      <p class="small">Notenschlüssel: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · darunter 6. Offene Antworten und das Writing bewertet der Computer nur ungefähr – die echte Note legt deine Lehrkraft fest. ${full?"":"Nur einzelne Teile – zählt nicht für den Bestwert."}</p>
+      ${errs.length?`<h3>Das solltest du noch üben (${errs.length})</h3><table class="err"><tbody>${errs.map(e=>`<tr><td>${esc(TN[e.x.topic])}</td><td>${esc(e.x.q)}</td><td>Du: ${esc(e.mine||"–")}${e.half?" 🟡":""}${e.got?` (${e.got}/${e.x.pts} P.)`:""}</td><td><b>${esc(e.x.sol)}</b></td></tr>`).join("")}</tbody></table>`:"<p>Fehlerfrei – 🌟 Wow!</p>"}
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" data-a="again">Neuer Mock exam</button><button class="btn alt" data-a="home">Übersicht</button></div>`;
+    box.hidden = false; window.scrollTo(0,0);
+  };
+  const sec = V.querySelector("section"); sec.querySelector("[data-a=submit]").remove();
+  sec.insertAdjacentHTML("beforebegin", `<section class="panel res" id="resbox" hidden></section>`);
+  if(W){
+    const txt = ($("#mail")||{}).value || "", words = (txt.match(/[A-Za-z’']+/g)||[]).length, target = NIV==="G" ? 130 : NIV==="M" ? 150 : 170;
+    $("#mail").disabled = true;
+    const content = W.notes.map(([a,b])=> a + ": " + b).concat([NIV==="E" ? "Ein Zitat mit Anführungszeichen (“…,” "+W.he.toLowerCase()+" said.)" : "Überschrift + Einleitung (Wer ist es?)"]);
+    const lang = [["Verben im simple past (was, moved, started, met …)"],["Verbindungswörter (first, then, after a few weeks, however, when, today …)"],["Rechtschreibung, Großschreibung, Satzzeichen"],[`Absätze und Länge (Ziel ca. ${target} Wörter – du hast ${words})`]];
+    sec.insertAdjacentHTML("beforebegin", `<section class="panel" id="wri"><h2>✍️ Writing: rate your article</h2><p class="sub">Lies deinen Artikel noch einmal. Hake ehrlich ab – so wie die Lehrkraft in der Klassenarbeit. Danach: „Ergebnis anzeigen“.</p>
+      <div class="check"><b>Inhalt (je 1 P.) – hast du jeden Stichpunkt verwendet?</b>${content.map((t,i)=>`<label><input type="checkbox" data-w="c${i}"> ${esc(t)}</label>`).join("")}</div>
+      <div class="check" style="margin-top:8px"><b>Sprache (je 0–2 P.)</b>${lang.map((t,i)=>`<label style="align-items:center">${esc(t[0])}: <select class="t" data-w="l${i}"><option value="2">fast keine Fehler / passt</option><option value="1" selected>einige Fehler</option><option value="0">viele Fehler / fehlt</option></select></label>`).join("")}</div>
+      <div class="row" style="margin-top:10px"><button class="btn gold" data-a="wdone">Ergebnis anzeigen</button></div></section>`);
+    window.scrollTo(0,0);
+  } else show(0);
+  V.onclick = e => { const a = e.target.closest("[data-a]"); if(!a) return;
+    if(a.dataset.a==="wdone"){ const w = document.querySelectorAll("#wri [data-w^=c]:checked").length + [...document.querySelectorAll("#wri select")].reduce((s,x)=>s+ +x.value,0);
+      $("#wri").querySelectorAll("input,select,button").forEach(x=>x.disabled = true); show(Math.min(16,w)); }
+    if(a.dataset.a==="again"){ exam(); window.scrollTo(0,0); } if(a.dataset.a==="home") home(); };
+}
+
+home();
+
+</script>
+</body>
+</html>

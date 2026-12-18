@@ -290,6 +290,9 @@ export function build(A){
   // Lernpfad (nur sichtbar, wenn per 🔑 freigegeben): das Luftschiff am Hafen links vorne
   S.lesson = {col:0x8AE0FF, ort:"Sky Trail · Airship Dock", top:[DK.x-14, DK.y+21, DK.z+5], base:DK.y, lift:2, cam:{pos:[DK.x+16, DK.y+30, DK.z+80], look:[DK.x-10, DK.y+14, DK.z+5]}};
 
+  // Exam Prep (KA-Vorbereitung): die Floating Gardens rechts vorne
+  S.exam = {col:0xFFC24A, ort:"Floating Gardens · Exam Prep", top:[GD.x, GD.y+12, GD.z], base:GD.y+1, lift:2, cam:{pos:[GD.x+14, GD.y+28, GD.z+70], look:[GD.x, GD.y+6, GD.z]}};
+
   // ---------- Wasserfälle: Quelle auf der Insel, Bach zum Rand, Fall an der Felswand entlang, unten Gischt ----------
   const MIST = [];
   const fall = (cx,cz,yt,an,w,len) => { const dx=Math.cos(an), dz=Math.sin(an); let px=cx+.5, pz=cz+.5, d=0;

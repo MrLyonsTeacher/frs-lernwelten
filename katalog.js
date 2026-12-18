@@ -143,7 +143,8 @@ const FRS = {
         { id:"cal8", kat:"country", titel:"California Dreams", untertitel:"Gold Rush & the West", pfad:"englisch/klasse8/california-dreams.html", icon:"🌴", max:35 },
         { id:"south8", kat:"country", titel:"Southern Life", untertitel:"Food, music & civil rights", pfad:"englisch/klasse8/southern-life.html", icon:"🎷", max:38 },
         { id:"pf8n2", kat:"lesson", titel:"Revision path: Unit 2", untertitel:"High school, modals, if I, one/ones · book p. 32–41", pfad:"englisch/klasse8/lernpfad-revision-unit2.html", icon:"🔁", max:175 },
-        { id:"xmas8", kat:"lesson", titel:"Christmas Quiz", untertitel:"Kahoot-style team quiz · 15 questions", pfad:"englisch/klasse8/christmas-quiz.html", icon:"🎅", max:15 }
+        { id:"xmas8", kat:"lesson", titel:"Christmas Quiz", untertitel:"Kahoot-style team quiz · 15 questions", pfad:"englisch/klasse8/christmas-quiz.html", icon:"🎅", max:15 },
+        { id:"ka8u2", kat:"exam", titel:"Class test 2: Unit 2", untertitel:"Checklist · games · mock exam", pfad:"englisch/klasse8/ka2-mock-exam.html", icon:"🏆", max:91 }
       ] },
       { k:9,  id:"e9",  themen:[
         { id:"mod9", kat:"grammar", titel:"Respect the Rock", untertitel:"Modals in the past & future · substitutes", pfad:"englisch/klasse9/modals-past.html", icon:"🪨", max:43 },
