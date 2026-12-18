@@ -100,6 +100,10 @@ const noteOf = p => NOTEN.find(n=>p>=n[0]);
 /* Antwortpositionen: die richtige Antwort steht nie 4-mal hintereinander an derselben Stelle */
 let lastPos = [];
 function arrange(opts, correct){
+  /* Richtig/falsch: immer wrong links, right rechts */
+  const low = opts.map(o=>String(o).toLowerCase());
+  if(opts.length===2 && low.includes("right") && low.includes("wrong")) return low[0]==="wrong" ? opts.slice() : [opts[1], opts[0]];
+  if(opts.length===2 && low.includes("true") && low.includes("false")) return low[0]==="false" ? opts.slice() : [opts[1], opts[0]];
   for(let t=0;t<40;t++){ const o = shuffle(opts), pos = o.indexOf(correct);
     if(!(lastPos.length>=3 && lastPos.slice(-3).every(p=>p===pos))){ lastPos.push(pos); return o; } }
   const o = shuffle(opts); lastPos.push(o.indexOf(correct)); return o;
