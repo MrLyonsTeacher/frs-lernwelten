@@ -425,7 +425,10 @@ function exam(){
   if(LTXT) for(const k of [1,2]){ const src = `audio/ka2-${LTXT.id}-${k}.mp3`; if(AUDIO_OK[src]===undefined) fetch(src, {method:"HEAD"}).then(r=>{ AUDIO_OK[src] = r.ok; }).catch(()=>{ AUDIO_OK[src] = false; }); }
   const plays = {1:0, 2:0};
   V.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return;
-    if(b.dataset.a==="play"){ const k = +b.dataset.k, au = $("#au"+k), src = `audio/ka2-${LTXT.id}-${k}.mp3`; if(plays[k]>=2 || SPEAKING || (au && !au.paused)) return;
+    if(b.dataset.a==="play"){ const k = +b.dataset.k, au = $("#au"+k), src = `audio/ka2-${LTXT.id}-${k}.mp3`; if(plays[k]>=2 || (au && !au.paused)) return;
+      /* immer nur ein Listening gleichzeitig: laufendes anderes Audio (oder Vorlesestimme) anhalten */
+      stopSpeak(); [1,2].filter(j=>j!==k).forEach(j=>{ const o = $("#au"+j); if(o && !o.paused){ o.pause(); o.currentTime = 0; }
+        const ob = V.querySelector(`[data-a=play][data-k="${j}"]`); if(ob){ ob.textContent = j===2 ? "▶ Listen to part two" : "▶ Listen"; ob.disabled = plays[j]>=2; } });
       const count = () => { plays[k]++; $("#plays"+k).textContent = plays[k]+"/2"; };
       const done = () => { b.textContent = k===2 ? "▶ Listen to part two" : "▶ Listen"; b.disabled = plays[k]>=2; };
       const fail = () => { done(); b.disabled = false; $("#lishelp"+k).hidden = false; $("#lisread").hidden = false; };
