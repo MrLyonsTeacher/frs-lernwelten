@@ -330,7 +330,7 @@ function exam(){
   if(PARTS.has("lis")){
     LTXT = pick(LISTEN);
     h += `<div class="part"><span>🎧 Listening · ${esc(LTXT.titel)}</span>${P(pt.lis)}</div>`;
-    const player = (k) => `<audio id="au${k}" preload="auto" src="audio/ka2-${LTXT.id}-${k}.mp3"></audio>
+    const player = (k) => `<audio id="au${k}" preload="auto" src="audio/ka2-${LTXT.id}-${k}.mp3?v=1"></audio>
       <div class="listen"><button class="btn" type="button" data-a="play" data-k="${k}">▶ Listen${k===2?" to part two":""}</button><span class="small">Kopfhörer! Du darfst ${k===1?"das Interview":"Teil 2"} <b>zweimal</b> anhören – wie in der Klassenarbeit. <span id="plays${k}">0/2</span></span></div>
       <p class="small" id="lishelp${k}" hidden>🔇 Kein Ton? Lautstärke hochdrehen, Kopfhörer prüfen und noch einmal tippen.</p>`;
     h += player(1) + task(1, "Listen to the interview. Right or wrong?", "Hör dir das Interview an. Richtig oder falsch?");
