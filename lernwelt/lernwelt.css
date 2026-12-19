@@ -545,3 +545,8 @@ body:not(.de-on) .de{display:none!important}
 .tb-help{margin-top:.6rem}.tb-help .btn{animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
 .tb-f{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
+/* Lernpfad: Schülercode für die Server-Sicherung (sync.js) */
+.pf-sync{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;margin:.6rem 0;font-size:1rem}
+.pf-sync label{flex:1 1 100%}.pf-sync label small{display:block;font-weight:400;opacity:.85}
+.pf-sync input{font:inherit;font-size:1.2rem;letter-spacing:.08em;padding:.45rem .7rem;border-radius:12px;border:2px solid currentColor;background:rgba(255,255,255,.9);color:#111;width:11em;text-transform:uppercase}
+.pf-sync #syncState{flex:1}.pf-sync small.de{opacity:.8}

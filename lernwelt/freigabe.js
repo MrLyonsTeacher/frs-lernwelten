@@ -39,7 +39,7 @@
      Niveau geht zurück auf M, ♀/♂ auf Standard. Bleibt: nur die Freigabe (Sperren). */
   function wipe(){
     try{ for(const k of Object.keys(localStorage)){
-      if(/^lw-/.test(k) || /^insel-.*-name$/.test(k) || /^frs-day-k/.test(k) || /^vt8-/.test(k) || k==="frs-niveau" || k==="frs-gender" || k==="frs-tab") localStorage.removeItem(k);
+      if(/^lw-/.test(k) || /^insel-.*-name$/.test(k) || /^frs-day-k/.test(k) || /^vt8-/.test(k) || k==="frs-niveau" || k==="frs-gender" || k==="frs-tab" || k==="frs-sync-code") localStorage.removeItem(k);
     } }catch(e){}
   }
   /* Automatischer Reset: der Code der Lehrkraft kann „nach r Minuten zurücksetzen“ enthalten. Geprüft beim Laden jeder Seite,

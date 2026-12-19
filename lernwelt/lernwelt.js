@@ -162,7 +162,8 @@ function clearNames(){ try{ for(const k of Object.keys(localStorage)){
   if(/^insel-.*-name$/.test(k)) localStorage.removeItem(k);
   else if(/^lw-.*-v1$/.test(k)){ try{ const r = JSON.parse(localStorage.getItem(k)); if(r && r.name){ r.name = ""; localStorage.setItem(k, JSON.stringify(r)); } }catch(e){} }
 } }catch(e){} }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(reset){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  if(W && W.pfad && window.FRS_SYNC) try{ FRS_SYNC.push(W, KEY, S, { done:pfadCur(), total:pfadSteps().length, pts:total(), max:MAX }, reset); }catch(e){} }   // Lernpfade: Stand auf dem Server sichern (sync.js)
 
 /* ---------- Effekte ---------- */
 function pop(el, text){
@@ -1029,6 +1030,7 @@ function pfadHome(){
   <div class="panel pf-top">${deBtn()}<div class="pf-clock"><b>⏱ ${el}</b><small>/ ${sum} min</small></div>
     <div class="pf-msg">${msg}</div>
     <div class="pf-prog"><div class="meter"><i style="width:${Math.round(Math.min(cur,st.length)/Math.max(1,st.length)*100)}%"></i></div><small>${Math.min(cur,st.length)} / ${st.length} ${en?"steps":"Schritte"}</small></div></div>
+  ${window.FRS_SYNC ? FRS_SYNC.box() : ""}
   <ol class="pf">${W.pfad.map((s,i)=>{ const my = st.map((x,j)=>[x,j]).filter(([x])=>x.st===i), done = my.length && my.every(([x])=>x.done), now = i===curSt, lock = i>curSt;
     return `<li class="pf-st${done?" done":""}${now?" now":""}${lock?" lock":""}"><span class="pf-n" aria-hidden="true">${done?"✓":i+1}</span>
       <div class="pf-b"><h3 class="disp">${s.icon||""} ${esc(s.titel)}</h3><p class="pf-sub">${s.de?`<span class="de">${esc(s.de)} · </span>`:""}<span class="pf-min">⏱ ${s.min} min${i?` · ${en?"from minute":"ab Minute"} ${cum[i]}`:""}</span></p>
@@ -1107,6 +1109,7 @@ const LW = {
     W = world; T = Object.assign({}, TXT[W.sprache||"de"], W.punkteName?{pts:W.punkteName}:{}, W.pfad?{map:W.sprache==="en"?"Lesson path":"Lernpfad", toMap:W.sprache==="en"?"Lesson path":"Lernpfad"}:{}); KEY = "lw-"+W.id+"-v1"; APP = document.getElementById("app");
     MAX = W.levels.reduce((a,l)=>a+maxOf(l),0);
     load();
+    if(W.pfad && window.FRS_SYNC) FRS_SYNC.pull(W, KEY, pfadCur(), ()=>{ load(); render(); });
     try{ localStorage.setItem("lw-meta-"+W.id+(W.niveau&&W.niveau!=="M"?"-"+W.niveau:""), JSON.stringify({max:MAX, titel:W.titel, ids:W.levels.map(l=>l.id), maxima:W.levels.map(maxOf)})); }catch(e){}
     RANKED = !!(RK() && window.UH && UH.rank); if(RANKED){ RANK_I = UH.rank(RK(), todayN()).i; UH.bindPrefs(); }
     document.addEventListener("click", e=>{
@@ -1125,7 +1128,7 @@ const LW = {
       const g = e.target.closest("[data-go]");
       if(g){ const to=g.dataset.go; if(location.hash.slice(1)===to) render(); else location.hash=to; return; }
       if(e.target.closest("[data-again]")){ render(); window.scrollTo(0,0); return; }
-      if(e.target.closest("#lwReset, .pill-reset") && confirm(T.resetQ)){ S={lv:{},name:"",done:false,seen:{}}; save(); if(window.FREI && FREI.wipe){ FREI.wipe(); FREI.closeTab(); } else { clearNames(); render(); } }
+      if(e.target.closest("#lwReset, .pill-reset") && confirm(T.resetQ)){ S={lv:{},name:"",done:false,seen:{}}; save(true); if(window.FREI && FREI.wipe){ FREI.wipe(); FREI.closeTab(); } else { clearNames(); render(); } }
     });
     document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.querySelectorAll(".tr-pop:not([hidden])").forEach(p=>{ p.hidden=true; }); });
     window.addEventListener("hashchange", ()=>{ hearStop(); render(); window.scrollTo(0,0); });

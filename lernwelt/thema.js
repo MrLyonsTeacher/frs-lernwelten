@@ -16,7 +16,10 @@
   window.TH = {
     start(c){
       // Freigabe: ist der Bereich von der Lehrkraft gesperrt, erscheint nur ein Hinweis (Datei freigabe.js liegt neben thema.js)
-      const go = () => { if(window.FREI && (FREI.locked(c.k, c.kat) || (c.id && FREI.lockedThema(c.k, c.id)))) return TH.gesperrt(c); TH.los(c); };
+      const base = (document.currentScript && document.currentScript.src || "").replace(/thema\.js.*$/, "");
+      const los = () => { if(!c.pfad || window.FRS_SYNC) return TH.los(c);   // Lernpfade: Server-Sicherung (sync.js) dazuladen
+        const sy = document.createElement("script"); sy.src = base ? base + "sync.js" : "../../lernwelt/sync.js"; sy.onload = sy.onerror = () => TH.los(c); document.head.appendChild(sy); };
+      const go = () => { if(window.FREI && (FREI.locked(c.k, c.kat) || (c.id && FREI.lockedThema(c.k, c.id)))) return TH.gesperrt(c); los(); };
       if(window.FREI) return go();
       const sc = document.createElement("script"); sc.src = (document.currentScript && document.currentScript.src || "").replace(/thema\.js.*$/, "freigabe.js") || "../../lernwelt/freigabe.js";
       sc.onload = go; sc.onerror = () => TH.los(c); document.head.appendChild(sc);
