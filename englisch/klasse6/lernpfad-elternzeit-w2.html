@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Week 2: The pantomime audition & mediation – Lesson path</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../lernwelt/lernwelt.css">
+<link rel="stylesheet" href="../../lernwelt/themes.css">
+</head>
+<body>
+<main class="lw" id="app"></main>
+<script src="../../qrcode.js"></script>
+<script src="../../ergebnis.js"></script>
+<script src="../../lernwelt/lernwelt.js"></script>
+<script src="../../lernwelt/thema.js"></script>
+<script>
+/* Elternzeit-Lernpfad Klasse 6a · Woche 2 (01.–05.03.2027) · Orange Line 2 · Unit 2 „Stars!“
+   Reading corner „The pantomime audition“ (S. 38–39) in kurzer Form + Mediation „What’s on TV?“ (S. 40) + zweite Mediation im KA-Format.
+   Seán will beides drin haben, weil die KA 3 (Fr 12.03., in der Elternzeit) es prüft. Vokabeln der Woche: S. 202–203 (Reading & Film corner).
+   Englischtage: Mi 03.03. 2. Std. (45 Min.), Mi 8. Std. (45 Min.), Fr 05.03. 1.–2. Std. (90 Min.). */
+TH.start({
+  k:6, kat:"lesson", id:"pf6e2", icon:"🧭", kartenSymbol:"🌊",
+  bild:"../welten/k6-grammar.jpg",
+  titel:"Week 2: The pantomime audition & mediation", untertitel:"Unit 2 · Reading corner & Mediation · book p. 38–40",
+  text:"This week you read a story about Jay and Dave and you practise mediation for the class test. You need your book, your exercise book and a pen.",
+
+  pfad:[
+    { titel:"Day 1 · Start", de:"Tag 1 (Mi, 2. Std.) · Los geht’s", icon:"🚩", min:3, steps:["l:start"] },
+    { titel:"Day 1 · Read the story", de:"Tag 1 · Geschichte lesen · S. 38–39", icon:"🎭", min:15, steps:["c:read","l:read"] },
+    { titel:"Day 1 · What happens?", de:"Tag 1 · Textverständnis", icon:"🔎", min:20, steps:["l:tf","l:order"] },
+    { titel:"Day 1 · Finished", de:"Tag 1 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end1"] },
+
+    { titel:"Day 2 · Finish the sentences", de:"Tag 2 (Mi, 8. Std.) · S. 38 Ex. 3", icon:"✍️", min:15, steps:["l:start2","l:finish"] },
+    { titel:"Day 2 · Words of the week", de:"Tag 2 · Vokabeln der Woche · S. 202–203", icon:"📒", min:22, steps:["l:vokwoche","l:vmem"] },
+    { titel:"Day 2 · Finished", de:"Tag 2 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end2"] },
+
+    { titel:"Day 3 · How does mediation work?", de:"Tag 3 (Fr, Doppelstunde) · Sprachmittlung", icon:"🔁", min:12, steps:["l:start3","c:med","l:medrules"] },
+    { titel:"Day 3 · What’s on TV?", de:"Tag 3 · Mediation S. 40", icon:"📺", min:25, steps:["l:tvq","l:med1"] },
+    { titel:"Day 3 · Mediation training", de:"Tag 3 · Zweite Mediation im KA-Format", icon:"🎟️", min:25, steps:["l:med2"] },
+    { titel:"Day 3 · Fit for the class test", de:"Tag 3 · Fit für die KA", icon:"🏆", min:23, steps:["l:final","l:end3"] }
+  ],
+  pfadBonus:["l:vrush","l:ppmix"],
+  pfadLinks:[ { icon:"⭐", titel:"Orange Line 2 · Unit 2", untertitel:"Stars: jobs, household, health", href:"words-ol2-unit2.html" },
+              { icon:"💎", titel:"Treasure Collectors", untertitel:"Present perfect", href:"treasure-collectors.html" },
+              { icon:"⭐", titel:"Vocab Trainer: Unit 2", untertitel:"Stars! · Mock Test", href:"vokabeltrainer.html?u=2" } ],
+
+  lehrer:`<p><b>Worum geht es?</b> Lernpfad für die <b>Elternzeit von Herrn Lyons, Woche 2 (01.–05.03.2027)</b> in Englisch Klasse 6a (Orange Line 2, Unit 2 „Stars!“). Die Schüler lesen den Reading corner <b>„The pantomime audition“</b> (Buch S. 38–39) und üben <b>Sprachmittlung</b> (S. 40 „What’s on TV?“ und eine zweite Aufgabe im KA-Format). Beides kommt in der <b>KA 3 am Fr 12.03.</b> vor.</p>
+    <p><b>Was die Vertretung tun muss:</b></p>
+    <ol><li>Zu Beginn: alle öffnen auf dem iPad <b>Water World → Lesson path → Week 2</b>. Falls der Lernpfad nicht sichtbar ist: den <b>Freigabe-QR</b> zeigen.</li>
+    <li>Darauf achten, dass alle <b>Buch, Heft und Stift</b> dabeihaben. Ton nur mit Kopfhörern.</li>
+    <li>Die Schüler arbeiten leise und allein. Wer fertig ist, macht die <b>Bonus-Spiele</b>.</li>
+    <li><b>5 Minuten vor Schluss</b> jeder Stunde: <b>🏁 Finished?</b> antippen, Kürzel eintragen, <b>QR-Code</b> zeigen (mit <i>ergebnisse.html</i> scannen oder abfotografieren).</li>
+    <li>Die <b>Mediation S. 40</b> (Heft) am Freitag einsammeln oder stichprobenartig ansehen – das ist die wichtigste Übung für die KA.</li></ol>
+    <table><tr><th>Tag</th><th>Stationen</th><th>Buch / Heft</th></tr>
+    <tr><td>Mi 03.03. (2. Std.)</td><td>Day 1: Geschichte lesen, Textverständnis</td><td>Buch S. 38–39</td></tr>
+    <tr><td>Mi 03.03. (8. Std.)</td><td>Day 2: Finish the sentences, Vokabeln der Woche</td><td>Heft: S. 38 Ex. 3 · Vokabelheft S. 202–203</td></tr>
+    <tr><td>Fr 05.03. (1.–2. Std.)</td><td>Day 3: Mediation S. 40, Mediation im KA-Format, Fit für die KA</td><td>Heft: S. 40 Ex. 1–2</td></tr></table>
+    <p>Nächste Woche: <b>Mock exam</b> (Probe-KA) am Mi, dann <b>KA 3 am Fr 12.03.</b></p>
+    <p><b>Falls die iPads nicht gehen:</b> S. 38–39 lesen, S. 38 Ex. 3 ins Heft; S. 40 Ex. 1–2 ins Heft; Vokabeln S. 202–203 abschreiben.</p>`,
+
+  lernen: {
+    read: { titel:"Reading tips", folien:[
+      {bild:"🎭", titel:"Before you read", text:"Look at the **pictures** and the **advert** first. What is the story about?", de:"Schau dir zuerst die **Bilder** und die **Anzeige** an. Worum geht es wohl?"},
+      {bild:"📖", titel:"While you read", text:"The story has **4 scenes**. After each scene, stop and think: **Where** are Jay and Dave? **What** happens?", de:"Die Geschichte hat **4 Szenen**. Halte nach jeder Szene kurz an: **Wo** sind Jay und Dave? **Was** passiert?"},
+      {bild:"🔤", titel:"New words", text:"**audition** = Vorsprechen · **advert** = Anzeige · **registration** = Anmeldung · **judge** = Jurymitglied · **talent** = Talent · **It’s my fault.** = Es ist meine Schuld.", de:"Unbekannte Wörter findest du auch im Buch auf **S. 202–203**."}
+    ]},
+    med: { titel:"Mediation", folien:[
+      {bild:"🔁", titel:"What is mediation?", text:"Someone doesn’t speak English. You tell them **the important information in German**.", de:"Sprachmittlung: Du gibst die **wichtigen Infos auf Deutsch** weiter. Du übersetzt **nicht Wort für Wort**."},
+      {bild:"🧭", titel:"Step by step", text:"1. Read the **German questions**. · 2. Find the answers in the **English text** and mark them. · 3. Write **short answers in German**. · 4. Check: Have you answered **every** question?", de:"1. Zuerst die **deutschen Fragen** lesen. · 2. Antworten im **englischen Text** suchen. · 3. **Kurz auf Deutsch** antworten, ganze Sätze sind nicht nötig. · 4. Prüfen: **Jede** Frage beantwortet?"},
+      {bild:"⚠️", titel:"Typical mistakes", text:"✗ English answers · ✗ translating everything · ✗ forgetting times, prices or places", de:"Häufige Fehler: auf Englisch antworten · alles übersetzen · **Uhrzeiten, Preise, Orte** vergessen. Genau die werden oft gefragt!"}
+    ]}
+  },
+
+  levels: [
+    /* ================= DAY 1 ================= */
+    { id:"start", typ:"auftrag", icon:"🚩", titel:"Get ready", art:"How it works", bild:"🎒", punkte:0, warte:20,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome to **Week 2**! Today you read a story about **Jay and Dave**. The class test is on **Friday, 12th March** – this week helps you to get ready.",
+      anleitungDe:"Willkommen in **Woche 2**! Heute liest du eine Geschichte über **Jay und Dave**. Die **KA ist am Fr 12.03.** – diese Woche bereitet dich darauf vor.",
+      aufgaben:[
+        {en:"Put your **book**, your **exercise book** and a **pen** on your table.", de:"Leg **Buch**, **Heft** und **Stift** bereit."},
+        {en:"Do the steps one after the other. At the end of the lesson: **🏁 Finished?** and show your QR code.", de:"Mach die Schritte nacheinander. Am Ende der Stunde: **🏁 Finished?** und QR-Code zeigen."}
+      ]},
+    { id:"read", typ:"auftrag", icon:"📖", titel:"The pantomime audition", art:"Book p. 38–39 · read", bild:"🎭", material:["📖 Book p. 38–39"], punkte:1, warte:300,
+      anleitung:"Open your book on **page 38**. Read the **advert** and **scenes 1–4**.",
+      anleitungDe:"Schlag dein Buch auf **S. 38** auf. Lies die **Anzeige** und die **Szenen 1–4**.",
+      aufgaben:[
+        {en:"First think: **Have you ever been to an audition? Have you seen one on TV?** (Ex. 1)", de:"Denk zuerst kurz nach: **Warst du schon mal bei einem Vorsprechen oder hast eins im Fernsehen gesehen?** (Ex. 1)"},
+        {en:"Read the **Culture** box on page 38: What is a pantomime?", de:"Lies den **Culture**-Kasten auf S. 38: Was ist eine „Pantomime“?"},
+        {en:"Read the story **slowly**. Read it **two times**.", de:"Lies die Geschichte **langsam** und **zweimal**."}
+      ]},
+    { id:"tf", typ:"swipe", icon:"🔎", titel:"True or false?", art:"The pantomime audition · swipe",
+      anleitung:"Is it **true** or **false**? Look at your book. Swipe **right for true** and **left for false**.",
+      anleitungDe:"Stimmt das? Schau ins Buch. Wische nach **rechts für true** und nach **links für false**.",
+      tipp:"Die Antworten stehen alle auf S. 38–39.",
+      links:{t:"false", icon:"❌"}, rechts:{t:"true", icon:"✅"},
+      karten:[
+        {t:"Jay sees the advert in a magazine.", r:"r", e:"True: Jay is in his room with a new magazine."},
+        {t:"The pantomime needs child actors aged 10 to 15.", r:"r", e:"True: „We need child actors (age 10–15)“."},
+        {t:"Dave wants to sing in the pantomime.", r:"l", e:"False: Dave says: „I’m an awful singer!“"},
+        {t:"Dave is late because of his cat Sid.", r:"r", e:"True: „Sid was stuck behind the sofa …“"},
+        {t:"Registration is from 10 to 11 a.m.", r:"l", e:"False: Registration is from **9:30 to 10 a.m.**"},
+        {t:"Jay and Dave arrive at the theatre at five past ten.", r:"r", e:"True: „It’s five past ten.“"},
+        {t:"The lady lets Jay in because they need more boys.", r:"r", e:"True: „We need more boys, so … OK, go on!“"},
+        {t:"The judges think Jay has no talent.", r:"l", e:"False: „This boy has talent!“"},
+        {t:"In the end, Jay is in the pantomime.", r:"r", e:"True: „Yesss! I’m in the pantomime!“"}
+      ]},
+    { id:"order", typ:"quiz", icon:"🧩", titel:"Scene by scene", art:"Reading · 8 questions",
+      anleitung:"Choose the right answer. Look at the book.",
+      anleitungDe:"Wähle die richtige Antwort. Schau ins Buch.",
+      tipp:"Szene 1: Jays Zimmer · Szene 2: Bushaltestelle · Szene 3: Theater-Tür · Szene 4: Vorsprechen",
+      fragen:[
+        {q:"Where is Jay in scene 1?", o:["at the bus stop","in his room","at the theatre"], c:1, e:"Scene 1: Jay is **in his room**."},
+        {q:"Where is the audition?", o:["at the Prince George Theatre","at Jay’s school","at a TV studio"], c:0, e:"Prince George Theatre, 19 The Strand, London."},
+        {q:"When is the audition?", o:["25th October","5th October","25th November"], c:0, e:"Auditions on **25th October**."},
+        {q:"In scene 2, Jay has just …", o:["missed one bus.","eaten breakfast.","met the judges."], c:0, e:"„I’ve just **missed one bus**.“"},
+        {q:"How late is Dave?", o:["five minutes","ten minutes","one hour"], c:1, e:"„You’re **ten minutes** late!“"},
+        {q:"Who says „It’s my fault he’s late“?", o:["Jay","Dave","the lady"], c:1, e:"**Dave** says it – he was late."},
+        {q:"What is Jay good at?", o:["football and swimming","singing and dancing","maths and art"], c:1, e:"„I’m good at **singing and dancing**.“"},
+        {q:"Where does Dave wait in scene 4?", o:["in the corridor","at home","on the stage"], c:0, e:"Dave sees Jay **in the corridor**."}
+      ]},
+    { id:"end1", typ:"auftrag", icon:"🏁", titel:"Well done – Day 1!", art:"Show your result", bild:"🏁", punkte:0, warte:10,
+      anleitung:"Day 1 is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code**.",
+      anleitungDe:"Tag 1 ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[ {en:"Time left? Play the **bonus games**.", de:"Noch Zeit? Spiel die **Bonus-Spiele**."} ]},
+
+    /* ================= DAY 2 ================= */
+    { id:"start2", typ:"auftrag", icon:"🚩", titel:"Day 2", art:"How it works", bild:"🎒", punkte:0, warte:15,
+      material:["📖 Book","✏️ Exercise book","🖊️ Vocabulary book"],
+      anleitung:"Welcome back! Today is **Day 2**. You write about the story and learn the **words of the week**.",
+      anleitungDe:"Willkommen zurück! Heute ist **Tag 2**. Du schreibst über die Geschichte und lernst die **Vokabeln der Woche**.",
+      aufgaben:[ {en:"Open your book on **page 38**.", de:"Schlag dein Buch auf **S. 38** auf."} ]},
+    { id:"finish", typ:"tippbau", icon:"✍️", titel:"Finish the sentences", art:"Book p. 38, Ex. 3 · type 4 sentences",
+      anleitung:"Finish the sentences about the story. **Type** them. After 3 tries you can get help. Then write them in your **exercise book** (p. 38, Ex. 3).",
+      anleitungDe:"Beende die Sätze über die Geschichte. **Tippe** sie ein. Nach 3 Versuchen kannst du Hilfe holen. Schreib sie danach ins **Heft** (S. 38, Ex. 3).",
+      tipp:"Es gibt verschiedene richtige Lösungen – die App kennt die häufigsten. Selbst getippt = 2 Flaggen.",
+      karte:"1 Jay wants to … · 2 He is late because … · 3 Jay gets a chance because … · 4 In the end Jay …",
+      saetze:[
+        {aufgabe:"1 Jay wants to …", hint:"… beim Vorsprechen für die Pantomime mitmachen.", w:["Jay","wants","to","go","to","the","pantomime","audition."], alt:["Jay wants to be in the pantomime.","Jay wants to go to the audition.","Jay wants to be in a pantomime."]},
+        {aufgabe:"2 He is late because …", hint:"… Dave zu spät ist.", w:["He","is","late","because","Dave","is","late."], alt:["He is late because Dave is late too.","He is late because Dave was late.","He’s late because Dave is late."]},
+        {aufgabe:"3 Jay gets a chance because …", hint:"… sie mehr Jungen brauchen.", w:["Jay","gets","a","chance","because","they","need","more","boys."], alt:["Jay gets a chance because they need more boys for the pantomime."]},
+        {aufgabe:"4 In the end Jay …", hint:"… ist in der Pantomime.", w:["In","the","end","Jay","is","in","the","pantomime."], alt:["In the end Jay gets a part in the pantomime."]}
+      ]},
+    { id:"vokwoche", typ:"auftrag", icon:"📒", titel:"Words of the week", art:"Vocabulary book · book p. 202–203", bild:"📒", material:["📖 Book p. 202–203","✏️ Vocabulary book"], punkte:2, warte:600,
+      anleitung:"Write the **words of the week** in your vocabulary book: **page 202–203** (Reading corner and Film corner).",
+      anleitungDe:"Schreib die **Vokabeln der Woche** in dein Vokabelheft: **S. 202–203** (Reading corner und Film corner).",
+      aufgaben:[
+        {en:"English left, German right. Check your spelling!", de:"Links Englisch, rechts Deutsch. Achte auf die Rechtschreibung!"},
+        {en:"Mark **5 words** that are difficult for you. Learn them at home.", de:"Markiere **5 Wörter**, die für dich schwierig sind. Lerne sie zu Hause."}
+      ]},
+    { id:"vmem", typ:"memory", icon:"🎭", titel:"Theatre words", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Wörter aus dem Reading corner.",
+      paare:[ {a:"audition", b:"Vorsprechen"}, {a:"advert", b:"Anzeige"}, {a:"registration", b:"Anmeldung"}, {a:"judge", b:"Jurymitglied"},
+              {a:"talent", b:"Talent"}, {a:"It’s my fault.", b:"Es ist meine Schuld."}, {a:"chance", b:"Chance"}, {a:"awful", b:"furchtbar"} ]},
+    { id:"end2", typ:"auftrag", icon:"🏁", titel:"Well done – Day 2!", art:"Show your result", bild:"🏁", punkte:0, warte:10,
+      anleitung:"Day 2 is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code**.",
+      anleitungDe:"Tag 2 ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[ {en:"Time left? Play the **bonus games**.", de:"Noch Zeit? Spiel die **Bonus-Spiele**."} ]},
+
+    /* ================= DAY 3 ================= */
+    { id:"start3", typ:"auftrag", icon:"🚩", titel:"Day 3", art:"How it works", bild:"🎒", punkte:0, warte:15,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome back! Today is **Day 3** – a double lesson. Today you practise **mediation**. It is part of the **class test**!",
+      anleitungDe:"Willkommen zurück! Heute ist **Tag 3** – eine Doppelstunde. Heute übst du **Sprachmittlung**. Sie kommt in der **KA** dran!",
+      aufgaben:[ {en:"Open your book on **page 40**.", de:"Schlag dein Buch auf **S. 40** auf."} ]},
+    { id:"medrules", typ:"quiz", lernen:"med", icon:"🧭", titel:"Mediation: right or wrong?", art:"Mediation · 6 questions",
+      anleitung:"What is right? Choose.",
+      anleitungDe:"Was ist richtig? Wähle aus.",
+      tipp:"Wichtiges auf Deutsch, kurz, jede Frage beantworten.",
+      fragen:[
+        {q:"In einer Mediation-Aufgabe antworte ich …", o:["auf Englisch.","auf Deutsch.","halb Englisch, halb Deutsch."], c:1, e:"Die Person spricht kein Englisch → **auf Deutsch**."},
+        {q:"Was lese ich zuerst?", o:["die Fragen","nur die Bilder","den Text dreimal"], c:0, e:"Zuerst die **Fragen** – dann weißt du, was du suchen musst."},
+        {q:"Muss ich alles übersetzen?", o:["Ja, jedes Wort.","Nein, nur was gefragt ist.","Nur die Überschrift."], c:1, e:"Nur die **gefragten** Infos."},
+        {q:"„BBC2, Sunday 6:00 – 6:30 p.m.“ heißt:", o:["Sonntag, 6 bis 6:30 Uhr morgens","Sonntag, 18 bis 18:30 Uhr","Samstag, 18 Uhr"], c:1, e:"p.m. = nachmittags/abends → **18 bis 18:30 Uhr**."},
+        {q:"„soap opera“ ist …", o:["eine Seifenwerbung","eine Fernsehserie über den Alltag","eine Oper"], c:1, e:"soap opera = **Seifenoper**, eine Serie über das Leben von Leuten."},
+        {q:"„science fiction film“ ist …", o:["ein Wissenschaftsfilm für die Schule","ein Science-Fiction-Film","ein Tierfilm"], c:1, e:"Ein **Science-Fiction-Film** (z. B. mit Aliens)."}
+      ]},
+    { id:"tvq", typ:"quiz", icon:"📺", titel:"What’s on TV?", art:"Book p. 40 · 8 questions",
+      anleitung:"Look at the **TV tips on page 40**. Choose the right answer.",
+      anleitungDe:"Schau dir die **TV-Tipps auf S. 40** an. Wähle die richtige Antwort.",
+      tipp:"Lies genau: Sender, Tag, Uhrzeit, Inhalt.",
+      fragen:[
+        {q:"„Natural World“ is a …", o:["nature programme","music show","soap opera"], c:0, e:"„your favourite **nature programme**“"},
+        {q:"What is „Natural World“ about this week?", o:["penguins","tigers","dogs"], c:0, e:"How do **penguins** keep warm …?"},
+        {q:"„Home and Away“ is on …", o:["BBC1","Channel 5","Channel 4"], c:1, e:"Channel 5, 6:00 – 6:30 p.m."},
+        {q:"Where is Summer Bay?", o:["in England","in Australia","in the USA"], c:1, e:"a town on the east coast of **Australia**"},
+        {q:"In „Help! My dad is an alien.“, Alice …", o:["is a singer.","has a dad with unusual talents.","lives in Summer Bay."], c:1, e:"a young girl who has a dad with some **unusual talents**"},
+        {q:"„The Voice“ is a show with …", o:["music and interviews","animals","news"], c:0, e:"**Music and interviews** with all the contestants."},
+        {q:"When is „The Voice“ on?", o:["6:00 – 6:30 p.m.","7:00 – 8:00 p.m.","6:00 – 7:20 p.m."], c:1, e:"BBC1, **7:00 – 8:00 p.m.**"},
+        {q:"Which programme is the longest?", o:["Natural World","Help! My dad is an alien.","Home and Away"], c:1, e:"6:00 – 7:20 p.m. = **80 Minuten**."}
+      ]},
+    { id:"med1", typ:"auftrag", icon:"✏️", titel:"Mediation: What’s on TV?", art:"Book p. 40, Ex. 1–2 · exercise book", bild:"📺", material:["📖 Book p. 40","✏️ Exercise book"], punkte:3, warte:600, kopf:{ links:"S. 40, Ex. 1–2", mitte:"Mediation: What’s on TV?" },
+      anleitung:"Do **Ex. 1 and 2 on page 40** in your **exercise book**. Answer **in German**.",
+      anleitungDe:"Mach **Ex. 1 und 2 auf S. 40** in deinem **Heft**. Antworte **auf Deutsch**.",
+      aufgaben:[
+        {en:"Write the **heading**: page and exercise on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift**: links Seite und Aufgabe, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Ex. 1: Your little sister doesn’t speak English. Answer her **two questions** in German.", de:"Ex. 1: Deine kleine Schwester spricht kein Englisch. Beantworte ihre **zwei Fragen** auf Deutsch."},
+        {en:"Write about **every** programme: what kind of programme + what it is about.", de:"Schreib zu **jeder** Sendung: Art der Sendung + worum es geht. Sender und Uhrzeit dürfen dazu."},
+        {en:"Ex. 2: Which programme would you like to watch? Why? (German, 2 sentences)", de:"Ex. 2: Welche Sendung würdest du gern sehen? Warum? (Deutsch, 2 Sätze)"}
+      ],
+      muster:{ titel:"📌 So kann eine Antwort aussehen", zeilen:["1. Es gibt eine Natursendung, eine Seifenoper, einen Science-Fiction-Film und eine Musik-Show.","„Natural World“ (BBC2, So 18–18:30 Uhr): Es geht um Pinguine – wie sie im kalten Wasser warm bleiben …"] }},
+    { id:"med2", typ:"quiz", lernen:"med", icon:"🎟️", titel:"Mediation training: Summer drama camp", art:"Like in the class test · 8 questions", fest:true,
+      anleitung:"Your cousin Lena (10) wants to go to a drama camp in England. She doesn’t speak English. Read the advert and answer her questions in German: choose the right answer.",
+      anleitungDe:"Deine Cousine Lena (10) möchte in England in ein Theater-Camp. Sie spricht kein Englisch. Lies die Anzeige und beantworte ihre Fragen: Wähle die richtige deutsche Antwort.",
+      tipp:"Such die Antwort in der Anzeige: Alter, Datum, Uhrzeit, Preis, Ort …", szenenLabel:"Advert", mischen:false,
+      fragen:[
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Darf ich mit 10 schon mitmachen?“", o:["Nein, erst ab 12.","Ja, das Camp ist für Kinder von 9 bis 14.","Nur mit den Eltern."], c:1, e:"For kids aged **9–14**."},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Wann ist das Camp?“", o:["vom 2. bis 6. August","im Juni","jeden Freitag"], c:0, e:"Monday **2nd** – Friday **6th August**."},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Wie lange geht es jeden Tag?“", o:["von 9 bis 15 Uhr","von 9 bis 12 Uhr","den ganzen Abend"], c:0, e:"9 a.m. – 3 p.m. = **9 bis 15 Uhr**."},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Was lernt man dort?“", o:["Fußball und Schwimmen","Schauspielen, Singen und Tanzen","Englisch-Grammatik"], c:1, e:"Learn to **act, sing and dance**."},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Was passiert am Freitag?“", o:["Es gibt einen Ausflug.","Die Kinder führen für ihre Eltern ein kurzes Musical auf.","Das Camp ist am Freitag zu."], c:1, e:"On Friday you **perform a short musical** for your parents."},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Was kostet es?“", o:["120 Pfund, Mittagessen inklusive","120 Pfund ohne Essen","12 Pfund"], c:0, e:"**£120** (lunch included)."},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Was muss ich mitbringen?“", o:["ein Kostüm und Noten","bequeme Kleidung und eine Wasserflasche","nichts"], c:1, e:"**comfortable clothes** and a **water bottle**"},
+        {szene:"📢 **STAR KIDS SUMMER DRAMA CAMP** · For kids aged 9–14 · Monday 2nd – Friday 6th August, 9 a.m. – 3 p.m. · Greenwich Youth Theatre · Learn to act, sing and dance! On Friday you perform a short musical for your parents. · Price: £120 (lunch included) · Bring comfortable clothes and a water bottle. · Sign up online before 30th June.", q:"Lena: „Bis wann muss ich mich anmelden?“", o:["bis zum 30. Juni, online","am ersten Tag vor Ort","bis zum 6. August"], c:0, e:"Sign up **online before 30th June**."}
+      ]},
+    { id:"final", typ:"quiz", icon:"🏆", titel:"Fit for the class test", art:"Unit 2 mix · 12 questions", fest:true,
+      anleitung:"Show what you can do! Choose the right answer.",
+      anleitungDe:"Zeig, was du kannst! Wähle die richtige Antwort.",
+      tipp:"present perfect · Fragen und Kurzantworten · Wörter aus Unit 2 · Mediation",
+      fragen:[
+        {q:"Jay ___ just missed one bus.", o:["have","has","is"], c:1, e:"Jay = he → **has** missed."},
+        {q:"I haven’t tidied my room ___.", o:["already","yet","ever"], c:1, e:"not … **yet**"},
+        {q:"___ you ever been to an audition?", o:["Has","Have","Did"], c:1, e:"**Have** you ever been …?"},
+        {q:"Has Dave fed Sid? – Yes, …", o:["he has.","he’s.","he have."], c:0, e:"Yes, **he has.**"},
+        {q:"Jay has ___ to the theatre.", o:["went","gone","go"], c:1, e:"go – went – **gone**"},
+        {q:"„It’s my fault.“ means …", o:["Es ist mein Fehler / meine Schuld.","Es ist mein Fall.","Ich falle."], c:0, e:"fault = **Schuld**."},
+        {q:"An „audition“ is …", o:["ein Konzert","ein Vorsprechen","ein Zeugnis"], c:1, e:"audition = **Vorsprechen**."},
+        {q:"A „judge“ in a show …", o:["sings a song.","decides who is good.","sells tickets."], c:1, e:"A judge **decides** – Jurymitglied."},
+        {q:"Which sentence is right?", o:["She has already sang.","She has already sung.","She already has sung yet."], c:1, e:"sing – sang – **sung**"},
+        {q:"What have you ___ today? – My homework.", o:["did","done","do"], c:1, e:"do – did – **done**"},
+        {q:"In a mediation task you answer …", o:["in English.","in German.","with pictures."], c:1, e:"**auf Deutsch**"},
+        {q:"„7:00 – 8:00 p.m.“ ist …", o:["7 bis 8 Uhr morgens","19 bis 20 Uhr","17 bis 18 Uhr"], c:1, e:"p.m. → **19 bis 20 Uhr**."}
+      ]},
+    { id:"end3", typ:"auftrag", icon:"🏁", titel:"Week 2 finished!", art:"Show your result", bild:"🏆", punkte:0, warte:10,
+      anleitung:"Great! **Week 2** is finished. Tap **🏁 Finished?**, type your initials and show your **QR code**. Next week: **mock exam** and **class test** (Friday, 12th March).",
+      anleitungDe:"Super! **Woche 2** ist geschafft. Tippe auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**. Nächste Woche: **Probe-KA** und **KA am Fr 12.03.**",
+      aufgaben:[ {en:"At home: learn the words of the week and the irregular verbs.", de:"Zu Hause: Vokabeln der Woche und unregelmäßige Verben lernen."} ]},
+
+    /* ---------- Bonus ---------- */
+    { id:"vrush", typ:"rush", icon:"⚡", titel:"Word rush", art:"German → English · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the English word? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt das Wort auf Englisch? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"Wörter aus Unit 2.",
+      items:[
+        {q:"Vorsprechen", o:["audition","advert","award"], c:0}, {q:"Anzeige", o:["judge","advert","talent"], c:1}, {q:"Jurymitglied", o:["singer","actor","judge"], c:2},
+        {q:"Anmeldung", o:["registration","rehearsal","reception"], c:0}, {q:"Sänger/in", o:["dancer","singer","actor"], c:1}, {q:"furchtbar", o:["amazing","excited","awful"], c:2},
+        {q:"Schauspieler/in", o:["actor","author","artist"], c:0}, {q:"Talent", o:["chance","talent","prize"], c:1}, {q:"Theater", o:["cinema","stage","theatre"], c:2},
+        {q:"Preis (Gewinn)", o:["prize","price","present"], c:0}, {q:"Flur", o:["kitchen","corridor","garden"], c:1}, {q:"sich beeilen", o:["hurt","hate","hurry"], c:2}
+      ]},
+    { id:"ppmix", typ:"rush", icon:"🔀", titel:"3rd form rush", art:"Irregular verbs · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the **third form**? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt die **dritte Form**? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"go – went – gone …",
+      items:[
+        {q:"sing", o:["sung","sang","singed"], c:0}, {q:"see", o:["saw","seen","seed"], c:1}, {q:"miss", o:["mist","missen","missed"], c:2},
+        {q:"get", o:["got","gotten","getted"], c:0}, {q:"forget", o:["forgot","forgotten","forgetted"], c:1}, {q:"give", o:["gave","gived","given"], c:2},
+        {q:"go", o:["gone","went","goed"], c:0}, {q:"win", o:["winned","won","wan"], c:1}, {q:"meet", o:["meeted","meat","met"], c:2},
+        {q:"make", o:["made","maked","maden"], c:0}, {q:"have", o:["haved","had","hadden"], c:1}, {q:"know", o:["knew","knowed","known"], c:2}
+      ]}
+  ]
+});
+</script>
+</body>
+</html>
