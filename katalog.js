@@ -96,7 +96,8 @@ const FRS = {
         { id:"lon6", kat:"country",    titel:"London Explorer",          untertitel:"Sights, the Tube & history",        pfad:"englisch/klasse6/london-explorer.html",      icon:"🎡", max:50 },
         { id:"fd6",  kat:"country",    titel:"The Galley Café",          untertitel:"Food & drink",                      pfad:"englisch/klasse6/food-and-drink.html",       icon:"🍟", max:54 },
         { id:"ka6u1", kat:"exam", titel:"Class test 2: Unit 1", untertitel:"Checklist · games · mock exam", pfad:"englisch/klasse6/ka2-mock-exam.html", icon:"🏆", max:87 },
-        { id:"pf6n1", kat:"lesson", titel:"Revision path: Unit 1", untertitel:"Friends: holidays, simple past, feelings · book p. 18–19", pfad:"englisch/klasse6/lernpfad-revision-unit1.html", icon:"🔁", max:170 }
+        { id:"pf6n1", kat:"lesson", titel:"Revision path: Unit 1", untertitel:"Friends: holidays, simple past, feelings · book p. 18–19", pfad:"englisch/klasse6/lernpfad-revision-unit1.html", icon:"🔁", max:170 },
+        { id:"pf6e1", kat:"lesson", titel:"Week 1: present perfect", untertitel:"Unit 2 · G5–G6 · book p. 30–37, 164–165", pfad:"englisch/klasse6/lernpfad-elternzeit-w1.html", icon:"🧭", max:161 }
       ]},
       { k:7,  id:"e7",  themen:[
         { id:"adv7", kat:"grammar", titel:"The Gem Polishers", untertitel:"Adjectives & adverbs", pfad:"englisch/klasse7/adjectives-adverbs.html", icon:"⛏️", max:55 },

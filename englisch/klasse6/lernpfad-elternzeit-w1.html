@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Week 1: present perfect – Lesson path</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../lernwelt/lernwelt.css">
+<link rel="stylesheet" href="../../lernwelt/themes.css">
+</head>
+<body>
+<main class="lw" id="app"></main>
+<script src="../../qrcode.js"></script>
+<script src="../../ergebnis.js"></script>
+<script src="../../lernwelt/lernwelt.js"></script>
+<script src="../../lernwelt/thema.js"></script>
+<script>
+/* Elternzeit-Lernpfad Klasse 6a · Woche 1 (22.–26.02.2027) · Orange Line 2 · Unit 2 „Stars!“
+   Present perfect üben: Aussagen, Verneinung (G5 S. 164), Fragen mit ever/yet, Kurzantworten (G6 S. 165), Station 1–2 (S. 30–37).
+   Englischtage der 6a in dieser Woche: Mi 2. Std. (45 Min.), Mi 8. Std. (45 Min.), Fr 1.–2. Std. (90 Min.). SOL (Mi 9, Do 5) läuft über den SOL-Wochenplan.
+   Figuren aus dem Buch: Jamila (Filmstar), Jay, Dave, Luke, Holly, Olivia, Todd Driscoll. */
+TH.start({
+  k:6, kat:"lesson", id:"pf6e1", icon:"🧭", kartenSymbol:"🌊",
+  bild:"../welten/k6-grammar.jpg",
+  titel:"Week 1: present perfect", untertitel:"Unit 2 · G5–G6 · book p. 30–37, 164–165",
+  text:"This week you work on your own. Follow the Coral Trail day by day. You need your book, your exercise book and a pen.",
+
+  pfad:[
+    { titel:"Day 1 · Start", de:"Tag 1 (Mi, 2. Std.) · Los geht’s", icon:"🚩", min:3, steps:["l:start"] },
+    { titel:"Day 1 · has or have?", de:"Tag 1 · has / have + 3. Form", icon:"🧩", min:14, steps:["c:form","l:hashave","l:pp3"] },
+    { titel:"Day 1 · already, just, not … yet", de:"Tag 1 · Signalwörter und Verneinung", icon:"⏱️", min:23, steps:["c:signal","l:signalq","l:notbau"] },
+    { titel:"Day 1 · Finished", de:"Tag 1 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end1"] },
+
+    { titel:"Day 2 · What have they (not) done?", de:"Tag 2 (Mi, 8. Std.) · Sätze bilden", icon:"🏠", min:25, steps:["l:start2","l:jobs","l:jobsgap"] },
+    { titel:"Day 2 · Let’s meet!", de:"Tag 2 · Sich verabreden · S. 33", icon:"📅", min:15, steps:["l:heft1"] },
+    { titel:"Day 2 · Finished", de:"Tag 2 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end2"] },
+
+    { titel:"Day 3 · Questions: Have you ever …?", de:"Tag 3 (Fr, Doppelstunde) · Fragen", icon:"❓", min:22, steps:["l:start3","c:q","l:qbau","l:qq"] },
+    { titel:"Day 3 · Short answers", de:"Tag 3 · Kurzantworten", icon:"💬", min:15, steps:["l:shortq","l:shortswipe"] },
+    { titel:"Day 3 · Questions for Jamila", de:"Tag 3 · Fragen an einen Star tippen", icon:"🎬", min:12, steps:["l:jamila"] },
+    { titel:"Day 3 · An interview", de:"Tag 3 · Ein Interview schreiben · S. 37", icon:"🎤", min:18, steps:["l:heft2"] },
+    { titel:"Day 3 · Past participles", de:"Tag 3 · Unregelmäßige Verben", icon:"🔀", min:6, steps:["l:irrmem"] },
+    { titel:"Day 3 · Final challenge", de:"Tag 3 · Abschluss-Challenge", icon:"🏆", min:12, steps:["l:final","l:end3"] }
+  ],
+  pfadBonus:["l:irrrush","l:jobsmem","l:ppmix"],
+  pfadLinks:[ { icon:"💎", titel:"Treasure Collectors", untertitel:"Present perfect", href:"treasure-collectors.html" },
+              { icon:"⭐", titel:"Orange Line 2 · Unit 2", untertitel:"Stars: jobs, household, health", href:"words-ol2-unit2.html" },
+              { icon:"🔀", titel:"Irregular Verbs", untertitel:"Past forms · Mock Test", href:"vokabeltrainer.html?u=irr" } ],
+
+  lehrer:`<p><b>Worum geht es?</b> Lernpfad für die <b>Elternzeit von Herrn Lyons, Woche 1 (22.–26.02.2027)</b> in Englisch Klasse 6a (Orange Line 2, Unit 2 „Stars!“). Die Schüler üben das <b>present perfect</b>: Aussagen und Verneinung mit already, just, not … yet (G5, Buch S. 164), Fragen mit ever / yet und Kurzantworten (G6, S. 165). Sie arbeiten allein mit iPad, Buch und Heft. Die nächste Station öffnet sich erst, wenn die vorige erledigt ist.</p>
+    <p><b>Was die Vertretung tun muss:</b></p>
+    <ol><li>Zu Beginn: alle öffnen auf dem iPad <b>Water World → Lesson path → Week 1</b>. Falls der Lernpfad nicht sichtbar ist: den <b>Freigabe-QR</b> zeigen (liegt im Vertretungsordner).</li>
+    <li>Darauf achten, dass alle <b>Buch, Heft und Stift</b> auf dem Tisch haben. Ton nur mit Kopfhörern.</li>
+    <li>Die Schüler arbeiten leise und allein. Wer fertig ist, macht die <b>Bonus-Spiele</b> unten auf der Seite.</li>
+    <li><b>5 Minuten vor Schluss</b> jeder Stunde: Alle tippen oben auf <b>🏁 Finished?</b>, tragen ihr Kürzel ein und zeigen den <b>QR-Code</b>. Bitte mit <i>ergebnisse.html</i> scannen oder abfotografieren.</li>
+    <li>Die <b>Heftaufgaben</b> (Dialog „Let’s meet!“, Interview) am Freitag stichprobenartig ansehen. Wichtig: Die <b>KA 3 ist am Fr 12.03.</b> – diese Woche ist die Grammatik-Grundlage dafür.</li></ol>
+    <table><tr><th>Tag</th><th>Stationen</th><th>Buch / Heft</th></tr>
+    <tr><td>Mi 24.02. (2. Std.)</td><td>Day 1: has/have + 3. Form, already / just / not … yet</td><td>Buch S. 164 lesen</td></tr>
+    <tr><td>Mi 24.02. (8. Std.)</td><td>Day 2: What have they (not) done? · Let’s meet!</td><td>Heft: Dialog (S. 33 Ex. 10)</td></tr>
+    <tr><td>Fr 26.02. (1.–2. Std.)</td><td>Day 3: Fragen, Kurzantworten, Fragen an Jamila, Interview schreiben, unregelmäßige Verben, Final challenge</td><td>Buch S. 165, S. 37 · Heft: Interview (Ex. 10)</td></tr></table>
+    <p>Die SOL-Stunden (Mi 9., Do 5.) laufen wie gewohnt über den SOL-Wochenplan. Wer nicht fertig wird, macht beim nächsten Mal dort weiter – der Fortschritt bleibt auf dem iPad gespeichert.</p>
+    <p><b>Falls die iPads nicht gehen:</b> Buch S. 164–165 lesen, „Test yourself“ auf beiden Seiten ins Heft, dann S. 32 Ex. 7a und S. 36 Ex. 7 schriftlich.</p>`,
+
+  lernen: {
+    form: { titel:"The present perfect", folien:[
+      {bild:"🧩", titel:"have / has + 3rd form", formel:"I / you / we / they | have | + 3rd form · he / she / it | has | + 3rd form", bsp:["Jamila **has** just **arrived** in London.","We**’ve** already **finished** our list of questions.","Dave **has helped** his dad."], de:"Das present perfect zeigt: etwas ist **passiert** und das **Ergebnis zählt jetzt**. Bildung: **have / has + dritte Form** (talk → talked)."},
+      {bild:"🔀", titel:"Irregular verbs", text:"go → went → **gone** · be → was / were → **been** · see → saw → **seen** · do → did → **done** · eat → ate → **eaten** · make → made → **made**", de:"Manche Verben haben eine **unregelmäßige dritte Form**. Die Liste findest du im Buch auf **S. 238** (dritte Spalte)."},
+      {bild:"✂️", titel:"Short forms", text:"I have → **I’ve** · you have → **you’ve** · he has → **he’s** · she has → **she’s** · we have → **we’ve** · they have → **they’ve**", de:"Achtung: **He’s arrived.** = He **has** arrived. · **He’s nice.** = He **is** nice."}
+    ]},
+    signal: { titel:"already · just · not … yet", folien:[
+      {bild:"⏱️", titel:"Signal words", text:"**already** = schon · **just** = gerade · **not … yet** = noch nicht", bsp:["I’ve **already** seen that film.","Holly has **just** fed the guinea pigs.","I **haven’t** tidied my room **yet**."], de:"**already** und **just** stehen **zwischen** have/has und der dritten Form. **yet** steht **am Ende** des Satzes."},
+      {bild:"🚫", titel:"Negatives", formel:"I | haven’t | done it yet. · He | hasn’t | talked to her yet.", bsp:["Dave **hasn’t fed** his cat yet.","We **haven’t been** to London."], de:"Verneinung: **haven’t / hasn’t + dritte Form**."}
+    ]},
+    q: { titel:"Questions & short answers", folien:[
+      {bild:"❓", titel:"Questions", formel:"Have | you ever been | to London? · Has | Olivia seen | the film yet?", bsp:["**Have** you **ever** played cricket?","**Has** Jay finished his homework **yet**?","**What have** you done today?"], de:"**Have / Has** steht am Anfang. **ever** = jemals (vor der 3. Form), **yet** = schon (am Ende). Mit Fragewort: Fragewort + have/has + Person + 3. Form."},
+      {bild:"💬", titel:"Short answers", text:"Have you ever been to London? – **Yes, I have.** / **No, I haven’t.** · Has she seen the film? – **Yes, she has.** / **No, she hasn’t.**", de:"Kurzantwort mit **have / has**: Yes, I have. · No, he hasn’t. Nach **Yes** keine Kurzform!"}
+    ]}
+  },
+
+  levels: [
+    /* ================= DAY 1 ================= */
+    { id:"start", typ:"auftrag", icon:"🚩", titel:"Get ready", art:"How it works", bild:"🎒", punkte:0, warte:20,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome to the **Coral Trail**! This week you practise the **present perfect** on your own. Today is **Day 1**.",
+      anleitungDe:"Willkommen auf dem **Coral Trail**! Diese Woche übst du selbstständig das **present perfect**. Heute ist **Tag 1**.",
+      aufgaben:[
+        {en:"Put your **book**, your **exercise book** and a **pen** on your table. Open your book on **page 164**.", de:"Leg **Buch**, **Heft** und **Stift** bereit. Schlag das Buch auf **S. 164** auf."},
+        {en:"Do the steps **one after the other**. The next step opens when you finish one.", de:"Mach die Schritte **nacheinander**. Der nächste Schritt geht auf, wenn du einen fertig hast."},
+        {en:"At the end of the lesson: tap **🏁 Finished?** and show your QR code.", de:"Am Ende der Stunde: Tippe auf **🏁 Finished?** und zeig deinen QR-Code."}
+      ]},
+    { id:"hashave", typ:"quiz", lernen:"form", icon:"🧩", titel:"has or have?", art:"Present perfect · 10 questions",
+      anleitung:"Choose **has** or **have**.",
+      anleitungDe:"Wähle **has** oder **have**.",
+      tipp:"he, she, it, one person → has · I, you, we, they → have",
+      fragen:[
+        {q:"Jamila ___ just arrived in London.", o:["has","have"], c:0, e:"Jamila = she → **has**."},
+        {q:"We ___ already finished our list of questions.", o:["has","have"], c:1, e:"**We have** finished."},
+        {q:"Jay ___ talked to Jamila about the interview.", o:["has","have"], c:0, e:"Jay = he → **has**."},
+        {q:"Jay and Dave ___ looked at Jamila’s website.", o:["has","have"], c:1, e:"Jay and Dave = they → **have**."},
+        {q:"I ___ already seen that film.", o:["has","have"], c:1, e:"**I have** seen."},
+        {q:"Holly ___ just fed the guinea pigs.", o:["has","have"], c:0, e:"Holly = she → **has**."},
+        {q:"My parents ___ made dinner.", o:["has","have"], c:1, e:"my parents = they → **have**."},
+        {q:"The film ___ already started.", o:["has","have"], c:0, e:"the film = it → **has**."},
+        {q:"You ___ tidied your room. Great!", o:["has","have"], c:1, e:"**You have** tidied."},
+        {q:"Luke ___ phoned a friend.", o:["has","have"], c:0, e:"Luke = he → **has**."}
+      ]},
+    { id:"pp3", typ:"quiz", lernen:"form", icon:"🔀", titel:"The 3rd form", art:"Past participles · 10 questions",
+      anleitung:"Choose the right **third form** (past participle).",
+      anleitungDe:"Wähle die richtige **dritte Form**.",
+      tipp:"Regelmäßig: + ed (talk → talked). Unregelmäßig: Liste S. 238, dritte Spalte.",
+      fragen:[
+        {q:"go → I have …", o:["went","gone","goed"], c:1, e:"go – went – **gone**"},
+        {q:"see → She has …", o:["seen","saw","seed"], c:0, e:"see – saw – **seen**"},
+        {q:"tidy → He has …", o:["tidyed","tidied","tided"], c:1, e:"tidy → **tidied** (y → ied)"},
+        {q:"do → We have …", o:["did","done","doed"], c:1, e:"do – did – **done**"},
+        {q:"eat → They have …", o:["ate","eaten","eated"], c:1, e:"eat – ate – **eaten**"},
+        {q:"be → I have …", o:["was","been","be"], c:1, e:"be – was/were – **been**"},
+        {q:"make → Mr Elliot has … dinner.", o:["made","maked","make"], c:0, e:"make – made – **made**"},
+        {q:"feed → Holly has … the guinea pigs.", o:["feeded","fed","feed"], c:1, e:"feed – fed – **fed**"},
+        {q:"phone → Luke has …", o:["phoned","phonned","phone"], c:0, e:"phone → **phoned**"},
+        {q:"buy → Olivia has … new shoes.", o:["buyed","bought","boughten"], c:1, e:"buy – bought – **bought**"}
+      ]},
+    { id:"signalq", typ:"quiz", lernen:"signal", icon:"⏱️", titel:"already, just or yet?", art:"Signal words · 8 questions", fest:true,
+      anleitung:"Choose the right **signal word**.",
+      anleitungDe:"Wähle das richtige **Signalwort**.",
+      tipp:"already = schon · just = gerade · not … yet = noch nicht (yet am Ende)",
+      fragen:[
+        {q:"Sorry, I have ___ seen that film. (schon)", o:["already","yet","just"], c:0, e:"schon → **already**"},
+        {q:"I have ___ bought new shoes, so I have no money now. (gerade)", o:["yet","just","ever"], c:1, e:"gerade → **just**"},
+        {q:"Dave hasn’t fed his cat ___.", o:["already","just","yet"], c:2, e:"not … **yet** = noch nicht"},
+        {q:"Where does **already** go?", o:["I’ve tidied my room already.","I’ve already tidied my room.","Already I’ve tidied my room."], c:1, e:"**already** steht zwischen have und der 3. Form."},
+        {q:"Where does **yet** go?", o:["I haven’t yet done it.","I yet haven’t done it.","I haven’t done it yet."], c:2, e:"**yet** steht am Ende."},
+        {q:"Holly: I’ve ___ fed the guinea pigs. I want to watch TV now.", o:["just","yet","ever"], c:0, e:"Sie hat es **gerade** gemacht → **just**."},
+        {q:"Jay isn’t here. He’s ___ gone to the swimming pool.", o:["yet","just","never"], c:1, e:"He’s **just** gone …"},
+        {q:"We haven’t had lunch ___.", o:["yet","already","just"], c:0, e:"noch nicht → not … **yet**"}
+      ]},
+    { id:"notbau", typ:"satzbau", lernen:"signal", icon:"🧱", titel:"Build the sentences", art:"Statements & negatives · 6 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"Person + have/has (+ already/just) + 3. Form + Rest (+ yet).",
+      saetze:[
+        {w:["I","have","already","seen","that","film."], hint:"Ich habe den Film schon gesehen."},
+        {w:["Jamila","has","just","arrived","in","London."], hint:"Jamila ist gerade in London angekommen."},
+        {w:["I","haven’t","helped","my","mum","yet."], hint:"Ich habe meiner Mama noch nicht geholfen."},
+        {w:["Dave","hasn’t","fed","his","cat","yet."], hint:"Dave hat seine Katze noch nicht gefüttert."},
+        {w:["We","have","just","eaten","a","pizza."], hint:"Wir haben gerade eine Pizza gegessen."},
+        {w:["They","haven’t","taken","the","rubbish","out","yet."], hint:"Sie haben den Müll noch nicht rausgebracht."}
+      ]},
+    { id:"end1", typ:"auftrag", icon:"🏁", titel:"Well done – Day 1!", art:"Show your result", bild:"🏁", punkte:0, warte:10,
+      anleitung:"Day 1 is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code**.",
+      anleitungDe:"Tag 1 ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[ {en:"Time left? Play the **bonus games** at the bottom of the page.", de:"Noch Zeit? Spiel die **Bonus-Spiele** unten auf der Seite."} ]},
+
+    /* ================= DAY 2 ================= */
+    { id:"start2", typ:"auftrag", icon:"🚩", titel:"Day 2", art:"How it works", bild:"🎒", punkte:0, warte:15,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome back! Today is **Day 2**. What have people done – and what haven’t they done yet?",
+      anleitungDe:"Willkommen zurück! Heute ist **Tag 2**. Was haben die Leute schon gemacht – und was noch nicht?",
+      aufgaben:[ {en:"Open your book on **page 33**.", de:"Schlag dein Buch auf **S. 33** auf."} ]},
+    { id:"jobs", typ:"tippbau", icon:"🏠", titel:"The Elliot family", art:"Type the sentences · 6 sentences",
+      anleitung:"What have they done ✅? What haven’t they done yet ❌? **Type** the sentences. After 3 tries you can get help.",
+      anleitungDe:"Was haben sie schon gemacht ✅, was noch nicht ❌? **Tippe** die Sätze. Nach 3 Versuchen kannst du Hilfe holen.",
+      tipp:"✅ → has / have + 3. Form · ❌ → hasn’t / haven’t + 3. Form + yet",
+      karte:"Irina and Jamie – lay the table ✅ · Mr Elliot – make dinner ✅ · the Elliots – eat ❌ · Luke – come home ❌ · Mrs Elliot – feed the cat ✅ · Luke – tidy his room ❌",
+      saetze:[
+        {aufgabe:"Irina and Jamie ✅", hint:"Irina und Jamie haben den Tisch gedeckt.", w:["Irina","and","Jamie","have","laid","the","table."], alt:["Irina and Jamie have already laid the table.","Irina and Jamie have just laid the table."]},
+        {aufgabe:"Mr Elliot ✅", hint:"Mr Elliot hat das Abendessen gemacht.", w:["Mr","Elliot","has","made","dinner."], alt:["Mr Elliot has already made dinner.","Mr Elliot has just made dinner."]},
+        {aufgabe:"the Elliots ❌", hint:"Die Elliots haben noch nicht gegessen.", w:["The","Elliots","haven’t","eaten","yet."]},
+        {aufgabe:"Luke – come home ❌", hint:"Luke ist noch nicht nach Hause gekommen.", w:["Luke","hasn’t","come","home","yet."]},
+        {aufgabe:"Mrs Elliot ✅", hint:"Mrs Elliot hat die Katze gefüttert.", w:["Mrs","Elliot","has","fed","the","cat."], alt:["Mrs Elliot has already fed the cat.","Mrs Elliot has just fed the cat."]},
+        {aufgabe:"Luke – tidy ❌", hint:"Luke hat sein Zimmer noch nicht aufgeräumt.", w:["Luke","hasn’t","tidied","his","room","yet."]}
+      ]},
+    { id:"jobsgap", typ:"lueckentext", icon:"📝", titel:"Come on, Luke!", art:"Fill in the gaps",
+      anleitung:"Luke’s mum writes a message. Tap a gap and choose the right words.",
+      anleitungDe:"Lukes Mama schreibt eine Nachricht. Tippe auf eine Lücke und wähle die richtigen Wörter.",
+      tipp:"has / have + 3. Form · hasn’t / haven’t + 3. Form + yet",
+      ueberschrift:"Message from Mum 📱",
+      text:"Come on, Luke! I [[have done|has done|have did]] the washing-up. Jamie [[has taken|have taken|has took]] the rubbish out and Irina [[has cleared|have cleared|has clear]] the table. But no one [[has taken|have taken|has take]] the bottles to the bottle bank [[yet|already|just]]. And you [[haven’t tidied|hasn’t tidied|haven’t tidy]] your room yet! Can you do that before you go to the cinema? Dad [[has just phoned|have just phoned|has phoned just]] – he’s on his way home.",
+      erklaerung:"Jamie / Irina / no one / Dad → **has** · I / you → **have** · yet am Ende, just zwischen has und 3. Form."},
+    { id:"heft1", typ:"auftrag", icon:"✏️", titel:"Let’s meet!", art:"Book p. 33, Ex. 10 · exercise book", bild:"📅", material:["📖 Book p. 33","✏️ Exercise book"], punkte:3, warte:420, kopf:{ links:"S. 33, Ex. 10", mitte:"Let’s meet!" },
+      anleitung:"Look at **page 33, Ex. 10**. Write your own dialogue in your **exercise book**.",
+      anleitungDe:"Schau auf **S. 33, Ex. 10**. Schreib deinen eigenen Dialog in dein **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading**: page and exercise on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift**: links Seite und Aufgabe, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Change the **coloured words**: a new film or activity, a new time, a new place, new jobs.", de:"Ändere die **farbigen Wörter**: andere Aktivität, andere Uhrzeit, anderer Treffpunkt, andere Aufgaben."},
+        {en:"Use **haven’t … yet** two times.", de:"Benutze zweimal **haven’t … yet**."},
+        {en:"Read your dialogue quietly to yourself.", de:"Lies deinen Dialog leise für dich vor."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["A: Do you want to go swimming? We can go at three o’clock.","B: Sorry, I can’t. I **haven’t fed** the cat **yet**.","A: That’s OK. I **haven’t had** lunch **yet**. Can we go at five?","B: OK! Let’s meet at the bus stop at 4:45."] }},
+    { id:"end2", typ:"auftrag", icon:"🏁", titel:"Well done – Day 2!", art:"Show your result", bild:"🏁", punkte:0, warte:10,
+      anleitung:"Day 2 is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code**.",
+      anleitungDe:"Tag 2 ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[ {en:"Time left? Play the **bonus games** at the bottom of the page.", de:"Noch Zeit? Spiel die **Bonus-Spiele** unten auf der Seite."} ]},
+
+    /* ================= DAY 3 ================= */
+    { id:"start3", typ:"auftrag", icon:"🚩", titel:"Day 3", art:"How it works", bild:"🎒", punkte:0, warte:15,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome back! Today is **Day 3** – a double lesson. Today you ask **questions**: Have you ever …?",
+      anleitungDe:"Willkommen zurück! Heute ist **Tag 3** – eine Doppelstunde. Heute geht es um **Fragen**: Have you ever …?",
+      aufgaben:[ {en:"Open your book on **page 165** (G6). Read it first.", de:"Schlag dein Buch auf **S. 165** (G6) auf und lies die Seite zuerst."} ]},
+    { id:"qbau", typ:"satzbau", lernen:"q", icon:"❓", titel:"Build the questions", art:"Questions · 6 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"Have / Has + Person (+ ever) + 3. Form + Rest (+ yet)?",
+      saetze:[
+        {w:["Have","you","ever","played","cricket?"], hint:"Hast du jemals Cricket gespielt?"},
+        {w:["Has","Olivia","seen","the","film","yet?"], hint:"Hat Olivia den Film schon gesehen?"},
+        {w:["Have","you","finished","your","new","film","yet?"], hint:"Hast du deinen neuen Film schon fertig?"},
+        {w:["How","many","films","have","you","made?"], hint:"Wie viele Filme hast du gemacht?"},
+        {w:["Which","countries","have","you","visited?"], hint:"Welche Länder hast du besucht?"},
+        {w:["Have","you","ever","been","to","Hollywood?"], hint:"Bist du jemals in Hollywood gewesen?"}
+      ]},
+    { id:"qq", typ:"quiz", lernen:"q", icon:"🔎", titel:"Has or Have?", art:"Questions · 8 questions",
+      anleitung:"Choose the right word for the question.",
+      anleitungDe:"Wähle das richtige Wort für die Frage.",
+      tipp:"Has + he/she/it · Have + I/you/we/they · ever vor der 3. Form, yet am Ende",
+      fragen:[
+        {q:"___ you forgotten your homework?", o:["Has","Have"], c:1, e:"**Have** you …?"},
+        {q:"___ Fred fed the animals yet?", o:["Has","Have"], c:0, e:"Fred = he → **Has**."},
+        {q:"Where ___ you been? – In the park.", o:["has","have"], c:1, e:"Where **have** you been?"},
+        {q:"What ___ Olivia done today? – Her homework.", o:["has","have"], c:0, e:"What **has** Olivia done?"},
+        {q:"___ Dave and Luke ever won a prize?", o:["Has","Have"], c:1, e:"Dave and Luke = they → **Have**."},
+        {q:"Have you ___ stayed in a hotel?", o:["ever","yet","just"], c:0, e:"jemals → **ever**"},
+        {q:"Has Jay finished his homework ___?", o:["ever","yet","already"], c:1, e:"schon (Frage) → **yet** am Ende"},
+        {q:"Which question is right?", o:["Have you ever been to Berlin?","Have you been ever to Berlin?","Ever have you been to Berlin?"], c:0, e:"Have you **ever been** …?"}
+      ]},
+    { id:"shortq", typ:"quiz", lernen:"q", icon:"💬", titel:"Short answers", art:"Yes, I have. / No, I haven’t. · 8 questions", fest:true,
+      anleitung:"Choose the right **short answer**.",
+      anleitungDe:"Wähle die richtige **Kurzantwort**.",
+      tipp:"Yes, she has. · No, they haven’t.",
+      fragen:[
+        {q:"Have you helped Dad in the garden? – Yes, …", o:["I have.","I’ve.","I did."], c:0, e:"Yes, **I have.**"},
+        {q:"Has Jamila ever been to Hollywood? – No, …", o:["she hasn’t.","she haven’t.","she isn’t."], c:0, e:"No, **she hasn’t.**"},
+        {q:"Have the boys tidied the party room? – Yes, …", o:["they has.","they have.","he has."], c:1, e:"Yes, **they have.**"},
+        {q:"Have you phoned Grandma? – No, …", o:["I haven’t.","I don’t.","I hasn’t."], c:0, e:"No, **I haven’t.**"},
+        {q:"Has Sid had his food? – Yes, …", o:["it has.","it have.","it’s."], c:0, e:"Yes, **it has.** (Sid = the cat → it)"},
+        {q:"Have you and Holly finished? – Yes, …", o:["we have.","they have.","we has."], c:0, e:"you and Holly → Yes, **we have.**"},
+        {q:"Has Jay done his homework? – Yes, …", o:["he’s.","he has.","he did."], c:1, e:"Yes, **he has.** (keine Kurzform nach Yes)"},
+        {q:"Have they ever won a prize? – No, …", o:["they haven’t.","they hasn’t.","they didn’t."], c:0, e:"No, **they haven’t.**"}
+      ]},
+    { id:"shortswipe", typ:"swipe", lernen:"q", icon:"👉", titel:"Right or wrong?", art:"Questions & short answers · swipe",
+      anleitung:"Is it **right**? Swipe **right if it is right** and **left if it is wrong**.",
+      anleitungDe:"Ist es **richtig**? Wische nach **rechts, wenn es richtig ist**, und nach **links, wenn es falsch ist**.",
+      tipp:"Has/Have muss zur Person passen. Kurzantwort mit have/has.",
+      links:{t:"wrong", icon:"❌"}, rechts:{t:"right", icon:"✅"},
+      karten:[
+        {t:"Have you ever been to London? – Yes, I have.", r:"r", e:"Richtig!"},
+        {t:"Has Holly fed the guinea pigs? – Yes, she have.", r:"l", e:"Holly = she → Yes, **she has.**"},
+        {t:"Have you tidied your room yet? – No, I haven’t.", r:"r", e:"Richtig!"},
+        {t:"Has they finished? – Yes, they have.", r:"l", e:"they → **Have** they finished?"},
+        {t:"Have you ever eaten sushi? – No, I didn’t.", r:"l", e:"present perfect → No, **I haven’t.**"},
+        {t:"Has Luke phoned a friend? – Yes, he has.", r:"r", e:"Richtig!"},
+        {t:"Have you seen the film yet? – Yes, I’ve.", r:"l", e:"Nach Yes keine Kurzform: Yes, **I have.**"},
+        {t:"Have Dave and Luke ever won a prize? – No, they haven’t.", r:"r", e:"Richtig!"}
+      ]},
+    { id:"jamila", typ:"tippbau", icon:"🎬", titel:"Questions for Jamila", art:"Type the questions · 6 sentences",
+      anleitung:"You can ask the film star **Jamila** six questions. **Type** them. After 3 tries you can get help.",
+      anleitungDe:"Du darfst dem Filmstar **Jamila** sechs Fragen stellen. **Tippe** sie ein. Nach 3 Versuchen kannst du Hilfe holen.",
+      tipp:"Selbst getippt = 2 Flaggen, mit Hilfe = 1 Flagge. Fragezeichen nicht vergessen!",
+      karte:"🎬 Ask Jamila: <b>ever</b> – be to Hollywood? · <b>ever</b> – forget your lines? · <b>yet</b> – finish your new film? · <b>ever</b> – win a prize? · <b>how many</b> films – make? · <b>which</b> countries – visit?",
+      saetze:[
+        {aufgabe:"be to Hollywood – **ever**", hint:"Warst du jemals in Hollywood?", w:["Have","you","ever","been","to","Hollywood?"]},
+        {aufgabe:"forget your lines – **ever**", hint:"Hast du jemals deinen Text vergessen?", w:["Have","you","ever","forgotten","your","lines?"]},
+        {aufgabe:"finish your new film – **yet**", hint:"Hast du deinen neuen Film schon fertig?", w:["Have","you","finished","your","new","film","yet?"]},
+        {aufgabe:"win a prize – **ever**", hint:"Hast du jemals einen Preis gewonnen?", w:["Have","you","ever","won","a","prize?"]},
+        {aufgabe:"**how many** films – make", hint:"Wie viele Filme hast du gemacht?", w:["How","many","films","have","you","made?"]},
+        {aufgabe:"**which** countries – visit", hint:"Welche Länder hast du besucht?", w:["Which","countries","have","you","visited?"]}
+      ]},
+    { id:"heft2", typ:"auftrag", icon:"🎤", titel:"An interview", art:"Book p. 37, Ex. 10 · exercise book", bild:"🎤", material:["📖 Book p. 37","✏️ Exercise book"], punkte:3, warte:540, kopf:{ links:"S. 37, Ex. 10", mitte:"An interview" },
+      anleitung:"Look at **page 37, Ex. 10**. Write an **interview** in your **exercise book** – with a friend, someone from your family or a star you like.",
+      anleitungDe:"Schau auf **S. 37, Ex. 10**. Schreib ein **Interview** in dein **Heft** – mit einem Freund, jemandem aus deiner Familie oder einem Star, den du magst.",
+      aufgaben:[
+        {en:"Write the **heading**: page and exercise on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift**: links Seite und Aufgabe, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Start and end **politely**: Can I ask you some questions, please? … Thanks for the interview! – You’re welcome.", de:"Beginne und beende **höflich** (siehe Speaking skills S. 37)."},
+        {en:"Ask **5 questions** with **Have you ever …?** and write the answers (Yes, I have. / No, I haven’t. + one more sentence).", de:"Stell **5 Fragen** mit **Have you ever …?** und schreib die Antworten auf (Kurzantwort + ein weiterer Satz)."},
+        {en:"Then write **3 sentences** about the person: She has been to … She hasn’t …", de:"Schreib danach **3 Sätze** über die Person: She has been to … She hasn’t … (wie Ex. 10b)."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["A: Hi. Can I ask you some questions, please? – B: Yes, of course.","A: Have you ever been on TV? – B: Yes, I have. I was on TV when I was five.","Sarah **has been** to Berlin. She **hasn’t lived** in another country."] }},
+    { id:"irrmem", typ:"memory", icon:"🔀", titel:"Irregular verbs", art:"Verb – 3rd form · memory",
+      anleitung:"Find the pairs: **verb + third form**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Verb + dritte Form**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Liste S. 238, dritte Spalte.",
+      paare:[ {a:"find", b:"found"}, {a:"forget", b:"forgotten"}, {a:"get", b:"got"}, {a:"give", b:"given"},
+              {a:"go", b:"gone"}, {a:"have", b:"had"}, {a:"know", b:"known"}, {a:"make", b:"made"} ]},
+    { id:"irrrush", typ:"rush", icon:"⚡", titel:"3rd form rush", art:"Irregular verbs · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the **third form**? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt die **dritte Form**? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"go – went – gone · see – saw – seen …",
+      items:[
+        {q:"go", o:["gone","went","goed"], c:0}, {q:"see", o:["saw","seen","sawn"], c:1}, {q:"eat", o:["ate","eated","eaten"], c:2},
+        {q:"do", o:["done","did","doed"], c:0}, {q:"forget", o:["forgot","forgotten","forgetted"], c:1}, {q:"give", o:["gave","gived","given"], c:2},
+        {q:"be", o:["been","was","were"], c:0}, {q:"win", o:["winned","won","wan"], c:1}, {q:"write", o:["wrote","writed","written"], c:2},
+        {q:"take", o:["taken","took","taked"], c:0}, {q:"buy", o:["buyed","bought","boughten"], c:1}, {q:"know", o:["knew","knowed","known"], c:2},
+        {q:"make", o:["made","maked","maden"], c:0}, {q:"feed", o:["feeded","fed","fod"], c:1}, {q:"find", o:["finded","fand","found"], c:2}
+      ]},
+    { id:"final", typ:"quiz", icon:"🏆", titel:"Final challenge", art:"Present perfect · 12 questions", fest:true,
+      anleitung:"Show what you can do! Choose the right answer.",
+      anleitungDe:"Zeig, was du kannst! Wähle die richtige Antwort.",
+      tipp:"have/has + 3. Form · already, just, yet, ever · Kurzantworten",
+      fragen:[
+        {q:"Jay ___ talked to Jamila.", o:["have","has","is"], c:1, e:"Jay = he → **has** talked."},
+        {q:"We have ___ finished our questions.", o:["yet","already","ever"], c:1, e:"We have **already** finished."},
+        {q:"I ___ done my homework yet.", o:["haven’t","hasn’t","didn’t"], c:0, e:"I **haven’t** done it yet."},
+        {q:"She has ___ the film.", o:["saw","seen","see"], c:1, e:"see – saw – **seen**"},
+        {q:"They’ve just ___ a pizza.", o:["ate","eat","eaten"], c:2, e:"eat – ate – **eaten**"},
+        {q:"___ you ever been to Berlin?", o:["Has","Have","Did"], c:1, e:"**Have** you ever been …?"},
+        {q:"Has Holly fed the guinea pigs ___?", o:["yet","already","just"], c:0, e:"Frage → **yet** am Ende."},
+        {q:"Have you tidied your room? – No, …", o:["I haven’t.","I hasn’t.","I didn’t."], c:0, e:"No, **I haven’t.**"},
+        {q:"Has Dave won a prize? – Yes, …", o:["he’s.","he has.","he have."], c:1, e:"Yes, **he has.**"},
+        {q:"What ___ you done today?", o:["has","have","did"], c:1, e:"What **have** you done today?"},
+        {q:"„He’s arrived.“ means …", o:["He is arrived.","He has arrived.","He was arrived."], c:1, e:"He’s arrived = He **has** arrived."},
+        {q:"Which sentence is right?", o:["I have already seen it.","I have seen already it.","I already have seen it yet."], c:0, e:"have + **already** + 3. Form."}
+      ]},
+    { id:"end3", typ:"auftrag", icon:"🏁", titel:"Week 1 finished!", art:"Show your result", bild:"🏆", punkte:0, warte:10,
+      anleitung:"Great! **Week 1** is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code**.",
+      anleitungDe:"Super! **Woche 1** ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[ {en:"Time left? Play the **bonus games** or **Treasure Collectors** (link below).", de:"Noch Zeit? Spiel die **Bonus-Spiele** oder **Treasure Collectors** (Link unten)."} ]},
+
+    /* ---------- Bonus ---------- */
+    { id:"jobsmem", typ:"memory", icon:"🧹", titel:"Household jobs", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Hausarbeiten aus Unit 2, Station 1.",
+      paare:[ {a:"tidy my room", b:"mein Zimmer aufräumen"}, {a:"take the rubbish out", b:"den Müll rausbringen"}, {a:"do the washing-up", b:"abwaschen"}, {a:"lay the table", b:"den Tisch decken"},
+              {a:"clear the table", b:"den Tisch abräumen"}, {a:"feed the cat", b:"die Katze füttern"}, {a:"help with the shopping", b:"beim Einkaufen helfen"}, {a:"make dinner", b:"Abendessen machen"} ]},
+    { id:"ppmix", typ:"rush", icon:"⚡", titel:"has / have rush", art:"60 seconds", ziel:10, zeit:60,
+      anleitung:"**has** or **have**? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"**has** oder **have**? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"he/she/it → has · I/you/we/they → have",
+      items:[
+        {q:"She ___ gone.", o:["has","have"], c:0}, {q:"We ___ eaten.", o:["has","have"], c:1}, {q:"Jay ___ phoned.", o:["has","have"], c:0},
+        {q:"I ___ seen it.", o:["has","have"], c:1}, {q:"It ___ started.", o:["has","have"], c:0}, {q:"They ___ won.", o:["has","have"], c:1},
+        {q:"My dad ___ cooked.", o:["has","have"], c:0}, {q:"You ___ forgotten!", o:["has","have"], c:1}, {q:"Holly ___ arrived.", o:["has","have"], c:0},
+        {q:"The boys ___ tidied.", o:["has","have"], c:1}, {q:"Sid ___ eaten.", o:["has","have"], c:0}, {q:"Jay and Dave ___ helped.", o:["has","have"], c:1}
+      ]}
+  ]
+});
+</script>
+</body>
+</html>
