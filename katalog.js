@@ -65,6 +65,7 @@ const FRS = {
         { id:"pf5u1", kat:"lesson", titel:"Unit 1: Let’s start!", untertitel:"Zoom in & Way in · book p. 10–13", pfad:"englisch/klasse5/lernpfad-unit1.html", icon:"🧭", max:168 },
         { id:"ka5u1", kat:"exam", titel:"Class test 2: Unit 1", untertitel:"Checklist · games · mock exam", pfad:"englisch/klasse5/ka2-mock-exam.html", icon:"🏆", max:74 },
         { id:"pf5n1", kat:"lesson", titel:"Revision path: Unit 1", untertitel:"Family, rooms, be · book p. 14–20", pfad:"englisch/klasse5/lernpfad-revision-unit1.html", icon:"🔁", max:170 },
+        { id:"pf5e1", kat:"lesson", titel:"Week 1: be – no, questions, short answers", untertitel:"Unit 2 · G7 · book p. 40–41, 44", pfad:"englisch/klasse5/lernpfad-elternzeit-w1.html", icon:"🧭", max:156 },
         { id:"shop5", kat:"country", titel:"At the Corner Shop", untertitel:"Money, food & shopping", pfad:"englisch/klasse5/corner-shop.html", icon:"💷", max:42 }
       ] },
       { k:6,  id:"e6",  themen:[

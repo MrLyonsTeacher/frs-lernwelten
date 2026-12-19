@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Week 1: be – no, questions, short answers – Lesson path</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../lernwelt/lernwelt.css">
+<link rel="stylesheet" href="../../lernwelt/themes.css">
+</head>
+<body>
+<main class="lw" id="app"></main>
+<script src="../../qrcode.js"></script>
+<script src="../../ergebnis.js"></script>
+<script src="../../lernwelt/lernwelt.js"></script>
+<script src="../../lernwelt/thema.js"></script>
+<script>
+/* Elternzeit-Lernpfad Klasse 5 · Woche 1 (22.–26.02.2027) · Orange Line 1 · Unit 2, Etappe G (Jahresplan Kl. 5).
+   be-Training: Verneinung (’m not, isn’t, aren’t), Fragen und Kurzantworten (G7 S. 166) + Mediation „A new school“ (Buch S. 44).
+   Eine Woche = 3 Englischtage der 5b: Di 4. Std. (45 Min.), Mi 3.–4. Std. (90 Min.), Do 7. Std. (45 Min.).
+   Fortschritt bleibt auf dem iPad gespeichert; am Ende jedes Tages Ergebnis-Code zeigen.
+   Wortschatz nur aus Orange Line 1, Unit 1–2 (Schule, Schulsachen, Fächer, Familie, Zimmer). */
+TH.start({
+  k:5, kat:"lesson", id:"pf5e1", icon:"🧭", kartenSymbol:"🌋",
+  bild:"../welten/k5-country.jpg",
+  titel:"Week 1: be – no, questions, short answers", untertitel:"Unit 2 · G7 · book p. 40–41, 44",
+  text:"This week you work on your own. Follow the Lava Trail day by day. You need your book, your exercise book and a pen.",
+
+  pfad:[
+    { titel:"Day 1 · Start", de:"Tag 1 (Dienstag) · Los geht’s", icon:"🚩", min:3, steps:["l:start"] },
+    { titel:"Day 1 · am, is, are", de:"Tag 1 · Wiederholung be", icon:"🧩", min:12, steps:["c:be","l:be","l:besort"] },
+    { titel:"Day 1 · I’m not, isn’t, aren’t", de:"Tag 1 · Verneinung mit be", icon:"🚫", min:22, steps:["c:not","l:notq","l:notbau","l:heft1"] },
+    { titel:"Day 1 · Finished", de:"Tag 1 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end1"] },
+
+    { titel:"Day 2 · Questions with be", de:"Tag 2 (Mittwoch) · Fragen mit be", icon:"❓", min:20, steps:["l:start2","c:q","l:qbau","l:qq"] },
+    { titel:"Day 2 · Short answers", de:"Tag 2 · Kurzantworten", icon:"💬", min:20, steps:["c:short","l:shortq","l:shortswipe"] },
+    { titel:"Day 2 · Interview a new student", de:"Tag 2 · Interview schreiben", icon:"🎤", min:20, steps:["l:interview","l:heft2"] },
+    { titel:"Day 2 · Words of the week", de:"Tag 2 · Vokabeln der Woche", icon:"📒", min:20, steps:["l:vokwoche","l:vschool","l:vrush"] },
+    { titel:"Day 2 · Finished", de:"Tag 2 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end2"] },
+
+    { titel:"Day 3 · Mediation: A new school", de:"Tag 3 (Donnerstag) · Sprachmittlung S. 44", icon:"🔁", min:25, steps:["l:start3","c:med","l:medq","l:med"] },
+    { titel:"Day 3 · Final challenge", de:"Tag 3 · Abschluss-Challenge", icon:"🏆", min:15, steps:["l:final"] },
+    { titel:"Day 3 · Finished", de:"Tag 3 · Ergebnis zeigen", icon:"🏁", min:5, steps:["l:end3"] }
+  ],
+  pfadBonus:["l:vsub","l:bemix"],
+  pfadLinks:[ { icon:"🌋", titel:"Volcano Hello", untertitel:"be · Question Pairs", href:"to-be.html" },
+              { icon:"🎒", titel:"Vocab Trainer: Unit 2", untertitel:"This is my school · Mock Test", href:"vokabeltrainer.html?u=2" },
+              { icon:"👔", titel:"School in England", untertitel:"Uniforms, tutor groups, school days", href:"school-in-england.html" } ],
+
+  lehrer:`<p><b>Worum geht es?</b> Lernpfad für die <b>Elternzeit von Herrn Lyons, Woche 1 (22.–26.02.2027)</b> in Englisch Klasse 5b (Orange Line 1, Unit 2). Die Schüler wiederholen und üben <b>be</b>: Verneinung (I’m not, isn’t, aren’t), Fragen und Kurzantworten (Grammatik G7, Buch S. 166), dazu die Sprachmittlung „A new school“ (Buch S. 44). Sie arbeiten allein mit iPad, Buch und Heft. Die App führt sie Schritt für Schritt; die nächste Station öffnet sich erst, wenn die vorige erledigt ist.</p>
+    <p><b>Was die Vertretung tun muss:</b></p>
+    <ol><li>Zu Beginn: alle öffnen auf dem iPad <b>Fire Island → Lesson path → Week 1</b>. Falls der Lernpfad nicht sichtbar ist: den <b>Freigabe-QR</b> zeigen (liegt im Vertretungsordner).</li>
+    <li>Darauf achten, dass alle <b>Buch, Heft und Stift</b> auf dem Tisch haben. Ton nur mit Kopfhörern – alle Texte stehen auch zum Lesen da.</li>
+    <li>Die Schüler arbeiten leise und allein. Wer fertig ist, macht die <b>Bonus-Spiele</b> unten auf der Seite.</li>
+    <li><b>5 Minuten vor Schluss</b> jeden Tag: Alle tippen oben auf <b>🏁 Finished?</b>, tragen ihr Kürzel ein und zeigen den <b>QR-Code</b>. Bitte mit <i>ergebnisse.html</i> scannen oder abfotografieren.</li>
+    <li>Die <b>Heftaufgaben</b> (✏️) am Donnerstag kurz stichprobenartig ansehen (Kopf, Datum, Anzahl der Sätze).</li></ol>
+    <table><tr><th>Tag</th><th>Stationen</th><th>Buch / Heft</th></tr>
+    <tr><td>Di 23.02. (4. Std., 45 Min.)</td><td>Day 1: am/is/are, I’m not / isn’t / aren’t</td><td>Heft: 6 Sätze „That’s not true!“</td></tr>
+    <tr><td>Mi 24.02. (3.–4. Std., 90 Min.)</td><td>Day 2: Fragen, Kurzantworten, Interview, Vokabeln der Woche</td><td>Heft: Interview (6 Fragen + Antworten), Vokabeln der Woche</td></tr>
+    <tr><td>Do 25.02. (7. Std., 45 Min.)</td><td>Day 3: Mediation „A new school“, Final challenge</td><td>Buch S. 44 · Heft: Antworten auf Deutsch</td></tr></table>
+    <p>Mo 22.02. hat die 5b kein Englisch. Wer an einem Tag nicht fertig wird, macht beim nächsten Mal dort weiter – der Fortschritt bleibt auf dem iPad gespeichert.</p>
+    <p><b>Falls die iPads nicht gehen:</b> Buch S. 40–41 (Language detectives, G7 S. 166 lesen) und die Übungen zu isn’t/aren’t und Kurzantworten schriftlich ins Heft; danach S. 44 (Mediation) ins Heft.</p>`,
+
+  lernen: {
+    be: { titel:"am, is, are", folien:[
+      {bild:"🧩", titel:"The verb be", formel:"I | am · he / she / it | is · you / we / they | are", bsp:["**I’m** in class 5.","**Jay is** new at school. = **He’s** new.","**Holly and Olivia are** friends. = **They’re** friends."], de:"**I → am** · **he, she, it → is** · **you, we, they → are**"}
+    ]},
+    not: { titel:"I’m not · isn’t · aren’t", folien:[
+      {bild:"🚫", titel:"Saying no", formel:"I am | → | I’m not", bsp:["**I’m not** late.","**He isn’t** in the classroom.","**They aren’t** at home."], de:"Verneinung mit be: **not** kommt hinter am / is / are."},
+      {bild:"✂️", titel:"Short forms", text:"I am not → **I’m not** · he is not → **he isn’t** · she is not → **she isn’t** · it is not → **it isn’t** · we are not → **we aren’t** · you are not → **you aren’t** · they are not → **they aren’t**", de:"Beim Sprechen und in Briefen nimmt man die **Kurzform**. Achtung: **I’m not** – nie „I amn’t“!"},
+      {bild:"🙅", titel:"That’s not true!", text:"Luke is a cat. – **No! Luke isn’t a cat. He’s a boy.**", de:"So verbesserst du einen falschen Satz: erst verneinen, dann richtig sagen."}
+    ]},
+    q: { titel:"Questions with be", folien:[
+      {bild:"❓", titel:"am / is / are jumps to the front", formel:"You are new. | → | Are you new?", bsp:["Jay **is** from London. → **Is** Jay from London?","They **are** in class 5. → **Are** they in class 5?","I **am** late. → **Am** I late?"], de:"Bei einer Frage rückt **am / is / are** nach vorne. Am Ende steht ein **?**"},
+      {bild:"🔎", titel:"Question words", formel:"Where | is | your school?", bsp:["**Where** is your bag?","**What** is your favourite subject?","**Who** is your teacher?","**How old** are you?"], de:"Fragewort zuerst, dann **am / is / are**: Where is …? What is …? Who is …? How old are you?"}
+    ]},
+    short: { titel:"Short answers", folien:[
+      {bild:"💬", titel:"Yes or no?", formel:"Are you new? | → | Yes, I am. · No, I’m not.", bsp:["Is Jay nice? – **Yes, he is.**","Is the bag new? – **No, it isn’t.**","Are you friends? – **Yes, we are.**","Are they late? – **No, they aren’t.**"], de:"Kurzantwort: **Yes / No + Person + am/is/are (not)**. Bei „Yes“ keine Kurzform: **Yes, he is.** (nicht: Yes, he’s.)"}
+    ]},
+    med: { titel:"Mediation", folien:[
+      {bild:"🔁", titel:"What is mediation?", text:"Someone doesn’t understand English. You help: you tell them **the important things in German**.", de:"Sprachmittlung: Du erklärst jemandem **auf Deutsch**, was in einem englischen Text steht. Du übersetzt **nicht Wort für Wort** – nur das, was gefragt ist."},
+      {bild:"🧭", titel:"How to do it", text:"1. Read the **German questions** first. · 2. Find the answers in the **English text**. · 3. Write **short answers in German**.", de:"1. Zuerst die **deutschen Fragen** lesen. · 2. Die Antworten im **englischen Text** suchen und markieren (im Kopf oder auf einem Zettel). · 3. **Kurz auf Deutsch** antworten."}
+    ]}
+  },
+
+  levels: [
+    /* ================= DAY 1 ================= */
+    { id:"start", typ:"auftrag", icon:"🚩", titel:"Get ready", art:"How it works", bild:"🎒", punkte:0, warte:20,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome to the **Lava Trail**! This week you work on **Unit 2** on your own. Today is **Day 1**.",
+      anleitungDe:"Willkommen auf dem **Lava Trail**! Diese Woche arbeitest du selbstständig an **Unit 2**. Heute ist **Tag 1**.",
+      aufgaben:[
+        {en:"Put your **book**, your **exercise book** and a **pen** on your table.", de:"Leg dein **Buch**, dein **Heft** und einen **Stift** auf den Tisch."},
+        {en:"Do the steps **one after the other**. The next step opens when you finish one.", de:"Mach die Schritte **nacheinander**. Der nächste Schritt geht auf, wenn du einen fertig hast."},
+        {en:"📖 = book · ✏️ = exercise book · 🎮 = play and collect flags", de:"📖 = Buch · ✏️ = Heft · 🎮 = spielen und Flaggen sammeln"},
+        {en:"At the end of the lesson: tap **🏁 Finished?** and show your QR code.", de:"Am Ende der Stunde: Tippe auf **🏁 Finished?** und zeig deinen QR-Code."}
+      ]},
+    { id:"be", typ:"quiz", lernen:"be", icon:"🧩", titel:"am, is or are?", art:"The verb be · 10 questions",
+      anleitung:"Choose **am**, **is** or **are**.",
+      anleitungDe:"Wähle **am**, **is** oder **are**.",
+      tipp:"I → am · he, she, it → is · you, we, they → are",
+      fragen:[
+        {q:"I ___ in class 5b.", o:["am","is","are"], c:0, e:"**I am** in class 5b."},
+        {q:"Jay ___ new at school.", o:["am","is","are"], c:1, e:"Jay = he → **is**."},
+        {q:"My pencil case ___ blue.", o:["am","is","are"], c:1, e:"the pencil case = it → **is**."},
+        {q:"Holly and Olivia ___ friends.", o:["am","is","are"], c:2, e:"Holly and Olivia = they → **are**."},
+        {q:"We ___ in the classroom.", o:["am","is","are"], c:2, e:"**We are** in the classroom."},
+        {q:"Mr Swindon ___ a teacher.", o:["am","is","are"], c:1, e:"Mr Swindon = he → **is**."},
+        {q:"You ___ my best friend.", o:["am","is","are"], c:2, e:"**You are** my best friend."},
+        {q:"The rulers ___ in my bag.", o:["am","is","are"], c:2, e:"the rulers = they → **are**."},
+        {q:"It ___ Monday today.", o:["am","is","are"], c:1, e:"**It is** Monday."},
+        {q:"I ___ good at maths.", o:["am","is","are"], c:0, e:"**I am** good at maths."}
+      ]},
+    { id:"besort", typ:"sortieren", icon:"🗂️", titel:"am, is or are?", art:"Sort the words", bisRichtig:true,
+      anleitung:"Which form of **be** goes with the word? Tap the right group. Play until every word is right.",
+      anleitungDe:"Welche Form von **be** passt zu dem Wort? Tippe auf die richtige Gruppe. Spiel, bis alle richtig sind.",
+      tipp:"I → am · he, she, it, one person / thing → is · you, we, they, two or more → are",
+      koerbe:[ {t:"am", info:"👤", tipp:"nur I"}, {t:"is", info:"☝️", tipp:"he, she, it, eine Person/Sache"}, {t:"are", info:"👥", tipp:"you, we, they, mehrere"} ],
+      items:[ {t:"I", k:0}, {t:"Jay", k:1}, {t:"my teacher", k:1}, {t:"the school", k:1}, {t:"she", k:1}, {t:"it", k:1},
+              {t:"we", k:2}, {t:"you", k:2}, {t:"Luke and Dave", k:2}, {t:"my felt-tips", k:2}, {t:"they", k:2}, {t:"the pupils", k:2} ]},
+    { id:"notq", typ:"quiz", lernen:"not", icon:"🚫", titel:"I’m not, isn’t or aren’t?", art:"Saying no · 10 questions", fest:true,
+      anleitung:"Choose the right short form: **’m not**, **isn’t** or **aren’t**.",
+      anleitungDe:"Wähle die richtige Kurzform: **’m not**, **isn’t** oder **aren’t**.",
+      tipp:"I → I’m not · he, she, it → isn’t · you, we, they → aren’t",
+      fragen:[
+        {q:"I ___ late today.", o:["’m not","isn’t","aren’t"], c:0, e:"**I’m not** late."},
+        {q:"Jay ___ in the classroom.", o:["’m not","isn’t","aren’t"], c:1, e:"Jay = he → **isn’t**."},
+        {q:"We ___ at home. We’re at school.", o:["’m not","isn’t","aren’t"], c:2, e:"**We aren’t** at home."},
+        {q:"My bag ___ under the table.", o:["’m not","isn’t","aren’t"], c:1, e:"my bag = it → **isn’t**."},
+        {q:"Holly and Luke ___ in class 7.", o:["’m not","isn’t","aren’t"], c:2, e:"Holly and Luke = they → **aren’t**."},
+        {q:"You ___ my brother!", o:["’m not","isn’t","aren’t"], c:2, e:"**You aren’t** my brother."},
+        {q:"Maths ___ my favourite subject.", o:["’m not","isn’t","aren’t"], c:1, e:"maths = it → **isn’t**."},
+        {q:"I ___ good at art.", o:["’m not","isn’t","aren’t"], c:0, e:"**I’m not** good at art."},
+        {q:"The scissors ___ in my pencil case.", o:["’m not","isn’t","aren’t"], c:2, e:"scissors = they → **aren’t**."},
+        {q:"Which is **wrong**?", o:["I’m not ten.","I amn’t ten.","She isn’t ten."], c:1, e:"Es gibt kein „amn’t“. Richtig: **I’m not**."}
+      ]},
+    { id:"notbau", typ:"satzbau", lernen:"not", icon:"🧱", titel:"That’s not true!", art:"Saying no · 6 sentences",
+      anleitung:"Tap the words in the right order.",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an.",
+      tipp:"Person + ’m not / isn’t / aren’t + Rest.",
+      saetze:[
+        {w:["I’m","not","from","London."], hint:"Ich bin nicht aus London."},
+        {w:["Jay","isn’t","in","the","library."], hint:"Jay ist nicht in der Bibliothek."},
+        {w:["We","aren’t","late","today."], hint:"Wir sind heute nicht zu spät."},
+        {w:["My","ruler","isn’t","in","my","bag."], hint:"Mein Lineal ist nicht in meiner Tasche."},
+        {w:["The","pupils","aren’t","in","the","classroom."], hint:"Die Schüler sind nicht im Klassenzimmer."},
+        {w:["Luke","isn’t","a","cat.","He’s","a","boy."], hint:"Luke ist keine Katze. Er ist ein Junge."}
+      ]},
+    { id:"heft1", typ:"auftrag", icon:"✏️", titel:"That’s not true!", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:2, warte:180, kopf:{ links:"Unit 2", mitte:"That’s not true!" },
+      anleitung:"Correct the **wrong sentences** in your **exercise book**.",
+      anleitungDe:"Verbessere die **falschen Sätze** in deinem **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 2 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 2, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"1 I’m a teacher. · 2 My school is in London. · 3 Sherlock is a cat. · 4 My parents are eleven. · 5 Maths is a colour. · 6 We are in class 9.", de:"Diese 6 Sätze sind falsch. Schreib jeden Satz verneint und dann richtig."},
+        {en:"Mark **’m not / isn’t / aren’t** with a colour.", de:"Markiere **’m not / isn’t / aren’t** farbig."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["1 I**’m not** a teacher. I’m a pupil.","3 Sherlock **isn’t** a cat. He’s a dog."] }},
+    { id:"end1", typ:"auftrag", icon:"🏁", titel:"Well done – Day 1!", art:"Show your result", bild:"🏁", punkte:0, warte:10,
+      anleitung:"Day 1 is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code** to the teacher.",
+      anleitungDe:"Tag 1 ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[
+        {en:"Time left? Play the **bonus games** at the bottom of the page.", de:"Noch Zeit? Spiel die **Bonus-Spiele** unten auf der Seite."}
+      ]},
+
+    /* ================= DAY 2 ================= */
+    { id:"start2", typ:"auftrag", icon:"🚩", titel:"Day 2", art:"How it works", bild:"🎒", punkte:0, warte:15,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome back! Today is **Day 2** – a double lesson. Today you ask **questions** and give **short answers**.",
+      anleitungDe:"Willkommen zurück! Heute ist **Tag 2** – eine Doppelstunde. Heute geht es um **Fragen** und **Kurzantworten**.",
+      aufgaben:[
+        {en:"Open your **book** on **page 166** (G7). Read it first.", de:"Schlag dein **Buch** auf **S. 166** (G7) auf und lies die Seite zuerst."}
+      ]},
+    { id:"qbau", typ:"satzbau", lernen:"q", icon:"❓", titel:"Build the questions", art:"Questions with be · 6 sentences",
+      anleitung:"Tap the words in the right order. Don’t forget: **am / is / are** comes first!",
+      anleitungDe:"Tippe die Wörter in der richtigen Reihenfolge an. Denk daran: **am / is / are** kommt nach vorne!",
+      tipp:"Is / Are + Person + Rest + ?",
+      saetze:[
+        {w:["Are","you","new","here?"], hint:"Bist du neu hier?"},
+        {w:["Is","Jay","in","your","class?"], hint:"Ist Jay in deiner Klasse?"},
+        {w:["Are","they","good","at","sport?"], hint:"Sind sie gut in Sport?"},
+        {w:["Is","your","teacher","nice?"], hint:"Ist deine Lehrerin / dein Lehrer nett?"},
+        {w:["Where","is","the","library?"], hint:"Wo ist die Bibliothek?"},
+        {w:["What","is","your","favourite","subject?"], hint:"Was ist dein Lieblingsfach?"}
+      ]},
+    { id:"qq", typ:"quiz", lernen:"q", icon:"🔎", titel:"Which question is right?", art:"Questions · 8 questions",
+      anleitung:"Choose the **right question**.",
+      anleitungDe:"Wähle die **richtige Frage**.",
+      tipp:"am / is / are vorne – bei Fragewörtern: Fragewort + is / are.",
+      fragen:[
+        {q:"You are from Greenwich. → Question:", o:["You are from Greenwich?","Are you from Greenwich?","Is you from Greenwich?"], c:1, e:"**Are you** from Greenwich?"},
+        {q:"Jay is eleven. → Question:", o:["Is Jay eleven?","Jay is eleven?","Are Jay eleven?"], c:0, e:"**Is Jay** eleven?"},
+        {q:"Ask about the bag:", o:["Where your bag is?","Where is your bag?","Where are your bag?"], c:1, e:"**Where is** your bag?"},
+        {q:"Ask about the age:", o:["How old you are?","How old is you?","How old are you?"], c:2, e:"**How old are** you?"},
+        {q:"Ask about the teacher:", o:["Who is your teacher?","Who your teacher is?","Who are your teacher?"], c:0, e:"**Who is** your teacher?"},
+        {q:"Ask about the twins:", o:["Is the twins in class 5?","Are the twins in class 5?","The twins are in class 5?"], c:1, e:"the twins = they → **Are** the twins …?"},
+        {q:"Ask about the subject:", o:["What is your favourite subject?","What your favourite subject is?","What are your favourite subject?"], c:0, e:"**What is** your favourite subject?"},
+        {q:"Which question is right?", o:["Am I late?","Is I late?","Are I late?"], c:0, e:"I → **Am** I late?"}
+      ]},
+    { id:"shortq", typ:"quiz", lernen:"short", icon:"💬", titel:"Short answers", art:"Yes, I am. / No, I’m not. · 10 questions", fest:true,
+      anleitung:"Choose the right **short answer**.",
+      anleitungDe:"Wähle die richtige **Kurzantwort**.",
+      tipp:"Yes, he is. · No, he isn’t. – Nach „Yes“ keine Kurzform!",
+      fragen:[
+        {q:"Are you in class 5? – Yes, …", o:["I am.","I’m.","you are."], c:0, e:"Yes, **I am.** (nicht: Yes, I’m.)"},
+        {q:"Is Jay new? – Yes, …", o:["he’s.","he is.","she is."], c:1, e:"Yes, **he is.**"},
+        {q:"Is Holly late? – No, …", o:["she isn’t.","he isn’t.","she aren’t."], c:0, e:"Holly = she → No, **she isn’t.**"},
+        {q:"Are Luke and Dave friends? – Yes, …", o:["he is.","they are.","we are."], c:1, e:"Luke and Dave = they → Yes, **they are.**"},
+        {q:"Is the pencil case red? – No, …", o:["it isn’t.","it aren’t.","he isn’t."], c:0, e:"the pencil case = it → No, **it isn’t.**"},
+        {q:"Are you twelve? – No, …", o:["I amn’t.","I’m not.","I isn’t."], c:1, e:"No, **I’m not.**"},
+        {q:"Are the books on the shelf? – Yes, …", o:["it is.","they are.","they is."], c:1, e:"the books = they → Yes, **they are.**"},
+        {q:"Is Mr Swindon your teacher? – Yes, …", o:["he is.","she is.","it is."], c:0, e:"Mr Swindon = he → Yes, **he is.**"},
+        {q:"Are you and your sister twins? – No, …", o:["we aren’t.","they aren’t.","we isn’t."], c:0, e:"you and your sister = we → No, **we aren’t.**"},
+        {q:"Is it Friday today? – No, …", o:["it isn’t.","it’s not Friday is.","it aren’t."], c:0, e:"No, **it isn’t.**"}
+      ]},
+    { id:"shortswipe", typ:"swipe", lernen:"short", icon:"👉", titel:"Right or wrong?", art:"Short answers · swipe",
+      anleitung:"Is the short answer **right**? Swipe **right if it is right** and **left if it is wrong**.",
+      anleitungDe:"Ist die Kurzantwort **richtig**? Wische nach **rechts, wenn sie richtig ist**, und nach **links, wenn sie falsch ist**.",
+      tipp:"Person in der Antwort muss zur Frage passen: Are you …? – Yes, I am.",
+      links:{t:"wrong", icon:"❌"}, rechts:{t:"right", icon:"✅"},
+      karten:[
+        {t:"Are you new? – Yes, I am.", r:"r", e:"Richtig!"},
+        {t:"Is Olivia your friend? – Yes, he is.", r:"l", e:"Olivia = she → Yes, **she is.**"},
+        {t:"Are they in the library? – No, they aren’t.", r:"r", e:"Richtig!"},
+        {t:"Is your bag black? – Yes, it’s.", r:"l", e:"Nach Yes keine Kurzform: Yes, **it is.**"},
+        {t:"Am I late? – No, you aren’t.", r:"r", e:"Richtig!"},
+        {t:"Are you good at PE? – No, I isn’t.", r:"l", e:"I → No, **I’m not.**"},
+        {t:"Is Dave in class 5? – Yes, he is.", r:"r", e:"Richtig!"},
+        {t:"Are the rulers in the box? – Yes, it is.", r:"l", e:"the rulers = they → Yes, **they are.**"}
+      ]},
+    { id:"interview", typ:"tippbau", icon:"🎤", titel:"Interview a new student", art:"Type the questions · 6 sentences",
+      anleitung:"A new student is in your class. Her name is **Mia**. **Type** your questions. After 3 tries you can get help.",
+      anleitungDe:"In deiner Klasse ist eine neue Schülerin, **Mia**. **Tippe** deine Fragen ein. Nach 3 Versuchen kannst du Hilfe holen.",
+      tipp:"Selbst getippt = 2 Flaggen, mit Hilfe = 1 Flagge. Fragezeichen nicht vergessen!",
+      karte:"🎤 Ask Mia: <b>age</b> · <b>from</b> London? · <b>favourite subject</b> · <b>good at</b> sport? · <b>teacher</b> · <b>where</b> her bag?",
+      saetze:[
+        {aufgabe:"her **age**", hint:"Wie alt bist du?", w:["How","old","are","you?"]},
+        {aufgabe:"from **London**?", hint:"Bist du aus London?", w:["Are","you","from","London?"]},
+        {aufgabe:"her **favourite subject**", hint:"Was ist dein Lieblingsfach?", w:["What","is","your","favourite","subject?"], alt:["What’s your favourite subject?"]},
+        {aufgabe:"good at **sport**?", hint:"Bist du gut in Sport?", w:["Are","you","good","at","sport?"], alt:["Are you good at PE?"]},
+        {aufgabe:"her **teacher**", hint:"Wer ist deine Lehrerin / dein Lehrer?", w:["Who","is","your","teacher?"], alt:["Who’s your teacher?"]},
+        {aufgabe:"her **bag**", hint:"Wo ist deine Tasche?", w:["Where","is","your","bag?"], alt:["Where’s your bag?"]}
+      ]},
+    { id:"heft2", typ:"auftrag", icon:"✏️", titel:"My interview", art:"Exercise book", bild:"✏️", material:["✏️ Exercise book"], punkte:2, warte:240, kopf:{ links:"Unit 2", mitte:"Interview with a new student" },
+      anleitung:"Write the interview with **Mia** in your **exercise book**: 6 questions and Mia’s **answers**.",
+      anleitungDe:"Schreib das Interview mit **Mia** in dein **Heft**: 6 Fragen und Mias **Antworten**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: Unit 2 on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Unit 2, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"Use your questions from the game. Invent Mia’s answers.", de:"Nimm deine Fragen aus dem Spiel. Mias Antworten denkst du dir aus."},
+        {en:"Use **3 short answers**: Yes, I am. / No, I’m not.", de:"Benutze **3 Kurzantworten**: Yes, I am. / No, I’m not."}
+      ],
+      muster:{ titel:"📌 Example", zeilen:["**You:** Are you from London?","**Mia:** No, I’m not. I’m from Leeds.","**You:** What is your favourite subject?","**Mia:** It’s art."] }},
+    { id:"vokwoche", typ:"auftrag", icon:"📒", titel:"Words of the week", art:"Exercise book / vocabulary book", bild:"📒", material:["✏️ Vocabulary book"], punkte:2, warte:300,
+      anleitung:"Write the **words of the week** in your vocabulary book.",
+      anleitungDe:"Schreib die **Vokabeln der Woche** in dein Vokabelheft.",
+      aufgaben:[
+        {en:"Words: see the **list from Mr Lyons** (Unit 2, week 1).", de:"Welche Wörter: siehe **Vokabelschreibplan von Herrn Lyons** (Unit 2, Woche 1). [Platzhalter – wird eingetragen]"},
+        {en:"English left, German right. Check your spelling!", de:"Links Englisch, rechts Deutsch. Achte auf die Rechtschreibung!"}
+      ]},
+    { id:"vschool", typ:"memory", icon:"🎒", titel:"School things", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Schulsachen aus Unit 2.",
+      paare:[ {a:"ruler", b:"Lineal"}, {a:"eraser", b:"Radiergummi"}, {a:"pencil case", b:"Federmäppchen"}, {a:"exercise book", b:"Übungsheft"},
+              {a:"glue", b:"Klebstoff"}, {a:"pencil sharpener", b:"Anspitzer"}, {a:"calculator", b:"Taschenrechner"}, {a:"felt-tip", b:"Filzstift"} ]},
+    { id:"vrush", typ:"rush", icon:"⚡", titel:"Word rush", art:"German → English · 60 seconds", ziel:10, zeit:60,
+      anleitung:"What’s the English word? Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wie heißt das Wort auf Englisch? Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"Wörter aus Unit 2.",
+      items:[
+        {q:"Lineal", o:["ruler","eraser","glue"], c:0}, {q:"Radiergummi", o:["calculator","eraser","felt-tip"], c:1}, {q:"Federmäppchen", o:["exercise book","bag","pencil case"], c:2},
+        {q:"Montag", o:["Monday","Sunday","Friday"], c:0}, {q:"Mittwoch", o:["Thursday","Wednesday","Tuesday"], c:1}, {q:"Mathe", o:["art","music","maths"], c:2},
+        {q:"Kunst", o:["art","PE","science"], c:0}, {q:"Lehrer/in", o:["pupil","teacher","friend"], c:1}, {q:"Taschenrechner", o:["felt-tip","glue","calculator"], c:2},
+        {q:"Sportunterricht", o:["PE","ICT","RE"], c:0}, {q:"Klassenzimmer", o:["library","classroom","hall"], c:1}, {q:"Filzstift", o:["ruler","pencil","felt-tip"], c:2},
+        {q:"Freitag", o:["Friday","Saturday","Thursday"], c:0}, {q:"Klebstoff", o:["eraser","glue","bag"], c:1}, {q:"Schüler/in", o:["teacher","mum","pupil"], c:2}
+      ]},
+    { id:"end2", typ:"auftrag", icon:"🏁", titel:"Well done – Day 2!", art:"Show your result", bild:"🏁", punkte:0, warte:10,
+      anleitung:"Day 2 is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code** to the teacher.",
+      anleitungDe:"Tag 2 ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[
+        {en:"Time left? Play the **bonus games** at the bottom of the page.", de:"Noch Zeit? Spiel die **Bonus-Spiele** unten auf der Seite."}
+      ]},
+
+    /* ================= DAY 3 ================= */
+    { id:"start3", typ:"auftrag", icon:"🚩", titel:"Day 3", art:"How it works", bild:"🎒", punkte:0, warte:15,
+      material:["📖 Book","✏️ Exercise book","🖊️ Pen"],
+      anleitung:"Welcome back! Today is **Day 3**. Today you help someone who doesn’t speak English: **mediation**.",
+      anleitungDe:"Willkommen zurück! Heute ist **Tag 3**. Heute hilfst du jemandem, der kein Englisch kann: **Sprachmittlung**.",
+      aufgaben:[
+        {en:"Open your **book** on **page 44**.", de:"Schlag dein **Buch** auf **S. 44** auf."}
+      ]},
+    { id:"medq", typ:"quiz", lernen:"med", icon:"🧭", titel:"How does mediation work?", art:"Mediation · 5 questions",
+      anleitung:"What is right? Choose.",
+      anleitungDe:"Was ist richtig? Wähle aus.",
+      tipp:"Sprachmittlung = das Wichtige auf Deutsch sagen, nicht Wort für Wort übersetzen.",
+      fragen:[
+        {q:"Bei der Sprachmittlung …", o:["übersetze ich jedes Wort.","sage ich das Wichtige auf Deutsch.","schreibe ich alles auf Englisch."], c:1, e:"Du gibst **nur das Wichtige** auf Deutsch weiter."},
+        {q:"Was lese ich zuerst?", o:["die deutschen Fragen","den ganzen Text dreimal","nur die Überschrift"], c:0, e:"Zuerst die **Fragen** – dann weißt du, was du suchen musst."},
+        {q:"Wie antworte ich?", o:["in langen englischen Sätzen","kurz auf Deutsch","gar nicht"], c:1, e:"**Kurz auf Deutsch**, Stichpunkte reichen oft."},
+        {q:"„Lessons start at 8.50.“ heißt:", o:["Der Unterricht beginnt um 8.50 Uhr.","Die Pause ist um 8.50 Uhr.","Die Schule endet um 8.50 Uhr."], c:0, e:"lessons = Unterricht · start = beginnen."},
+        {q:"„Pupils wear a school uniform.“ heißt:", o:["Die Schüler haben Sportzeug dabei.","Die Schüler tragen eine Schuluniform.","Die Lehrer tragen eine Uniform."], c:1, e:"wear = tragen · school uniform = Schuluniform."}
+      ]},
+    { id:"med", typ:"auftrag", icon:"🔁", titel:"Mediation: A new school", art:"Book p. 44 · exercise book", bild:"📖", material:["📖 Book p. 44","✏️ Exercise book"], punkte:3, warte:600, kopf:{ links:"S. 44", mitte:"Mediation: A new school" },
+      anleitung:"Do the **mediation task on page 44** in your **exercise book**.",
+      anleitungDe:"Mach die **Sprachmittlungsaufgabe auf S. 44** in deinem **Heft**.",
+      aufgaben:[
+        {en:"Write the **heading** like this: page and exercise on the left, heading in the middle, date on the right.", de:"Schreib die **Überschrift** so: links Seite und Aufgabe, in der Mitte die Überschrift, rechts das Datum."},
+        {en:"First read the **German questions**. Then find the answers in the English text.", de:"Lies zuerst die **deutschen Fragen**. Such dann die Antworten im englischen Text."},
+        {en:"Answer **in German**. Short answers are OK.", de:"Antworte **auf Deutsch**. Kurze Antworten reichen."},
+        {en:"Finished? Check: Is every question answered?", de:"Fertig? Prüfe: Hast du jede Frage beantwortet?"}
+      ],
+      muster:{ titel:"📌 So sieht eine Antwort aus", zeilen:["Frage: Wann beginnt der Unterricht?","Antwort: um 8.50 Uhr"] }},
+    { id:"final", typ:"quiz", icon:"🏆", titel:"Final challenge", art:"be · 12 questions", fest:true,
+      anleitung:"Show what you can do! Choose the right answer.",
+      anleitungDe:"Zeig, was du kannst! Wähle die richtige Antwort.",
+      tipp:"am / is / are · ’m not / isn’t / aren’t · Fragen: am / is / are vorne · Kurzantworten",
+      fragen:[
+        {q:"My friends ___ in the hall.", o:["is","are","am"], c:1, e:"my friends = they → **are**."},
+        {q:"I ___ eleven. I’m ten.", o:["’m not","isn’t","aren’t"], c:0, e:"**I’m not** eleven."},
+        {q:"Jay ___ at home. He’s at school.", o:["aren’t","isn’t","’m not"], c:1, e:"Jay = he → **isn’t**."},
+        {q:"___ you good at music?", o:["Is","Am","Are"], c:2, e:"**Are** you good at music?"},
+        {q:"___ the library big?", o:["Is","Are","Am"], c:0, e:"the library = it → **Is** the library big?"},
+        {q:"Where ___ my glue?", o:["are","is","am"], c:1, e:"Where **is** my glue?"},
+        {q:"Are you new? – No, …", o:["I’m not.","I amn’t.","I isn’t."], c:0, e:"No, **I’m not.**"},
+        {q:"Is Holly your sister? – Yes, …", o:["she’s.","she is.","he is."], c:1, e:"Yes, **she is.** (keine Kurzform nach Yes)"},
+        {q:"Are the pupils late? – No, …", o:["they aren’t.","they isn’t.","we aren’t."], c:0, e:"No, **they aren’t.**"},
+        {q:"Which question is right?", o:["How old you are?","How old are you?","How old is you?"], c:1, e:"**How old are** you?"},
+        {q:"Which sentence is right?", o:["We isn’t in class 6.","We aren’t in class 6.","We amn’t in class 6."], c:1, e:"we → **aren’t**."},
+        {q:"Mediation means …", o:["translating every word.","telling the important things in German.","writing a story."], c:1, e:"Sprachmittlung = **das Wichtige** auf Deutsch sagen."}
+      ]},
+    { id:"end3", typ:"auftrag", icon:"🏁", titel:"Week 1 finished!", art:"Show your result", bild:"🏆", punkte:0, warte:10,
+      anleitung:"Great! **Week 1** is finished. Tap **🏁 Finished?** at the top, type your initials and show your **QR code**.",
+      anleitungDe:"Super! **Woche 1** ist geschafft. Tippe oben auf **🏁 Finished?**, gib dein Kürzel ein und zeig deinen **QR-Code**.",
+      aufgaben:[
+        {en:"Time left? Play the **bonus games** or **Volcano Hello** (link below).", de:"Noch Zeit? Spiel die **Bonus-Spiele** oder **Volcano Hello** (Link unten)."}
+      ]},
+
+    /* ---------- Bonus ---------- */
+    { id:"vsub", typ:"memory", icon:"📚", titel:"School subjects & days", art:"English – German · memory",
+      anleitung:"Find the pairs: **English + German**. Fewer moves = more flags.",
+      anleitungDe:"Finde die Paare: **Englisch + Deutsch**. Je weniger Züge, desto mehr Flaggen.",
+      tipp:"Fächer und Tage aus Unit 2.",
+      paare:[ {a:"maths", b:"Mathe"}, {a:"art", b:"Kunst"}, {a:"music", b:"Musik"}, {a:"PE", b:"Sportunterricht"},
+              {a:"Monday", b:"Montag"}, {a:"Tuesday", b:"Dienstag"}, {a:"Thursday", b:"Donnerstag"}, {a:"Saturday", b:"Samstag"} ]},
+    { id:"bemix", typ:"rush", icon:"⚡", titel:"be rush", art:"am / is / are / isn’t / aren’t · 60 seconds", ziel:10, zeit:60,
+      anleitung:"Choose the right form of **be**. Be fast! **Goal: 10** in 60 seconds.",
+      anleitungDe:"Wähle die richtige Form von **be**. Sei schnell! **Ziel: 10** in 60 Sekunden.",
+      tipp:"I am · he/she/it is · you/we/they are",
+      items:[
+        {q:"I ___ ten.", o:["am","is","are"], c:0}, {q:"She ___ nice.", o:["am","is","are"], c:1}, {q:"We ___ friends.", o:["am","is","are"], c:2},
+        {q:"He ___ (not) late.", o:["isn’t","aren’t","’m not"], c:0}, {q:"They ___ (not) here.", o:["isn’t","aren’t","’m not"], c:1}, {q:"I ___ (not) tired.", o:["isn’t","aren’t","’m not"], c:2},
+        {q:"___ you OK?", o:["Are","Is","Am"], c:0}, {q:"___ it Monday?", o:["Are","Is","Am"], c:1}, {q:"___ I right?", o:["Are","Is","Am"], c:2},
+        {q:"It ___ (not) cold.", o:["isn’t","aren’t","’m not"], c:0}, {q:"You ___ (not) late.", o:["isn’t","aren’t","’m not"], c:1}, {q:"The bags ___ new.", o:["am","is","are"], c:2}
+      ]}
+  ]
+});
+</script>
+</body>
+</html>
